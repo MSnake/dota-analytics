@@ -1,0 +1,3 @@
+#номер версии артефакта в maven
+build:
+  version: @project.version@
