@@ -17,7 +17,7 @@ import java.time.Instant;
 @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 public class ProMatchInfo {
     private Long matchId;
-    private Integer duration;
+    private Long duration;
     private Instant startTime;
     private Integer radiantTeamId;
     private String radiantName;

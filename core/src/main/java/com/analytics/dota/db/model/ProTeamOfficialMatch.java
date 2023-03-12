@@ -8,6 +8,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.UuidGenerator;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
@@ -21,7 +22,7 @@ public class ProTeamOfficialMatch {
     @UuidGenerator(style = UuidGenerator.Style.TIME)
     private String id;
     @Column(name = "match_id")
-    private Integer matchId;
+    private Long matchId;
     @Column(name = "event_name")
     private String eventName;
     @Column(name = "radiant_team_id")

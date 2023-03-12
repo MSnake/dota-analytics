@@ -3,18 +3,23 @@ package com.analytics.dota.mapper;
 import com.analytics.dota.db.model.*;
 import com.analytics.dota.model.opendota.HeroInfo;
 import com.analytics.dota.model.opendota.ItemInfo;
+import com.analytics.dota.model.opendota.ProMatchInfo;
 import com.analytics.dota.model.request.*;
 import com.analytics.dota.model.response.*;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.Named;
 import org.mapstruct.ReportingPolicy;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.ZoneOffset;
 
 @Mapper(
         componentModel = "spring",
         unmappedTargetPolicy = ReportingPolicy.IGNORE,
-        imports = {LocalDateTime.class}
+        imports = {LocalDateTime.class, LocalTime.class}
 )
 public interface ModelMapper {
 
@@ -46,9 +51,9 @@ public interface ModelMapper {
 
     ItemResponseDto itemToItemResponseDto(Item item);
 
-    @Mapping(target="itemId", source="itemInfo.id")
-    @Mapping(target="name", source="itemInfo.dname")
-    @Mapping(target="imageUrl", source="itemInfo.img")
+    @Mapping(target = "itemId", source = "itemInfo.id")
+    @Mapping(target = "name", source = "itemInfo.dname")
+    @Mapping(target = "imageUrl", source = "itemInfo.img")
     @Mapping(target = "id", ignore = true)
     Item itemInfoToItem(ItemInfo itemInfo);
 
@@ -59,10 +64,10 @@ public interface ModelMapper {
 
     HeroResponseDto heroToHeroResponseDto(Hero hero);
 
-    @Mapping(target="heroId", source="heroInfo.id")
-    @Mapping(target="name", source="heroInfo.localizedName")
-    @Mapping(target="imageUrl", source="heroInfo.img")
-    @Mapping(target="iconUrl", source="heroInfo.icon")
+    @Mapping(target = "heroId", source = "heroInfo.id")
+    @Mapping(target = "name", source = "heroInfo.localizedName")
+    @Mapping(target = "imageUrl", source = "heroInfo.img")
+    @Mapping(target = "iconUrl", source = "heroInfo.icon")
     @Mapping(target = "id", ignore = true)
     Hero heroInfoToHero(HeroInfo heroInfo);
 
@@ -73,11 +78,32 @@ public interface ModelMapper {
 
     ProTeamOfficialMatchResponseDto proTeamOfficialMatchToProTeamOfficialMatchResponseDto(ProTeamOfficialMatch proTeamOfficialMatch);
 
+    @Mapping(target = "matchDate", source = "proMatchInfo.startTime", qualifiedByName = "instantToLocalDateTime")
+    @Mapping(target = "eventName", source = "proMatchInfo.leagueName")
+    @Mapping(target = "duration", source = "proMatchInfo.duration", qualifiedByName = "longToLocalTime")
+    @Mapping(target = "id", ignore = true)
+    ProTeamOfficialMatch proMatchInfoToProTeamOfficialMatch(ProMatchInfo proMatchInfo);
+
     // ProPlayerOfficialMatch Mappers
     ProPlayerOfficialMatch proPlayerOfficialMatchRequestDtoToProPlayerOfficialMatch(ProPlayerOfficialMatchRequestDto proPlayerOfficialMatchRequestDto);
 
     ProPlayerOfficialMatchRequestDto proPlayerOfficialMatchToProPlayerOfficialMatchRequestDto(ProPlayerOfficialMatch proPlayerOfficialMatch);
 
     ProPlayerOfficialMatchResponseDto proPlayerOfficialMatchToProPlayerOfficialMatchResponseDto(ProPlayerOfficialMatch proPlayerOfficialMatch);
+
+    @Named("longToLocalTime")
+    default LocalTime longToLocalTime(Long duration) {
+        return LocalTime.ofSecondOfDay(duration);
+    }
+
+    @Named("instantToLocalDateTime")
+    default LocalDateTime instantToLocalDateTime(Instant instant) {
+        return LocalDateTime.ofInstant(instant, ZoneOffset.UTC);
+    }
+
+    @Named("localDateTimeToInstant")
+    default Instant localDateTimeToInstant(LocalDateTime localDateTime) {
+        return localDateTime.toInstant(ZoneOffset.UTC);
+    }
 
 }

@@ -8,6 +8,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
@@ -17,7 +18,7 @@ import java.time.LocalTime;
 @AllArgsConstructor
 public class ProTeamOfficialMatchRequestDto {
     @NotNull
-    private Integer matchId;
+    private Long matchId;
     @NotBlank
     private String eventName;
     @NotBlank
@@ -30,7 +31,7 @@ public class ProTeamOfficialMatchRequestDto {
     private Short direScore;
     @NotNull
     private LocalTime duration;
-    @Column(name = "is_radiant_win")
+    @NotNull
     private Boolean radiantWin;
     @NotNull
     private LocalDateTime matchDate;
