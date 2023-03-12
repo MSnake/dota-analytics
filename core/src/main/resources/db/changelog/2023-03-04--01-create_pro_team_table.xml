@@ -12,6 +12,7 @@
             <column name="name" type="varchar(100)" remarks="Название команды">
                 <constraints nullable="false"/>
             </column>
+            <column name="tag" type="varchar(32)" remarks="Тэг команды"/>
             <column name="team_id" type="int" remarks="Идентификатор команды">
                 <constraints nullable="false"/>
             </column>

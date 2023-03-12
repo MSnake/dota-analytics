@@ -39,7 +39,6 @@ public class ItemController {
         return mapper.itemToItemResponseDto(service.findById(id));
     }
 
-
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Получение информации о предметах")
     public List<ItemResponseDto> findAll() {

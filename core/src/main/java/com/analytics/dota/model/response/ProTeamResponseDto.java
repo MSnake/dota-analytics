@@ -20,9 +20,9 @@ public class ProTeamResponseDto {
     private String id;
     @NotBlank
     private String name;
+    private String tag;
     @NotNull
     private Integer teamId;
-    @NotBlank
     private String logoUrl;
     @NotNull
     private LocalDateTime createDate;

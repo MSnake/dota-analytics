@@ -21,6 +21,8 @@ public class ProTeam {
     private String id;
     @Column(name = "name")
     private String name;
+    @Column(name = "tag")
+    private String tag;
     @Column(name = "team_id")
     private Integer teamId;
     @Column(name = "logo_url")

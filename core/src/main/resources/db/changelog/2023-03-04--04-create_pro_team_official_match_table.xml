@@ -35,79 +35,103 @@
                 <constraints nullable="false"/>
             </column>
 
-            <column name="radiant_first_ban_hero_id" type="varchar(36)" remarks="Идентификатор записи героя первого бана команды сил света">
+            <column name="radiant_first_ban_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя первого бана команды сил света">
                 <constraints nullable="false"/>
             </column>
-            <column name="radiant_second_ban_hero_id" type="varchar(36)" remarks="Идентификатор записи героя второго бана команды сил света">
+            <column name="radiant_second_ban_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя второго бана команды сил света">
                 <constraints nullable="false"/>
             </column>
-            <column name="radiant_third_ban_hero_id" type="varchar(36)" remarks="Идентификатор записи героя третьего бана команды сил света">
+            <column name="radiant_third_ban_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя третьего бана команды сил света">
                 <constraints nullable="false"/>
             </column>
-            <column name="radiant_fourth_ban_hero_id" type="varchar(36)" remarks="Идентификатор записи героя четвертого бана команды сил света">
+            <column name="radiant_fourth_ban_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя четвертого бана команды сил света">
                 <constraints nullable="false"/>
             </column>
-            <column name="radiant_fifth_ban_hero_id" type="varchar(36)" remarks="Идентификатор записи героя пятого бана команды сил света">
+            <column name="radiant_fifth_ban_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя пятого бана команды сил света">
                 <constraints nullable="false"/>
             </column>
-            <column name="radiant_sixth_ban_hero_id" type="varchar(36)" remarks="Идентификатор записи героя шестого бана команды сил света">
+            <column name="radiant_sixth_ban_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя шестого бана команды сил света">
                 <constraints nullable="false"/>
             </column>
-            <column name="radiant_seventh_ban_hero_id" type="varchar(36)" remarks="Идентификатор записи героя седьмого бана команды сил света">
-                <constraints nullable="false"/>
-            </column>
-
-            <column name="dire_first_ban_hero_id" type="varchar(36)" remarks="Идентификатор записи героя первого бана команды сил тьмы">
-                <constraints nullable="false"/>
-            </column>
-            <column name="dire_second_ban_hero_id" type="varchar(36)" remarks="Идентификатор записи героя второго бана команды сил тьмы">
-                <constraints nullable="false"/>
-            </column>
-            <column name="dire_third_ban_hero_id" type="varchar(36)" remarks="Идентификатор записи героя третьего бана команды сил тьмы">
-                <constraints nullable="false"/>
-            </column>
-            <column name="dire_fourth_ban_hero_id" type="varchar(36)" remarks="Идентификатор записи героя четвертого бана команды сил тьмы">
-                <constraints nullable="false"/>
-            </column>
-            <column name="dire_fifth_ban_hero_id" type="varchar(36)" remarks="Идентификатор записи героя пятого бана команды сил тьмы">
-                <constraints nullable="false"/>
-            </column>
-            <column name="dire_sixth_ban_hero_id" type="varchar(36)" remarks="Идентификатор записи героя шестого бана команды сил тьмы">
-                <constraints nullable="false"/>
-            </column>
-            <column name="dire_seventh_ban_hero_id" type="varchar(36)" remarks="Идентификатор записи героя седьмого бана команды сил тьмы">
+            <column name="radiant_seventh_ban_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя седьмого бана команды сил света">
                 <constraints nullable="false"/>
             </column>
 
-            <column name="radiant_first_pick_hero_id" type="varchar(36)" remarks="Идентификатор записи героя первого пика команды сил света">
+            <column name="dire_first_ban_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя первого бана команды сил тьмы">
                 <constraints nullable="false"/>
             </column>
-            <column name="radiant_second_pick_hero_id" type="varchar(36)" remarks="Идентификатор записи героя второго пика команды сил света">
+            <column name="dire_second_ban_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя второго бана команды сил тьмы">
                 <constraints nullable="false"/>
             </column>
-            <column name="radiant_third_pick_hero_id" type="varchar(36)" remarks="Идентификатор записи героя третьего пика команды сил света">
+            <column name="dire_third_ban_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя третьего бана команды сил тьмы">
                 <constraints nullable="false"/>
             </column>
-            <column name="radiant_fourth_pick_hero_id" type="varchar(36)" remarks="Идентификатор записи героя четвертого пика команды сил света">
+            <column name="dire_fourth_ban_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя четвертого бана команды сил тьмы">
                 <constraints nullable="false"/>
             </column>
-            <column name="radiant_fifth_pick_hero_id" type="varchar(36)" remarks="Идентификатор записи героя пятого пика команды сил света">
+            <column name="dire_fifth_ban_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя пятого бана команды сил тьмы">
+                <constraints nullable="false"/>
+            </column>
+            <column name="dire_sixth_ban_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя шестого бана команды сил тьмы">
+                <constraints nullable="false"/>
+            </column>
+            <column name="dire_seventh_ban_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя седьмого бана команды сил тьмы">
                 <constraints nullable="false"/>
             </column>
 
-            <column name="dire_first_pick_hero_id" type="varchar(36)" remarks="Идентификатор записи героя первого пика команды сил тьмы">
+            <column name="radiant_first_pick_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя первого пика команды сил света">
                 <constraints nullable="false"/>
             </column>
-            <column name="dire_second_pick_hero_id" type="varchar(36)" remarks="Идентификатор записи героя второго пика команды сил тьмы">
+            <column name="radiant_second_pick_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя второго пика команды сил света">
                 <constraints nullable="false"/>
             </column>
-            <column name="dire_third_pick_hero_id" type="varchar(36)" remarks="Идентификатор записи героя третьего пика команды сил тьмы">
+            <column name="radiant_third_pick_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя третьего пика команды сил света">
                 <constraints nullable="false"/>
             </column>
-            <column name="dire_fourth_pick_hero_id" type="varchar(36)" remarks="Идентификатор записи героя четвертого пика команды сил тьмы">
+            <column name="radiant_fourth_pick_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя четвертого пика команды сил света">
                 <constraints nullable="false"/>
             </column>
-            <column name="dire_fifth_pick_hero_id" type="varchar(36)" remarks="Идентификатор записи героя пятого пика команды сил тьмы">
+            <column name="radiant_fifth_pick_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя пятого пика команды сил света">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="dire_first_pick_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя первого пика команды сил тьмы">
+                <constraints nullable="false"/>
+            </column>
+            <column name="dire_second_pick_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя второго пика команды сил тьмы">
+                <constraints nullable="false"/>
+            </column>
+            <column name="dire_third_pick_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя третьего пика команды сил тьмы">
+                <constraints nullable="false"/>
+            </column>
+            <column name="dire_fourth_pick_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя четвертого пика команды сил тьмы">
+                <constraints nullable="false"/>
+            </column>
+            <column name="dire_fifth_pick_hero_id" type="varchar(36)"
+                    remarks="Идентификатор записи героя пятого пика команды сил тьмы">
                 <constraints nullable="false"/>
             </column>
 
@@ -124,7 +148,8 @@
         </rollback>
     </changeSet>
 
-    <changeSet id="2023-03-04--04-create_pro_team_official_match_table(add constraints)" author="ashigaev" dbms="postgresql">
+    <changeSet id="2023-03-04--04-create_pro_team_official_match_table(add constraints)" author="ashigaev"
+               dbms="postgresql">
         <comment>Добавление constraint'ов таблицы pro_team_official_match</comment>
         <addForeignKeyConstraint baseTableName="pro_team_official_match"
                                  baseColumnNames="radiant_team_id"
@@ -135,6 +160,130 @@
                                  baseColumnNames="dire_team_id"
                                  constraintName="fk_dire_team"
                                  referencedTableName="pro_team"
+                                 referencedColumnNames="id"/>
+        <!-- RADIANT BANS CONSTRAINTS -->
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="radiant_first_ban_hero_id"
+                                 constraintName="fk_radiant_first_ban_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="radiant_second_ban_hero_id"
+                                 constraintName="fk_radiant_second_ban_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="radiant_third_ban_hero_id"
+                                 constraintName="fk_radiant_third_ban_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="radiant_fourth_ban_hero_id"
+                                 constraintName="fk_radiant_fourth_ban_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="radiant_fifth_ban_hero_id"
+                                 constraintName="fk_radiant_fifth_ban_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="radiant_sixth_ban_hero_id"
+                                 constraintName="fk_radiant_sixth_ban_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="radiant_seventh_ban_hero_id"
+                                 constraintName="fk_radiant_seventh_ban_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <!-- DIRE BANS CONSTRAINTS -->
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="dire_first_ban_hero_id"
+                                 constraintName="fk_dire_first_ban_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="dire_second_ban_hero_id"
+                                 constraintName="fk_dire_second_ban_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="dire_third_ban_hero_id"
+                                 constraintName="fk_dire_third_ban_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="dire_fourth_ban_hero_id"
+                                 constraintName="fk_dire_fourth_ban_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="dire_fifth_ban_hero_id"
+                                 constraintName="fk_dire_fifth_ban_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="dire_sixth_ban_hero_id"
+                                 constraintName="fk_dire_sixth_ban_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="dire_seventh_ban_hero_id"
+                                 constraintName="fk_dire_seventh_ban_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <!-- RADIANT PICKS CONSTRAINTS -->
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="radiant_first_pick_hero_id"
+                                 constraintName="fk_radiant_first_pick_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="radiant_second_pick_hero_id"
+                                 constraintName="fk_radiant_second_pick_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="radiant_third_pick_hero_id"
+                                 constraintName="fk_radiant_third_pick_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="radiant_fourth_pick_hero_id"
+                                 constraintName="fk_radiant_fourth_pick_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="radiant_fifth_pick_hero_id"
+                                 constraintName="fk_radiant_fifth_pick_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <!-- DIRE PICKS CONSTRAINTS -->
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="dire_first_pick_hero_id"
+                                 constraintName="fk_dire_first_pick_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="dire_second_pick_hero_id"
+                                 constraintName="fk_dire_second_pick_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="dire_third_pick_hero_id"
+                                 constraintName="fk_dire_third_pick_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="dire_fourth_pick_hero_id"
+                                 constraintName="fk_dire_fourth_pick_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="dire_fifth_pick_hero_id"
+                                 constraintName="fk_dire_fifth_pick_hero"
+                                 referencedTableName="hero"
                                  referencedColumnNames="id"/>
     </changeSet>
 

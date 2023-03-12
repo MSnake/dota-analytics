@@ -15,6 +15,10 @@
             <column name="account_id" type="int" remarks="Идентификатор аккаунта игрока">
                 <constraints nullable="false"/>
             </column>
+            <column name="steam_id" type="int" remarks="Идентификатор steam аккаунта игрока">
+                <constraints nullable="false"/>
+            </column>
+            <column name="steam_url" type="varchar" remarks="URL steam аккаунта игрока"/>
             <column name="photo_url" type="varchar" remarks="URL с фото игрока"/>
             <column name="country_code" type="varchar(5)" remarks="Код страны игрока"/>
             <column name="create_date" type="timestamp" remarks="Дата создания записи">

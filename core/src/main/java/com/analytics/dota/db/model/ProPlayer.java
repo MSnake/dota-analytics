@@ -23,6 +23,10 @@ public class ProPlayer {
     private String name;
     @Column(name = "account_id")
     private Integer accountId;
+    @Column(name = "steam_id")
+    private Integer steamId;
+    @Column(name = "steam_url")
+    private String steamUrl;
     @Column(name = "photo_url")
     private String photoUrl;
     @Column(name = "country_code")

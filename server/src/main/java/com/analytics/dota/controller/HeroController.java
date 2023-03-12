@@ -43,16 +43,9 @@ public class HeroController {
         return mapper.heroToHeroResponseDto(service.findById(id));
     }
 
-
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Получение информации о героях")
     public List<HeroResponseDto> findAll() {
         return service.findAll().stream().map(data -> mapper.heroToHeroResponseDto(data)).collect(Collectors.toList());
-    }
-
-    @DeleteMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @Operation(summary = "Удаление информации о герое")
-    public void removeById(@Parameter(description = "идентификатор героя", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
-        service.remove(id);
     }
 }
