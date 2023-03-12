@@ -1,0 +1,54 @@
+package com.analytics.dota.controller;
+
+import com.analytics.dota.db.model.ProPlayer;
+import com.analytics.dota.mapper.ModelMapper;
+import com.analytics.dota.model.request.ProPlayerRequestDto;
+import com.analytics.dota.model.response.ProPlayerResponseDto;
+import com.analytics.dota.service.ProPlayerService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+/**
+ * Контроллер для работы с сущностью "ProPlayer"
+ */
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/pro/player")
+@Tag(name = "ProPlayer", description = "API для работы со справочником про игроков")
+public class ProPlayerController {
+    private final ProPlayerService service;
+    private final ModelMapper mapper;
+
+    @PostMapping(value = "/create", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    @Operation(summary = "Создание информации о новом про игроке")
+    public ProPlayerResponseDto create(@Parameter(description = "информация о новом про игроке", required = true) @RequestBody ProPlayerRequestDto data) {
+        ProPlayer createData = mapper.proPlayerRequestDtoToProPlayer(data);
+        return mapper.proPlayerToProPlayerResponseDto(service.create(createData));
+    }
+
+    @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @Operation(summary = "Получение информации о про игроке")
+    public ProPlayerResponseDto findById(@Parameter(description = "идентификатор про игрока", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
+        return mapper.proPlayerToProPlayerResponseDto(service.findById(id));
+    }
+
+
+    @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
+    @Operation(summary = "Получение информации о про игроках")
+    public List<ProPlayerResponseDto> findAll() {
+        return service.findAll().stream().map(data -> mapper.proPlayerToProPlayerResponseDto(data)).collect(Collectors.toList());
+    }
+
+    @DeleteMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @Operation(summary = "Удаление информации о про игроке")
+    public void removeById(@Parameter(description = "идентификатор про игрока", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
+        service.remove(id);
+    }
+}

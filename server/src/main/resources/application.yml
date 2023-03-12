@@ -1,3 +1,57 @@
-#номер версии артефакта в maven
-build:
-  version: @project.version@
+#tomcat
+server:
+  port: 8080
+  servlet:
+    contextPath: /da
+  error:
+    include-message: always
+
+
+logging:
+  level:
+    com.analytics.dota: info
+    org.springframework: error
+    org.springframework.boot.web.embedded.tomcat.TomcatWebServer: error
+    liquibase: info
+
+#actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: [ 'health', 'info', 'logfile', 'refresh', 'env', 'loggers', 'configprops', 'metrics', 'prometheus' ]
+
+spring:
+  application:
+    name: apitest
+  datasource:
+    url: jdbc:postgresql://localhost:5433/da?currentSchema=da
+    username: da
+    password: da
+    hikari:
+      schema: da
+      connection-init-sql: CREATE SCHEMA IF NOT EXISTS da;
+      maximum-pool-size: 5
+      connection-timeout: 5000
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        enable_lazy_load_no_trans: true
+
+  liquibase:
+    change-log: classpath:db/liquibase-changelog.xml
+#  config:
+#    use-legacy-processing: true
+# swagger-ui custom path
+springdoc:
+  swagger-ui:
+    tags-sorter: alpha
+    operations-sorter: alpha
+    doc-expansion: false
+  default-consumes-media-type: application/json
+  default-produces-media-type: application/json
+  enable-native-support: true
+
+opendota:
+  url: 'https://api.opendota.com'

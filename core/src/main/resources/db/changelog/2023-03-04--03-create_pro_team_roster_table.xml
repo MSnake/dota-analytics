@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="2023-03-04--03-create_pro_team_roster_table" author="ashigaev" dbms="postgresql">
+        <comment>Создание таблицы составов про команд" - pro_team_roster</comment>
+        <createTable tableName="pro_team_roster">
+            <column name="id" type="varchar(36)" remarks="Идентификатор записи в таблице">
+                <constraints primaryKey="true" primaryKeyName="pk_pro_team_roster" unique="true"/>
+            </column>
+            <column name="pro_team_id" type="varchar(36)" remarks="Идентификатор записи команды">
+                <constraints nullable="false"/>
+            </column>
+            <column name="pro_player_id" type="varchar(36)" remarks="Идентификатор записи игрока">
+                <constraints nullable="false"/>
+            </column>
+            <column name="start_date" type="timestamp" remarks="Дата начала выступления игрока в команде">
+                <constraints nullable="false"/>
+            </column>
+            <column name="end_date" type="timestamp" remarks="Дата завершения выступления игрока в команде"/>
+            <column name="is_active_member" type="boolean" remarks="Признак нахождения в основном составе команды"/>
+            <column name="is_captain" type="boolean" remarks="Является капитаном команды"/>
+            <column name="position_number" type="tinyint" remarks="Позиция(1-5)"/>
+            <column name="create_date" type="timestamp" remarks="Дата создания записи">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modif_date" type="timestamp" remarks="Дата последнего изменения записи">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <rollback>
+            <dropTable tableName="pro_team_roster" cascadeConstraints="true"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="2023-03-04--03-create_pro_team_roster_table(add constraints)" author="ashigaev" dbms="postgresql">
+        <comment>Добавление constraint'ов таблицы pro_team_roster</comment>
+        <addForeignKeyConstraint baseTableName="pro_team_roster"
+                                 baseColumnNames="pro_team_id"
+                                 constraintName="fk_pro_team"
+                                 referencedTableName="pro_team"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_roster"
+                                 baseColumnNames="pro_player_id"
+                                 constraintName="fk_pro_player"
+                                 referencedTableName="pro_player"
+                                 referencedColumnNames="id"/>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="2023-03-04--02-create_pro_player_table" author="ashigaev" dbms="postgresql">
+        <comment>Создание таблицы про игроков - pro_player</comment>
+        <createTable tableName="pro_player">
+            <column name="id" type="varchar(36)" remarks="Идентификатор записи в таблице">
+                <constraints primaryKey="true" primaryKeyName="pk_pro_player" unique="true"/>
+            </column>
+            <column name="name" type="varchar" remarks="Имя игрока">
+                <constraints nullable="false"/>
+            </column>
+            <column name="account_id" type="int" remarks="Идентификатор аккаунта игрока">
+                <constraints nullable="false"/>
+            </column>
+            <column name="photo_url" type="varchar" remarks="URL с фото игрока"/>
+            <column name="country_code" type="varchar(5)" remarks="Код страны игрока"/>
+            <column name="create_date" type="timestamp" remarks="Дата создания записи">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modif_date" type="timestamp" remarks="Дата последнего изменения записи">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <rollback>
+            <dropTable tableName="pro_player" cascadeConstraints="true"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

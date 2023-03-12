@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="2023-03-04--07-create_pro_player_official_match_table" author="ashigaev" dbms="postgresql">
+        <comment>Создание таблицы игр про игроков в рамках официальных матчей про команд - pro_player_official_match</comment>
+        <createTable tableName="pro_player_official_match">
+            <column name="id" type="varchar(36)" remarks="Идентификатор записи в таблице">
+                <constraints primaryKey="true" primaryKeyName="pk_pro_player_official_match" unique="true"/>
+            </column>
+            <column name="match_id" type="int" remarks="Идентификатор матча">
+                <constraints nullable="false"/>
+            </column>
+            <column name="pro_player_id" type="varchar(36)" remarks="Идентификатор записи игрока">
+                <constraints nullable="false"/>
+            </column>
+            <column name="pro_team_official_match_id" type="varchar(36)" remarks="Идентификатор записи официального матча про команд">
+                <constraints nullable="false"/>
+            </column>
+            <column name="hero_id" type="varchar(36)" remarks="Идентификатор записи героя">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_radiant_team" type="boolean" remarks="Признак игры за сторону сил света"/>
+            <column name="duration" type="time" remarks="Длительность матча">
+                <constraints nullable="false"/>
+            </column>
+            <column name="match_date" type="timestamp" remarks="Дата/время матча">
+                <constraints nullable="false"/>
+            </column>
+            <column name="taked_first_blood" type="boolean" remarks="Сделал fist blood в матче"/>
+            <column name="taked_first_tower" type="boolean" remarks="Разрушил первую вышку в матче"/>
+            <column name="taked_first_roshan" type="boolean" remarks="Убил первого рошана в матче"/>
+            <column name="snitched_aegis" type="boolean" remarks="Украл аегис в матче"/>
+            <column name="xpm" type="int" remarks="Показатель количества опыта в минуту">
+                <constraints nullable="false"/>
+            </column>
+            <column name="gpm" type="tinyint" remarks="Показатель количества заработанного золота в минуту в матче">
+                <constraints nullable="false"/>
+            </column>
+            <column name="kill" type="tinyint" remarks="Показатель количества убийств в матче">
+                <constraints nullable="false"/>
+            </column>
+            <column name="death" type="tinyint" remarks="Показатель количества смертей в матче">
+                <constraints nullable="false"/>
+            </column>
+            <column name="assist" type="tinyint" remarks="Показатель количества помощи в убийствах в матче">
+                <constraints nullable="false"/>
+            </column>
+            <column name="destroyed_tower" type="tinyint" remarks="Показатель количества уничтоженных башен в матче">
+                <constraints nullable="false"/>
+            </column>
+            <column name="destroyed_barack" type="tinyint" remarks="Показатель количества уничтоженных бараков в матче">
+                <constraints nullable="false"/>
+            </column>
+            <column name="roshan_kill" type="tinyint" remarks="Показатель количества убийств рошана в матче">
+                <constraints nullable="false"/>
+            </column>
+            <column name="create_date" type="timestamp" remarks="Дата создания записи">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modif_date" type="timestamp" remarks="Дата последнего изменения записи">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <rollback>
+            <dropTable tableName="pro_player_official_match" cascadeConstraints="true"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="2023-03-04--07-create_pro_player_official_match_table(add constraints)" author="ashigaev" dbms="postgresql">
+        <comment>Добавление constraint'ов таблицы pro_player_official_match</comment>
+        <addForeignKeyConstraint baseTableName="pro_player_official_match"
+                                 baseColumnNames="pro_player_id"
+                                 constraintName="fk_pro_player"
+                                 referencedTableName="pro_player"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_player_official_match"
+                                 baseColumnNames="pro_team_official_match_id"
+                                 constraintName="fk_pro_team_official_match"
+                                 referencedTableName="pro_team_official_match"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_player_official_match"
+                                 baseColumnNames="hero_id"
+                                 constraintName="fk_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+    </changeSet>
+
+</databaseChangeLog>
