@@ -1,7 +1,6 @@
 package com.analytics.dota.controller;
 
 
-import com.analytics.dota.mapper.ModelMapper;
 import com.analytics.dota.service.OpenDotaProcessingService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -20,7 +19,6 @@ import org.springframework.web.bind.annotation.RestController;
 public class OpenDotaProcessingController {
 
     private final OpenDotaProcessingService processingService;
-    private final ModelMapper mapper;
 
     @PostMapping(value = "/items/upload")
     @Operation(summary = "Загрузка информации о предметах в справочник предметов")
@@ -32,5 +30,17 @@ public class OpenDotaProcessingController {
     @Operation(summary = "Загрузка информации о героях в справочник героев")
     public void uploadHeroes() {
         processingService.uploadHeroes();
+    }
+
+    @PostMapping(value = "/pro/teams/upload")
+    @Operation(summary = "Загрузка информации о про командах")
+    public void uploadTeams() {
+        processingService.uploadTeams();
+    }
+
+    @PostMapping(value = "/pro/matches/upload")
+    @Operation(summary = "Загрузка информации о про матчах")
+    public void uploadProMatches() {
+        processingService.uploadProMatches();
     }
 }

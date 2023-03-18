@@ -17,5 +17,8 @@ public class ProTeamRequestDto {
     private String tag;
     @NotNull
     private Integer teamId;
+    private Double rating;
+    private Integer wins;
+    private Integer losses;
     private String logoUrl;
 }

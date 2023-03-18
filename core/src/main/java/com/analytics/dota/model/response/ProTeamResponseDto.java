@@ -1,6 +1,5 @@
 package com.analytics.dota.model.response;
 
-import jakarta.persistence.Column;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
@@ -9,7 +8,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 
 @Getter
 @Setter
@@ -23,6 +21,9 @@ public class ProTeamResponseDto {
     private String tag;
     @NotNull
     private Integer teamId;
+    private Double rating;
+    private Integer wins;
+    private Integer losses;
     private String logoUrl;
     @NotNull
     private LocalDateTime createDate;

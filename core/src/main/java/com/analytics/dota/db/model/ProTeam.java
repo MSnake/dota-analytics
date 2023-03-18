@@ -25,6 +25,12 @@ public class ProTeam {
     private String tag;
     @Column(name = "team_id")
     private Integer teamId;
+    @Column(name = "rating")
+    private Double rating;
+    @Column(name = "wins")
+    private Integer wins;
+    @Column(name = "losses")
+    private Integer losses;
     @Column(name = "logo_url")
     private String logoUrl;
     @Column(name = "create_date")

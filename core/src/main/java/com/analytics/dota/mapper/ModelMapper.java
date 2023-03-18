@@ -4,6 +4,7 @@ import com.analytics.dota.db.model.*;
 import com.analytics.dota.model.opendota.HeroInfo;
 import com.analytics.dota.model.opendota.ItemInfo;
 import com.analytics.dota.model.opendota.ProMatchInfo;
+import com.analytics.dota.model.opendota.TeamInfo;
 import com.analytics.dota.model.request.*;
 import com.analytics.dota.model.response.*;
 import org.mapstruct.Mapper;
@@ -29,6 +30,9 @@ public interface ModelMapper {
     ProTeamRequestDto proTeamToProTeamRequestDto(ProTeam proTeam);
 
     ProTeamResponseDto proTeamToProTeamResponseDto(ProTeam proTeam);
+
+    @Mapping(target = "id", ignore = true)
+    ProTeam teamInfoToProTeam(TeamInfo teamInfo);
 
     // ProPlayer Mappers
     ProPlayer proPlayerRequestDtoToProPlayer(ProPlayerRequestDto proPlayer);

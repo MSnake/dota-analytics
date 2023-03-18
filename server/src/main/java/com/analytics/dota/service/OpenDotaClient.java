@@ -3,6 +3,7 @@ package com.analytics.dota.service;
 import com.analytics.dota.model.opendota.HeroInfo;
 import com.analytics.dota.model.opendota.ItemInfo;
 import com.analytics.dota.model.opendota.ProMatchInfo;
+import com.analytics.dota.model.opendota.TeamInfo;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.service.annotation.GetExchange;
 import org.springframework.web.service.annotation.HttpExchange;
@@ -24,5 +25,8 @@ public interface OpenDotaClient {
 
     @GetExchange("/proMatches")
     List<ProMatchInfo> getProMatchesLessThanMatchId(@RequestParam("less_than_match_id") Long matchId);
+
+    @GetExchange("/teams")
+    List<TeamInfo> getTeamsByPage(@RequestParam("page") Integer page);
 
 }

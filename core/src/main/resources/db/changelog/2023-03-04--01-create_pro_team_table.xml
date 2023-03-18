@@ -16,6 +16,9 @@
             <column name="team_id" type="int" remarks="Идентификатор команды">
                 <constraints nullable="false"/>
             </column>
+            <column name="rating" type="double" remarks="Рейтинг команды"/>
+            <column name="wins" type="int" remarks="Количество побед команды"/>
+            <column name="losses" type="int" remarks="Количество поражений команды"/>
             <column name="logo_url" type="varchar" remarks="URL логотипа команды"/>
             <column name="create_date" type="timestamp" remarks="Дата создания записи">
                 <constraints nullable="false"/>

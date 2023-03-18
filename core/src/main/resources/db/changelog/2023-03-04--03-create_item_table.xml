@@ -3,20 +3,19 @@
                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
 
-    <changeSet id="2023-03-04--06-create_hero_table" author="ashigaev" dbms="postgresql">
-        <comment>Создание таблицы справочника героев - hero</comment>
-        <createTable tableName="hero">
+    <changeSet id="2023-03-04--03-create_item_table" author="ashigaev" dbms="postgresql">
+        <comment>Создание таблицы справочника предметов - item</comment>
+        <createTable tableName="item">
             <column name="id" type="varchar(36)" remarks="Идентификатор записи в таблице">
-                <constraints primaryKey="true" primaryKeyName="pk_hero" unique="true"/>
+                <constraints primaryKey="true" primaryKeyName="pk_item" unique="true"/>
             </column>
-            <column name="name" type="varchar(100)" remarks="Название героя">
+            <column name="name" type="varchar(100)" remarks="Название предмета">
                 <constraints nullable="false"/>
             </column>
-            <column name="hero_id" type="int" remarks="Идентификатор героя">
+            <column name="item_id" type="int" remarks="Идентификатор предмета">
                 <constraints nullable="false"/>
             </column>
-            <column name="image_url" type="varchar" remarks="URL изображение героя"/>
-            <column name="icon_url" type="varchar" remarks="URL иконки героя"/>
+            <column name="image_url" type="varchar" remarks="URL изображения предмета"/>
             <column name="create_date" type="timestamp" remarks="Дата создания записи">
                 <constraints nullable="false"/>
             </column>
@@ -26,7 +25,7 @@
         </createTable>
 
         <rollback>
-            <dropTable tableName="hero" cascadeConstraints="true"/>
+            <dropTable tableName="item" cascadeConstraints="true"/>
         </rollback>
     </changeSet>
 
