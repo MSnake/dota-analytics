@@ -8,8 +8,9 @@
     <include file="2023-03-04--02-create_pro_player_table.xml" relativeToChangelogFile="true"/>
     <include file="2023-03-04--03-create_item_table.xml" relativeToChangelogFile="true"/>
     <include file="2023-03-04--04-create_hero_table.xml" relativeToChangelogFile="true"/>
-    <include file="2023-03-04--05-create_pro_team_roster_table.xml" relativeToChangelogFile="true"/>
-    <include file="2023-03-04--06-create_pro_team_official_match_table.xml" relativeToChangelogFile="true"/>
-    <include file="2023-03-04--07-create_pro_player_official_match_table.xml" relativeToChangelogFile="true"/>
+    <include file="2023-03-04--05-create_event_table.xml" relativeToChangelogFile="true"/>
+    <include file="2023-03-04--06-create_pro_team_roster_table.xml" relativeToChangelogFile="true"/>
+    <include file="2023-03-04--07-create_pro_team_official_match_table.xml" relativeToChangelogFile="true"/>
+    <include file="2023-03-04--08-create_pro_player_official_match_table.xml" relativeToChangelogFile="true"/>
 
 </databaseChangeLog>

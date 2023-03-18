@@ -1,38 +1,45 @@
 package com.analytics.dota.service;
 
 import com.analytics.dota.db.dao.ItemRepository;
-import com.analytics.dota.db.dao.ProTeamRepository;
-import com.analytics.dota.db.model.Hero;
 import com.analytics.dota.db.model.Item;
-import com.analytics.dota.db.model.ProTeam;
 import com.analytics.dota.mapper.ModelUpdater;
+import com.analytics.dota.utils.AnalyticsDotaException;
 import com.analytics.dota.utils.NotFoundException;
 import com.analytics.dota.utils.ValidationException;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class ItemService extends BaseEntityService {
 
     private final ItemRepository repository;
     private final ModelUpdater updater;
 
-    public Item create(Item data) {
+    public Item create(@NotNull Item data) {
+        Optional<Item> founded = findByItemId(data.getItemId());
+        if (founded.isPresent()) {
+            throw new AnalyticsDotaException("Item with item id " + data.getItemId() + " already created.");
+        }
         data.setCreateDate(LocalDateTime.now());
         data.setModifDate(LocalDateTime.now());
+        log.debug("ItemService::create {}", data);
         return repository.saveAndFlush(data);
     }
 
-    public Item update(Item data) {
+    public Item update(@NotNull Item data) {
         Item founded = repository.getReferenceById(data.getId());
         validateFields(founded, data);
         updater.item(founded, data);
+        log.debug("ItemService::update {}", data);
         return repository.saveAndFlush(founded);
     }
 
@@ -43,8 +50,9 @@ public class ItemService extends BaseEntityService {
     public boolean existsItemByItemId(@NotNull Integer id) {
         return repository.existsItemByItemId(id);
     }
-    public Item findByItemId(@NotNull Integer id) {
-        return repository.findByItemId(id).orElseThrow(() -> new NotFoundException("Not found item by item id = " + id));
+
+    public Optional<Item> findByItemId(@NotNull Integer id) {
+        return repository.findByItemId(id);
     }
 
     public List<Item> findAll() {
@@ -55,7 +63,7 @@ public class ItemService extends BaseEntityService {
         repository.deleteById(id);
     }
 
-    public void validateFields(Item source, Item updated){
+    public void validateFields(Item source, Item updated) {
         if (source.getItemId() != updated.getItemId()) {
             throw new ValidationException("Item id can't be changed.");
         }

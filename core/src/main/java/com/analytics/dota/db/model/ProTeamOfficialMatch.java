@@ -6,6 +6,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 import org.hibernate.annotations.UuidGenerator;
 
 import java.time.Instant;
@@ -16,6 +17,7 @@ import java.time.LocalTime;
 @Table(name = "pro_team_official_match")
 @Getter
 @Setter
+@ToString
 public class ProTeamOfficialMatch {
     @Id
     @Column(name = "id")
@@ -25,6 +27,8 @@ public class ProTeamOfficialMatch {
     private Long matchId;
     @Column(name = "event_name")
     private String eventName;
+    @Column(name = "event_id")
+    private String eventId;
     @Column(name = "radiant_team_id")
     private String radiantTeamId;
     @Column(name = "dire_team_id")
@@ -39,6 +43,10 @@ public class ProTeamOfficialMatch {
     private Boolean radiantWin;
     @Column(name = "match_date")
     private LocalDateTime matchDate;
+    @Column(name = "lobby_type")
+    private Byte lobbyType;
+    @Column(name = "first_blood_time")
+    private LocalTime firstBloodTime;
 
     // Radiant Bans
     @Column(name = "radiant_first_ban_hero_id")

@@ -1,39 +1,63 @@
 package com.analytics.dota.service;
 
 import com.analytics.dota.db.dao.ProPlayerOfficialMatchRepository;
+import com.analytics.dota.db.model.Item;
 import com.analytics.dota.db.model.ProPlayerOfficialMatch;
 import com.analytics.dota.mapper.ModelUpdater;
+import com.analytics.dota.utils.AnalyticsDotaException;
 import com.analytics.dota.utils.NotFoundException;
+import com.analytics.dota.utils.ValidationException;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class ProPlayerOfficialMatchService extends BaseEntityService {
 
     private final ProPlayerOfficialMatchRepository repository;
     private final ModelUpdater updater;
 
-    public ProPlayerOfficialMatch create(ProPlayerOfficialMatch data) {
+    public ProPlayerOfficialMatch create(@NotNull ProPlayerOfficialMatch data) {
+        Optional<ProPlayerOfficialMatch> founded = findByMatchId(data.getMatchId());
+        if (founded.isPresent()) {
+            throw new AnalyticsDotaException("Pro player official match with match id " + data.getMatchId() + " already created.");
+        }
         data.setCreateDate(LocalDateTime.now());
         data.setModifDate(LocalDateTime.now());
+        log.debug("ProPlayerOfficialMatchService::create {}", data);
         return repository.saveAndFlush(data);
     }
 
-    public ProPlayerOfficialMatch update(ProPlayerOfficialMatch data) {
+    public ProPlayerOfficialMatch update(@NotNull ProPlayerOfficialMatch data) {
         ProPlayerOfficialMatch founded = repository.getReferenceById(data.getId());
+        validateFields(founded, data);
         updater.proPlayerOfficialMatch(founded, data);
+        log.debug("ProPlayerOfficialMatchService::update {}", data);
         return repository.saveAndFlush(founded);
     }
 
-    public ProPlayerOfficialMatch findById(@NotBlank String id) {
+    public ProPlayerOfficialMatch getById(@NotBlank String id) {
         return repository.findById(id).orElseThrow(() -> new NotFoundException("Not found pro player official match by id = " + id));
+    }
+
+    public Optional<ProPlayerOfficialMatch> findByMatchId(@NotNull Long matchId) {
+        return repository.findByMatchId(matchId);
     }
 
     public void remove(@NotBlank String id) {
         repository.deleteById(id);
+    }
+
+    public void validateFields(ProPlayerOfficialMatch source, ProPlayerOfficialMatch updated) {
+        if (source.getMatchId() != updated.getMatchId()) {
+            throw new ValidationException("Match id can't be changed.");
+        }
     }
 }

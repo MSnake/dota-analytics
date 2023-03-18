@@ -21,7 +21,7 @@ public class ProPlayerOfficialMatch {
     @UuidGenerator(style = UuidGenerator.Style.TIME)
     private String id;
     @Column(name = "match_id")
-    private Integer matchId;
+    private Long matchId;
     @Column(name = "pro_player_id")
     private String proPlayerId;
     @Column(name = "pro_team_official_match_id")

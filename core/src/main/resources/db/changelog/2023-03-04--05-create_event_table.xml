@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="2023-03-04--05-create_event_table" author="ashigaev" dbms="postgresql">
+        <comment>Создание таблицы справочника турниров - event</comment>
+        <createTable tableName="event">
+            <column name="id" type="varchar(36)" remarks="Идентификатор записи в таблице">
+                <constraints primaryKey="true" primaryKeyName="pk_event" unique="true"/>
+            </column>
+            <column name="name" type="varchar(100)" remarks="Название турнира">
+                <constraints nullable="false"/>
+            </column>
+            <column name="event_id" type="int" remarks="Идентификатор турнира(leagueid)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="tier" type="varchar" remarks="Уровень турнира"/>
+            <column name="logo_url" type="varchar" remarks="URL логотипа турнира"/>
+            <column name="create_date" type="timestamp" remarks="Дата создания записи">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modif_date" type="timestamp" remarks="Дата последнего изменения записи">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <rollback>
+            <dropTable tableName="event" cascadeConstraints="true"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

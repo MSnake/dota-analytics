@@ -5,6 +5,7 @@ import com.analytics.dota.db.model.ProTeamRoster;
 import com.analytics.dota.mapper.ModelUpdater;
 import com.analytics.dota.utils.NotFoundException;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -18,13 +19,13 @@ public class ProTeamRosterService extends BaseEntityService {
     private final ProTeamRosterRepository repository;
     private final ModelUpdater updater;
 
-    public ProTeamRoster create(ProTeamRoster data) {
+    public ProTeamRoster create(@NotNull ProTeamRoster data) {
         data.setCreateDate(LocalDateTime.now());
         data.setModifDate(LocalDateTime.now());
         return repository.saveAndFlush(data);
     }
 
-    public ProTeamRoster update(ProTeamRoster data) {
+    public ProTeamRoster update(@NotNull ProTeamRoster data) {
         ProTeamRoster founded = repository.getReferenceById(data.getId());
         updater.proTeamRoster(founded, data);
         return repository.saveAndFlush(founded);

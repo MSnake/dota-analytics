@@ -1,14 +1,10 @@
 package com.analytics.dota.controller;
 
 import com.analytics.dota.db.model.Hero;
-import com.analytics.dota.db.model.Item;
 import com.analytics.dota.mapper.ModelMapper;
 import com.analytics.dota.model.request.HeroRequestDto;
-import com.analytics.dota.model.request.ItemRequestDto;
 import com.analytics.dota.model.response.HeroResponseDto;
-import com.analytics.dota.model.response.ItemResponseDto;
 import com.analytics.dota.service.HeroService;
-import com.analytics.dota.service.ItemService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -40,7 +36,7 @@ public class HeroController {
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Получение информации о герое")
     public HeroResponseDto findById(@Parameter(description = "идентификатор героя", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
-        return mapper.heroToHeroResponseDto(service.findById(id));
+        return mapper.heroToHeroResponseDto(service.getById(id));
     }
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)

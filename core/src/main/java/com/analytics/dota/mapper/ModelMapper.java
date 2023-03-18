@@ -1,10 +1,7 @@
 package com.analytics.dota.mapper;
 
 import com.analytics.dota.db.model.*;
-import com.analytics.dota.model.opendota.HeroInfo;
-import com.analytics.dota.model.opendota.ItemInfo;
-import com.analytics.dota.model.opendota.ProMatchInfo;
-import com.analytics.dota.model.opendota.TeamInfo;
+import com.analytics.dota.model.opendota.*;
 import com.analytics.dota.model.request.*;
 import com.analytics.dota.model.response.*;
 import org.mapstruct.Mapper;
@@ -74,6 +71,17 @@ public interface ModelMapper {
     @Mapping(target = "iconUrl", source = "heroInfo.icon")
     @Mapping(target = "id", ignore = true)
     Hero heroInfoToHero(HeroInfo heroInfo);
+
+    // Event Mappers
+    Event eventRequestDtoToEvent(EventRequestDto eventRequestDto);
+
+    EventRequestDto eventToEventRequestDto(Event event);
+
+    EventResponseDto eventToEventResponseDto(Event event);
+
+    @Mapping(target = "eventId", source = "leagueInfo.leagueId")
+    @Mapping(target = "id", ignore = true)
+    Event leagueInfoToEvent(LeagueInfo leagueInfo);
 
     // ProTeamOfficialMatch Mappers
     ProTeamOfficialMatch proTeamOfficialMatchRequestDtoToProTeamOfficialMatch(ProTeamOfficialMatchRequestDto proTeamOfficialMatchRequestDto);

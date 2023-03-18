@@ -3,7 +3,7 @@
                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
 
-    <changeSet id="2023-03-04--05-create_pro_team_roster_table" author="ashigaev" dbms="postgresql">
+    <changeSet id="2023-03-04--06-create_pro_team_roster_table" author="ashigaev" dbms="postgresql">
         <comment>Создание таблицы составов про команд" - pro_team_roster</comment>
         <createTable tableName="pro_team_roster">
             <column name="id" type="varchar(36)" remarks="Идентификатор записи в таблице">
@@ -35,7 +35,7 @@
         </rollback>
     </changeSet>
 
-    <changeSet id="2023-03-04--03-create_pro_team_roster_table(add constraints)" author="ashigaev" dbms="postgresql">
+    <changeSet id="2023-03-04--06-create_pro_team_roster_table(add constraints)" author="ashigaev" dbms="postgresql">
         <comment>Добавление constraint'ов таблицы pro_team_roster</comment>
         <addForeignKeyConstraint baseTableName="pro_team_roster"
                                  baseColumnNames="pro_team_id"

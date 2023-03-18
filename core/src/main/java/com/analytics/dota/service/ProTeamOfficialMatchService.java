@@ -1,34 +1,44 @@
 package com.analytics.dota.service;
 
 import com.analytics.dota.db.dao.ProTeamOfficialMatchRepository;
-import com.analytics.dota.db.dao.ProTeamRepository;
-import com.analytics.dota.db.model.ProTeam;
 import com.analytics.dota.db.model.ProTeamOfficialMatch;
 import com.analytics.dota.mapper.ModelUpdater;
+import com.analytics.dota.utils.AnalyticsDotaException;
 import com.analytics.dota.utils.NotFoundException;
+import com.analytics.dota.utils.ValidationException;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class ProTeamOfficialMatchService extends BaseEntityService {
 
     private final ProTeamOfficialMatchRepository repository;
     private final ModelUpdater updater;
 
-    public ProTeamOfficialMatch create(ProTeamOfficialMatch data) {
+    public ProTeamOfficialMatch create(@NotNull ProTeamOfficialMatch data) {
+        Optional<ProTeamOfficialMatch> founded = findByMatchId(data.getMatchId());
+        if (founded.isPresent()) {
+            throw new AnalyticsDotaException("Pro team official match with match id " + data.getMatchId() + " already created.");
+        }
         data.setCreateDate(LocalDateTime.now());
         data.setModifDate(LocalDateTime.now());
+        log.debug("ProTeamOfficialMatch::create {}", data);
         return repository.saveAndFlush(data);
     }
 
-    public ProTeamOfficialMatch update(ProTeamOfficialMatch data) {
+    public ProTeamOfficialMatch update(@NotNull ProTeamOfficialMatch data) {
         ProTeamOfficialMatch founded = repository.getReferenceById(data.getId());
+        validateFields(founded, data);
         updater.proTeamOfficialMatch(founded, data);
+        log.debug("ProTeamOfficialMatch::update {}", founded);
         return repository.saveAndFlush(founded);
     }
 
@@ -36,7 +46,21 @@ public class ProTeamOfficialMatchService extends BaseEntityService {
         return repository.findById(id).orElseThrow(() -> new NotFoundException("Not found pro team official match by id = " + id));
     }
 
+    public Optional<ProTeamOfficialMatch> findByMatchId(@NotNull Long matchId) {
+        return repository.findByMatchId(matchId);
+    }
+
+    public Optional<Long> findMinMatchId() {
+        return repository.findMinMatchId();
+    }
+
     public void remove(@NotBlank String id) {
         repository.deleteById(id);
+    }
+
+    public void validateFields(ProTeamOfficialMatch source, ProTeamOfficialMatch updated) {
+        if (source.getMatchId() != updated.getMatchId()) {
+            throw new ValidationException("Match id can't be changed.");
+        }
     }
 }

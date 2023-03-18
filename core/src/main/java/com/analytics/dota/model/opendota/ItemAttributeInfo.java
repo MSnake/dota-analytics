@@ -3,11 +3,13 @@ package com.analytics.dota.model.opendota;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.ToString;
 
 import java.util.List;
 
 @Getter
 @Setter
+@ToString
 @NoArgsConstructor
 public class ItemAttributeInfo {
     private String key;

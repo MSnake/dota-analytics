@@ -28,6 +28,10 @@ public interface ModelUpdater {
 
     @Mapping(target = "createDate", ignore = true)
     @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")
+    void event(@MappingTarget Event target, Event source);
+
+    @Mapping(target = "createDate", ignore = true)
+    @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")
     void proPlayer(@MappingTarget ProPlayer target, ProPlayer source);
 
     @Mapping(target = "createDate", ignore = true)

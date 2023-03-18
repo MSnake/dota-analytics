@@ -24,6 +24,8 @@ public class ProTeamOfficialMatchResponseDto {
     @NotBlank
     private String eventName;
     @NotBlank
+    private String eventId;
+    @NotBlank
     private String radiantTeamId;
     @NotBlank
     private String direTeamId;
@@ -37,6 +39,10 @@ public class ProTeamOfficialMatchResponseDto {
     private Boolean radiantWin;
     @NotNull
     private LocalDateTime matchDate;
+    @NotNull
+    private Byte lobbyType;
+    @NotNull
+    private LocalTime firstBloodTime;
 
     // Radiant Bans
     @NotBlank

@@ -18,7 +18,7 @@ public class ProPlayerOfficialMatchResponseDto {
     @NotBlank
     private String id;
     @NotNull
-    private Integer matchId;
+    private Long matchId;
     @NotBlank
     private String proPlayerId;
     @NotBlank

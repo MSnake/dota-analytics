@@ -1,12 +1,11 @@
 package com.analytics.dota.controller;
 
-import com.analytics.dota.db.model.ProTeamOfficialMatch;
 import com.analytics.dota.mapper.ModelMapper;
 import com.analytics.dota.model.opendota.HeroInfo;
 import com.analytics.dota.model.opendota.ItemInfo;
 import com.analytics.dota.model.opendota.ProMatchInfo;
 import com.analytics.dota.model.response.ProTeamOfficialMatchResponseDto;
-import com.analytics.dota.service.OpenDotaClient;
+import com.analytics.dota.service.opendota.OpenDotaClient;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -17,7 +16,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.time.LocalTime;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;

@@ -3,10 +3,13 @@ package com.analytics.dota.service;
 import com.analytics.dota.db.dao.ProTeamRepository;
 import com.analytics.dota.db.model.ProTeam;
 import com.analytics.dota.mapper.ModelUpdater;
+import com.analytics.dota.utils.AnalyticsDotaException;
 import com.analytics.dota.utils.NotFoundException;
+import com.analytics.dota.utils.ValidationException;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -15,29 +18,28 @@ import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class ProTeamService extends BaseEntityService {
 
     private final ProTeamRepository repository;
     private final ModelUpdater updater;
 
-    public ProTeam create(ProTeam data) {
-        ProTeam result;
+    public ProTeam create(@NotNull ProTeam data) {
         Optional<ProTeam> founded = findByTeamId(data.getTeamId());
         if (founded.isPresent()) {
-            data.setId(founded.get().getId());
-            data.setModifDate(LocalDateTime.now());
-            result = update(data);
-        } else {
-            data.setCreateDate(LocalDateTime.now());
-            data.setModifDate(LocalDateTime.now());
-            result = repository.saveAndFlush(data);
+            throw new AnalyticsDotaException("Pro team with team id " + data.getTeamId() + " already created.");
         }
-        return result;
+        data.setCreateDate(LocalDateTime.now());
+        data.setModifDate(LocalDateTime.now());
+        log.debug("ProTeamService::create {}", data);
+        return repository.saveAndFlush(data);
     }
 
-    public ProTeam update(ProTeam data) {
+    public ProTeam update(@NotNull ProTeam data) {
         ProTeam founded = repository.getReferenceById(data.getId());
+        validateFields(founded, data);
         updater.proTeam(founded, data);
+        log.debug("ProTeamService::update {}", data);
         return repository.saveAndFlush(founded);
     }
 
@@ -55,5 +57,11 @@ public class ProTeamService extends BaseEntityService {
 
     public void remove(@NotBlank String id) {
         repository.deleteById(id);
+    }
+
+    public void validateFields(ProTeam source, ProTeam updated) {
+        if (source.getTeamId() != updated.getTeamId()) {
+            throw new ValidationException("Team id can't be changed.");
+        }
     }
 }
