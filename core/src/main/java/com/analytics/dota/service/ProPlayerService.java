@@ -2,7 +2,6 @@ package com.analytics.dota.service;
 
 import com.analytics.dota.db.dao.ProPlayerRepository;
 import com.analytics.dota.db.model.ProPlayer;
-import com.analytics.dota.db.model.ProPlayerOfficialMatch;
 import com.analytics.dota.mapper.ModelUpdater;
 import com.analytics.dota.utils.AnalyticsDotaException;
 import com.analytics.dota.utils.NotFoundException;
@@ -12,6 +11,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -25,6 +25,7 @@ public class ProPlayerService extends BaseEntityService {
     private final ProPlayerRepository repository;
     private final ModelUpdater updater;
 
+    @Transactional
     public ProPlayer create(@NotNull ProPlayer data) {
         Optional<ProPlayer> founded = findByAccountId(data.getAccountId());
         if (founded.isPresent()) {
@@ -36,6 +37,7 @@ public class ProPlayerService extends BaseEntityService {
         return repository.saveAndFlush(data);
     }
 
+    @Transactional
     public ProPlayer update(@NotNull ProPlayer data) {
         ProPlayer founded = repository.getReferenceById(data.getId());
         validateFields(founded, data);

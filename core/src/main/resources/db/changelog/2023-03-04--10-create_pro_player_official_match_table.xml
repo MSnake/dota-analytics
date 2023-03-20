@@ -3,7 +3,7 @@
                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
 
-    <changeSet id="2023-03-04--08-create_pro_player_official_match_table" author="ashigaev" dbms="postgresql">
+    <changeSet id="2023-03-04--10-create_pro_player_official_match_table" author="ashigaev" dbms="postgresql">
         <comment>Создание таблицы игр про игроков в рамках официальных матчей про команд - pro_player_official_match</comment>
         <createTable tableName="pro_player_official_match">
             <column name="id" type="varchar(36)" remarks="Идентификатор записи в таблице">
@@ -69,7 +69,7 @@
         </rollback>
     </changeSet>
 
-    <changeSet id="2023-03-04--08-create_pro_player_official_match_table(add constraints)" author="ashigaev" dbms="postgresql">
+    <changeSet id="2023-03-04--10-create_pro_player_official_match_table(add constraints)" author="ashigaev" dbms="postgresql">
         <comment>Добавление constraint'ов таблицы pro_player_official_match</comment>
         <addForeignKeyConstraint baseTableName="pro_player_official_match"
                                  baseColumnNames="pro_player_id"

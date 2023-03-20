@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="2023-03-04--08-create_team_hero_ban_table" author="ashigaev" dbms="postgresql">
+        <comment>Создание таблицы банов героев команды - team_hero_ban</comment>
+        <createTable tableName="team_hero_ban">
+            <column name="id" type="varchar(36)" remarks="Идентификатор записи в таблице">
+                <constraints primaryKey="true" primaryKeyName="pk_hero_ban" unique="true"/>
+            </column>
+            <column name="first_ban_hero_id" type="varchar(36)" remarks="Идентификатор записи героя первого бана команды">
+                <constraints nullable="true"/>
+            </column>
+            <column name="second_ban_hero_id" type="varchar(36)" remarks="Идентификатор записи героя второго бана команды">
+                <constraints nullable="true"/>
+            </column>
+            <column name="third_ban_hero_id" type="varchar(36)" remarks="Идентификатор записи героя третьего бана команды">
+                <constraints nullable="true"/>
+            </column>
+            <column name="fourth_ban_hero_id" type="varchar(36)" remarks="Идентификатор записи героя четвертого бана команды">
+                <constraints nullable="true"/>
+            </column>
+            <column name="fifth_ban_hero_id" type="varchar(36)" remarks="Идентификатор записи героя пятого бана команды">
+                <constraints nullable="true"/>
+            </column>
+            <column name="sixth_ban_hero_id" type="varchar(36)" remarks="Идентификатор записи героя шестого бана команды">
+                <constraints nullable="true"/>
+            </column>
+            <column name="seventh_ban_hero_id" type="varchar(36)" remarks="Идентификатор записи героя седьмого бана команды">
+                <constraints nullable="true"/>
+            </column>
+
+            <column name="create_date" type="timestamp" remarks="Дата создания записи">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modif_date" type="timestamp" remarks="Дата последнего изменения записи">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <rollback>
+            <dropTable tableName="team_hero_ban" cascadeConstraints="true"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="2023-03-04--08-create_team_hero_ban_table(add constraints)" author="ashigaev" dbms="postgresql">
+        <comment>Добавление constraint'ов таблицы team_hero_ban</comment>
+        <addForeignKeyConstraint baseTableName="team_hero_ban"
+                                 baseColumnNames="first_ban_hero_id"
+                                 constraintName="fk_first_ban_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="team_hero_ban"
+                                 baseColumnNames="second_ban_hero_id"
+                                 constraintName="fk_second_ban_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="team_hero_ban"
+                                 baseColumnNames="third_ban_hero_id"
+                                 constraintName="fk_third_ban_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="team_hero_ban"
+                                 baseColumnNames="fourth_ban_hero_id"
+                                 constraintName="fk_fourth_ban_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="team_hero_ban"
+                                 baseColumnNames="fifth_ban_hero_id"
+                                 constraintName="fk_fifth_ban_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="team_hero_ban"
+                                 baseColumnNames="sixth_ban_hero_id"
+                                 constraintName="fk_sixth_ban_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="team_hero_ban"
+                                 baseColumnNames="seventh_ban_hero_id"
+                                 constraintName="fk_seventh_ban_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+    </changeSet>
+
+</databaseChangeLog>

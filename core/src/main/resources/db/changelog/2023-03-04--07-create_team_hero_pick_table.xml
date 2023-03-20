@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="2023-03-04--07-create_team_hero_pick_table" author="ashigaev" dbms="postgresql">
+        <comment>Создание таблицы пиков героев команды - team_hero_pick</comment>
+        <createTable tableName="team_hero_pick">
+            <column name="id" type="varchar(36)" remarks="Идентификатор записи в таблице">
+                <constraints primaryKey="true" primaryKeyName="pk_team_hero_pick" unique="true"/>
+            </column>
+            <column name="first_pick_hero_id" type="varchar(36)" remarks="Идентификатор записи героя первого пика команды">
+                <constraints nullable="true"/>
+            </column>
+            <column name="second_pick_hero_id" type="varchar(36)" remarks="Идентификатор записи героя второго пика команды">
+                <constraints nullable="true"/>
+            </column>
+            <column name="third_pick_hero_id" type="varchar(36)" remarks="Идентификатор записи героя третьего пика команды">
+                <constraints nullable="true"/>
+            </column>
+            <column name="fourth_pick_hero_id" type="varchar(36)" remarks="Идентификатор записи героя четвертого пика команды">
+                <constraints nullable="true"/>
+            </column>
+            <column name="fifth_pick_hero_id" type="varchar(36)" remarks="Идентификатор записи героя пятого пика команды">
+                <constraints nullable="true"/>
+            </column>
+            <column name="create_date" type="timestamp" remarks="Дата создания записи">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modif_date" type="timestamp" remarks="Дата последнего изменения записи">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <rollback>
+            <dropTable tableName="team_hero_pick" cascadeConstraints="true"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="2023-03-04--07-create_team_hero_pick_table(add constraints)" author="ashigaev" dbms="postgresql">
+        <comment>Добавление constraint'ов таблицы team_hero_pick</comment>
+        <addForeignKeyConstraint baseTableName="team_hero_pick"
+                                 baseColumnNames="first_pick_hero_id"
+                                 constraintName="fk_first_pick_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="team_hero_pick"
+                                 baseColumnNames="second_pick_hero_id"
+                                 constraintName="fk_second_pick_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="team_hero_pick"
+                                 baseColumnNames="third_pick_hero_id"
+                                 constraintName="fk_third_pick_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="team_hero_pick"
+                                 baseColumnNames="fourth_pick_hero_id"
+                                 constraintName="fk_fourth_pick_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="team_hero_pick"
+                                 baseColumnNames="fifth_pick_hero_id"
+                                 constraintName="fk_fifth_pick_hero"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+    </changeSet>
+
+</databaseChangeLog>

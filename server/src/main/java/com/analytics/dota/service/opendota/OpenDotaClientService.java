@@ -2,12 +2,16 @@ package com.analytics.dota.service.opendota;
 
 import com.analytics.dota.db.model.ProTeam;
 import com.analytics.dota.mapper.ModelMapper;
-import com.analytics.dota.model.opendota.*;
+import com.analytics.dota.model.opendota.HeroInfo;
+import com.analytics.dota.model.opendota.ItemInfo;
+import com.analytics.dota.model.opendota.MatchInfo;
+import com.analytics.dota.model.opendota.ProMatchInfo;
+import com.analytics.dota.model.opendota.TeamInfo;
 import com.analytics.dota.service.HeroService;
 import com.analytics.dota.service.ItemService;
 import com.analytics.dota.service.ProTeamOfficialMatchService;
 import com.analytics.dota.service.ProTeamService;
-import com.analytics.dota.utils.NotFoundException;
+import com.analytics.dota.utils.exceptions.OpenDotaEmptyResponseException;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -38,7 +42,9 @@ public class OpenDotaClientService {
 
     public TeamInfo getTeamInfo(@NotNull Integer proTeamId) {
         TeamInfo result = openDotaClient.getTeamById(proTeamId);
-        if (result == null) throw new NotFoundException("Empty response from open dota for team id = " + proTeamId);
+        if (result == null) {
+            throw new OpenDotaEmptyResponseException("Empty response from open dota for team id = " + proTeamId);
+        }
         return result;
     }
 
@@ -61,6 +67,10 @@ public class OpenDotaClientService {
     }
 
     public MatchInfo getMatchInfoById(@NotNull Long matchId) {
-        return openDotaClient.getMatchById(matchId);
+        MatchInfo result = openDotaClient.getMatchById(matchId);
+        if (result == null) {
+            throw new OpenDotaEmptyResponseException("Empty response from open dota for match id = " + matchId);
+        }
+        return result;
     }
 }

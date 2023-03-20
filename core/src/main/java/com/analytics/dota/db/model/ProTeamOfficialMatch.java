@@ -9,7 +9,6 @@ import lombok.Setter;
 import lombok.ToString;
 import org.hibernate.annotations.UuidGenerator;
 
-import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
@@ -47,60 +46,16 @@ public class ProTeamOfficialMatch {
     private Byte lobbyType;
     @Column(name = "first_blood_time")
     private LocalTime firstBloodTime;
-
-    // Radiant Bans
-    @Column(name = "radiant_first_ban_hero_id")
-    private String radiantFirstBanHeroId;
-    @Column(name = "radiant_second_ban_hero_id")
-    private String radiantSecondBanHeroId;
-    @Column(name = "radiant_third_ban_hero_id")
-    private String radiantThirdBanHeroId;
-    @Column(name = "radiant_fourth_ban_hero_id")
-    private String radiantFourthBanHeroId;
-    @Column(name = "radiant_fifth_ban_hero_id")
-    private String radiantFifthBanHeroId;
-    @Column(name = "radiant_sixth_ban_hero_id")
-    private String radiantSixthBanHeroId;
-    @Column(name = "radiant_seventh_ban_hero_id")
-    private String radiantSeventhBanHeroId;
-    // Dire Bans
-    @Column(name = "dire_first_ban_hero_id")
-    private String direFirstBanHeroId;
-    @Column(name = "dire_second_ban_hero_id")
-    private String direSecondBanHeroId;
-    @Column(name = "dire_third_ban_hero_id")
-    private String direThirdBanHeroId;
-    @Column(name = "dire_fourth_ban_hero_id")
-    private String direFourthBanHeroId;
-    @Column(name = "dire_fifth_ban_hero_id")
-    private String direFifthBanHeroId;
-    @Column(name = "dire_sixth_ban_hero_id")
-    private String direSixthBanHeroId;
-    @Column(name = "dire_seventh_ban_hero_id")
-    private String direSeventhBanHeroId;
-    // Radiant Picks
-    @Column(name = "radiant_first_pick_hero_id")
-    private String radiantFirstPickHeroId;
-    @Column(name = "radiant_second_pick_hero_id")
-    private String radiantSecondPickHeroId;
-    @Column(name = "radiant_third_pick_hero_id")
-    private String radiantThirdPickHeroId;
-    @Column(name = "radiant_fourth_pick_hero_id")
-    private String radiantFourthPickHeroId;
-    @Column(name = "radiant_fifth_pick_hero_id")
-    private String radiantFifthPickHeroId;
-    // Dire Picks
-    @Column(name = "dire_first_pick_hero_id")
-    private String direFirstPickHeroId;
-    @Column(name = "dire_second_pick_hero_id")
-    private String direSecondPickHeroId;
-    @Column(name = "dire_third_pick_hero_id")
-    private String direThirdPickHeroId;
-    @Column(name = "dire_fourth_pick_hero_id")
-    private String direFourthPickHeroId;
-    @Column(name = "dire_fifth_pick_hero_id")
-    private String direFifthPickHeroId;
-
+    // Radiant Pick/Bans
+    @Column(name = "radiant_picks_id")
+    private String radiantPicksId;
+    @Column(name = "radiant_bans_id")
+    private String radiantBansId;
+    // Dire Pick/Bans
+    @Column(name = "dire_picks_id")
+    private String direPicksId;
+    @Column(name = "dire_bans_id")
+    private String direBansId;
     @Column(name = "create_date")
     private LocalDateTime createDate;
     @Column(name = "modif_date")

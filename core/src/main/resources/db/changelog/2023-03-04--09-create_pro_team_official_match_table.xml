@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="2023-03-04--09-create_pro_team_official_match_table" author="ashigaev" dbms="postgresql">
+        <comment>Создание таблицы официальных матчей про команд - pro_team_official_match</comment>
+        <createTable tableName="pro_team_official_match">
+            <column name="id" type="varchar(36)" remarks="Идентификатор записи в таблице">
+                <constraints primaryKey="true" primaryKeyName="pk_pro_team_official_match" unique="true"/>
+            </column>
+            <column name="match_id" type="bigint" remarks="Идентификатор матча">
+                <constraints nullable="false"/>
+            </column>
+            <column name="event_name" type="varchar(255)" remarks="Название турнира">
+                <constraints nullable="false"/>
+            </column>
+            <column name="event_id" type="varchar(36)" remarks="Идентификатор турнира">
+                <constraints nullable="false"/>
+            </column>
+            <column name="radiant_team_id" type="varchar(36)" remarks="Идентификатор команды сил света">
+                <constraints nullable="true"/>
+            </column>
+            <column name="dire_team_id" type="varchar(36)" remarks="Идентификатор команды сил тьмы">
+                <constraints nullable="true"/>
+            </column>
+            <column name="radiant_score" type="int" remarks="Количество убийств команды сил света">
+                <constraints nullable="false"/>
+            </column>
+            <column name="dire_score" type="int" remarks="Количество убийств команды сил тьмы">
+                <constraints nullable="false"/>
+            </column>
+            <column name="duration" type="time" remarks="Длительность матча">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_radiant_win" type="boolean" remarks="Признак победы сил света"/>
+            <column name="match_date" type="timestamp" remarks="Дата/время матча">
+                <constraints nullable="false"/>
+            </column>
+            <column name="lobby_type" type="int" remarks="Тип лобби">
+                <constraints nullable="false"/>
+            </column>
+            <column name="first_blood_time" type="time" remarks="Время первого убийства в матче">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="radiant_picks_id" type="varchar(36)" remarks="Идентификатор записи с информацией о пиках сил света">
+                <constraints nullable="true"/>
+            </column>
+            <column name="radiant_bans_id" type="varchar(36)" remarks="Идентификатор записи с информацией о банах сил света">
+                <constraints nullable="true"/>
+            </column>
+            <column name="dire_picks_id" type="varchar(36)" remarks="Идентификатор записи с информацией о пиках сил тьмы">
+                <constraints nullable="true"/>
+            </column>
+            <column name="dire_bans_id" type="varchar(36)" remarks="Идентификатор записи с информацией о банах сил тьмы">
+                <constraints nullable="true"/>
+            </column>
+
+            <column name="create_date" type="timestamp" remarks="Дата создания записи">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modif_date" type="timestamp" remarks="Дата последнего изменения записи">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <rollback>
+            <dropTable tableName="pro_team_official_match" cascadeConstraints="true"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="2023-03-04--09-create_pro_team_official_match_table(add constraints)" author="ashigaev" dbms="postgresql">
+        <comment>Добавление constraint'ов таблицы pro_team_official_match</comment>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="radiant_team_id"
+                                 constraintName="fk_radiant_team"
+                                 referencedTableName="pro_team"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="dire_team_id"
+                                 constraintName="fk_dire_team"
+                                 referencedTableName="pro_team"
+                                 referencedColumnNames="id"/>
+        <!-- RADIANT PICK/BANS CONSTRAINTS -->
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="radiant_picks_id"
+                                 constraintName="fk_radiant_picks"
+                                 referencedTableName="team_hero_pick"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="radiant_bans_id"
+                                 constraintName="fk_radiant_bans"
+                                 referencedTableName="team_hero_ban"
+                                 referencedColumnNames="id"/>
+        <!-- DIRE PICK/BANS CONSTRAINTS -->
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="dire_picks_id"
+                                 constraintName="fk_dire_picks"
+                                 referencedTableName="team_hero_pick"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                 baseColumnNames="dire_bans_id"
+                                 constraintName="fk_dire_bans"
+                                 referencedTableName="team_hero_ban"
+                                 referencedColumnNames="id"/>
+    </changeSet>
+
+</databaseChangeLog>

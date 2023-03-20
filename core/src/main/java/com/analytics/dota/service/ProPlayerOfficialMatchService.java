@@ -1,7 +1,6 @@
 package com.analytics.dota.service;
 
 import com.analytics.dota.db.dao.ProPlayerOfficialMatchRepository;
-import com.analytics.dota.db.model.Item;
 import com.analytics.dota.db.model.ProPlayerOfficialMatch;
 import com.analytics.dota.mapper.ModelUpdater;
 import com.analytics.dota.utils.AnalyticsDotaException;
@@ -12,6 +11,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.Optional;
@@ -24,6 +24,7 @@ public class ProPlayerOfficialMatchService extends BaseEntityService {
     private final ProPlayerOfficialMatchRepository repository;
     private final ModelUpdater updater;
 
+    @Transactional
     public ProPlayerOfficialMatch create(@NotNull ProPlayerOfficialMatch data) {
         Optional<ProPlayerOfficialMatch> founded = findByMatchId(data.getMatchId());
         if (founded.isPresent()) {
@@ -35,6 +36,7 @@ public class ProPlayerOfficialMatchService extends BaseEntityService {
         return repository.saveAndFlush(data);
     }
 
+    @Transactional
     public ProPlayerOfficialMatch update(@NotNull ProPlayerOfficialMatch data) {
         ProPlayerOfficialMatch founded = repository.getReferenceById(data.getId());
         validateFields(founded, data);

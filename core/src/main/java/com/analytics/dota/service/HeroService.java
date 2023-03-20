@@ -1,7 +1,6 @@
 package com.analytics.dota.service;
 
 import com.analytics.dota.db.dao.HeroRepository;
-import com.analytics.dota.db.model.Event;
 import com.analytics.dota.db.model.Hero;
 import com.analytics.dota.mapper.ModelUpdater;
 import com.analytics.dota.utils.AnalyticsDotaException;
@@ -12,6 +11,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -25,6 +25,7 @@ public class HeroService extends BaseEntityService {
     private final HeroRepository repository;
     private final ModelUpdater updater;
 
+    @Transactional
     public Hero create(@NotNull Hero data) {
         Optional<Hero> founded = findByHeroId(data.getHeroId());
         if (founded.isPresent()) {
@@ -36,6 +37,7 @@ public class HeroService extends BaseEntityService {
         return repository.saveAndFlush(data);
     }
 
+    @Transactional
     public Hero update(@NotNull Hero data) {
         Hero founded = repository.getReferenceById(data.getId());
         validateFields(founded, data);
@@ -64,7 +66,7 @@ public class HeroService extends BaseEntityService {
         repository.deleteById(id);
     }
 
-    public void validateFields(Hero source, Hero updated){
+    public void validateFields(Hero source, Hero updated) {
         if (source.getHeroId() != updated.getHeroId()) {
             throw new ValidationException("Hero id can't be changed.");
         }

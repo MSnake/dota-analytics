@@ -14,4 +14,7 @@ public interface ProTeamOfficialMatchRepository extends JpaRepository<ProTeamOff
     Optional<Long> findMinMatchId();
 
     Optional<ProTeamOfficialMatch> findByMatchId(Long matchId);
+
+    @Query("select max(matchId) from ProTeamOfficialMatch")
+    Optional<Long> findMaxMatchId();
 }

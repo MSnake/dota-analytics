@@ -11,6 +11,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.Optional;
@@ -23,6 +24,7 @@ public class ProTeamOfficialMatchService extends BaseEntityService {
     private final ProTeamOfficialMatchRepository repository;
     private final ModelUpdater updater;
 
+    @Transactional
     public ProTeamOfficialMatch create(@NotNull ProTeamOfficialMatch data) {
         Optional<ProTeamOfficialMatch> founded = findByMatchId(data.getMatchId());
         if (founded.isPresent()) {
@@ -34,6 +36,7 @@ public class ProTeamOfficialMatchService extends BaseEntityService {
         return repository.saveAndFlush(data);
     }
 
+    @Transactional
     public ProTeamOfficialMatch update(@NotNull ProTeamOfficialMatch data) {
         ProTeamOfficialMatch founded = repository.getReferenceById(data.getId());
         validateFields(founded, data);
@@ -52,6 +55,10 @@ public class ProTeamOfficialMatchService extends BaseEntityService {
 
     public Optional<Long> findMinMatchId() {
         return repository.findMinMatchId();
+    }
+
+    public Optional<Long> findMaxMatchId() {
+        return repository.findMaxMatchId();
     }
 
     public void remove(@NotBlank String id) {

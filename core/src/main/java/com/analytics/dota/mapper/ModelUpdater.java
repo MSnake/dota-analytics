@@ -1,6 +1,15 @@
 package com.analytics.dota.mapper;
 
-import com.analytics.dota.db.model.*;
+import com.analytics.dota.db.model.Event;
+import com.analytics.dota.db.model.Hero;
+import com.analytics.dota.db.model.Item;
+import com.analytics.dota.db.model.ProPlayer;
+import com.analytics.dota.db.model.ProPlayerOfficialMatch;
+import com.analytics.dota.db.model.ProTeam;
+import com.analytics.dota.db.model.ProTeamOfficialMatch;
+import com.analytics.dota.db.model.ProTeamRoster;
+import com.analytics.dota.db.model.TeamHeroBan;
+import com.analytics.dota.db.model.TeamHeroPick;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
@@ -29,6 +38,14 @@ public interface ModelUpdater {
     @Mapping(target = "createDate", ignore = true)
     @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")
     void event(@MappingTarget Event target, Event source);
+
+    @Mapping(target = "createDate", ignore = true)
+    @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")
+    void teamHeroPick(@MappingTarget TeamHeroPick target, TeamHeroPick source);
+
+    @Mapping(target = "createDate", ignore = true)
+    @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")
+    void teamHeroBan(@MappingTarget TeamHeroBan target, TeamHeroBan source);
 
     @Mapping(target = "createDate", ignore = true)
     @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")

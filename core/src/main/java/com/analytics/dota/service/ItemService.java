@@ -11,6 +11,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -24,6 +25,7 @@ public class ItemService extends BaseEntityService {
     private final ItemRepository repository;
     private final ModelUpdater updater;
 
+    @Transactional
     public Item create(@NotNull Item data) {
         Optional<Item> founded = findByItemId(data.getItemId());
         if (founded.isPresent()) {
@@ -35,6 +37,7 @@ public class ItemService extends BaseEntityService {
         return repository.saveAndFlush(data);
     }
 
+    @Transactional
     public Item update(@NotNull Item data) {
         Item founded = repository.getReferenceById(data.getId());
         validateFields(founded, data);

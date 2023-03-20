@@ -1,6 +1,10 @@
 package com.analytics.dota.service.opendota;
 
-import com.analytics.dota.model.opendota.*;
+import com.analytics.dota.model.opendota.HeroInfo;
+import com.analytics.dota.model.opendota.ItemInfo;
+import com.analytics.dota.model.opendota.MatchInfo;
+import com.analytics.dota.model.opendota.ProMatchInfo;
+import com.analytics.dota.model.opendota.TeamInfo;
 import org.springframework.retry.annotation.Backoff;
 import org.springframework.retry.annotation.Retryable;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -16,37 +20,37 @@ import java.util.Map;
 public interface OpenDotaClient {
 
     @GetExchange("/constants/items")
-    @Retryable(maxAttempts=5, value = WebClientResponseException.TooManyRequests.class,
+    @Retryable(maxAttempts = 5, value = {WebClientResponseException.class, IllegalStateException.class},
             backoff = @Backoff(delay = 60000, multiplier = 2))
     Map<String, ItemInfo> getAllItems();
 
     @GetExchange("/constants/heroes")
-    @Retryable(maxAttempts=5, value = WebClientResponseException.TooManyRequests.class,
+    @Retryable(maxAttempts = 5, value = {WebClientResponseException.class, IllegalStateException.class},
             backoff = @Backoff(delay = 60000, multiplier = 2))
     Map<String, HeroInfo> getAllHeroes();
 
     @GetExchange("/proMatches")
-    @Retryable(maxAttempts=5, value = WebClientResponseException.TooManyRequests.class,
+    @Retryable(maxAttempts = 5, value = {WebClientResponseException.class, IllegalStateException.class},
             backoff = @Backoff(delay = 60000, multiplier = 2))
     List<ProMatchInfo> getProMatches();
 
     @GetExchange("/proMatches")
-    @Retryable(maxAttempts=5, value = WebClientResponseException.TooManyRequests.class,
+    @Retryable(maxAttempts = 5, value = {WebClientResponseException.class, IllegalStateException.class},
             backoff = @Backoff(delay = 60000, multiplier = 2))
     List<ProMatchInfo> getProMatchesLessThanMatchId(@RequestParam("less_than_match_id") Long matchId);
 
     @GetExchange("/teams")
-    @Retryable(maxAttempts=5, value = WebClientResponseException.TooManyRequests.class,
+    @Retryable(maxAttempts = 5, value = {WebClientResponseException.class, IllegalStateException.class},
             backoff = @Backoff(delay = 60000, multiplier = 2))
     List<TeamInfo> getTeamsByPage(@RequestParam("page") Integer page);
 
     @GetExchange("/teams/{id}")
-    @Retryable(maxAttempts=5, value = WebClientResponseException.TooManyRequests.class,
+    @Retryable(maxAttempts = 5, value = {WebClientResponseException.class, IllegalStateException.class},
             backoff = @Backoff(delay = 60000, multiplier = 2))
     TeamInfo getTeamById(@PathVariable("id") Integer id);
 
     @GetExchange("/matches/{id}")
-    @Retryable(maxAttempts=5, value = WebClientResponseException.TooManyRequests.class,
+    @Retryable(maxAttempts = 5, value = {WebClientResponseException.class, IllegalStateException.class},
             backoff = @Backoff(delay = 60000, multiplier = 2))
     MatchInfo getMatchById(@PathVariable("id") Long id);
 }

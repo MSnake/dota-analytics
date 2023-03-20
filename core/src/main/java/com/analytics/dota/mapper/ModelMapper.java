@@ -1,9 +1,40 @@
 package com.analytics.dota.mapper;
 
-import com.analytics.dota.db.model.*;
-import com.analytics.dota.model.opendota.*;
-import com.analytics.dota.model.request.*;
-import com.analytics.dota.model.response.*;
+import com.analytics.dota.db.model.Event;
+import com.analytics.dota.db.model.Hero;
+import com.analytics.dota.db.model.Item;
+import com.analytics.dota.db.model.ProPlayer;
+import com.analytics.dota.db.model.ProPlayerOfficialMatch;
+import com.analytics.dota.db.model.ProTeam;
+import com.analytics.dota.db.model.ProTeamOfficialMatch;
+import com.analytics.dota.db.model.ProTeamRoster;
+import com.analytics.dota.db.model.TeamHeroBan;
+import com.analytics.dota.db.model.TeamHeroPick;
+import com.analytics.dota.model.opendota.HeroInfo;
+import com.analytics.dota.model.opendota.ItemInfo;
+import com.analytics.dota.model.opendota.LeagueInfo;
+import com.analytics.dota.model.opendota.ProMatchInfo;
+import com.analytics.dota.model.opendota.TeamInfo;
+import com.analytics.dota.model.request.EventRequestDto;
+import com.analytics.dota.model.request.HeroRequestDto;
+import com.analytics.dota.model.request.ItemRequestDto;
+import com.analytics.dota.model.request.ProPlayerOfficialMatchRequestDto;
+import com.analytics.dota.model.request.ProPlayerRequestDto;
+import com.analytics.dota.model.request.ProTeamOfficialMatchRequestDto;
+import com.analytics.dota.model.request.ProTeamRequestDto;
+import com.analytics.dota.model.request.ProTeamRosterRequestDto;
+import com.analytics.dota.model.request.TeamHeroBanRequestDto;
+import com.analytics.dota.model.request.TeamHeroPickRequestDto;
+import com.analytics.dota.model.response.EventResponseDto;
+import com.analytics.dota.model.response.HeroResponseDto;
+import com.analytics.dota.model.response.ItemResponseDto;
+import com.analytics.dota.model.response.ProPlayerOfficialMatchResponseDto;
+import com.analytics.dota.model.response.ProPlayerResponseDto;
+import com.analytics.dota.model.response.ProTeamOfficialMatchResponseDto;
+import com.analytics.dota.model.response.ProTeamResponseDto;
+import com.analytics.dota.model.response.ProTeamRosterResponseDto;
+import com.analytics.dota.model.response.TeamHeroBanResponseDto;
+import com.analytics.dota.model.response.TeamHeroPickResponseDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
@@ -83,6 +114,20 @@ public interface ModelMapper {
     @Mapping(target = "id", ignore = true)
     Event leagueInfoToEvent(LeagueInfo leagueInfo);
 
+    // HeroPick Mappers
+    TeamHeroPick teamHeroPickRequestDtoToTeamHeroPick(TeamHeroPickRequestDto teamHeroPickRequestDto);
+
+    TeamHeroPickRequestDto teamHeroPickToTeamHeroPickRequestDto(TeamHeroPick teamHeroPick);
+
+    TeamHeroPickResponseDto teamHeroPickToTeamHeroPickResponseDto(TeamHeroPick teamHeroPick);
+
+    // HeroBan Mappers
+    TeamHeroBan teamHeroBanRequestDtoToTeamHeroBan(TeamHeroBanRequestDto teamHeroBanRequestDto);
+
+    TeamHeroBanRequestDto teamHeroBanToTeamHeroBanRequestDto(TeamHeroBan teamHeroBan);
+
+    TeamHeroBanResponseDto teamHeroBanToTeamHeroBanResponseDto(TeamHeroBan teamHeroBan);
+
     // ProTeamOfficialMatch Mappers
     ProTeamOfficialMatch proTeamOfficialMatchRequestDtoToProTeamOfficialMatch(ProTeamOfficialMatchRequestDto proTeamOfficialMatchRequestDto);
 
@@ -94,6 +139,8 @@ public interface ModelMapper {
     @Mapping(target = "eventName", source = "proMatchInfo.leagueName")
     @Mapping(target = "duration", source = "proMatchInfo.duration", qualifiedByName = "longToLocalTime")
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "direTeamId", ignore = true)
+    @Mapping(target = "radiantTeamId", ignore = true)
     ProTeamOfficialMatch proMatchInfoToProTeamOfficialMatch(ProMatchInfo proMatchInfo);
 
     // ProPlayerOfficialMatch Mappers

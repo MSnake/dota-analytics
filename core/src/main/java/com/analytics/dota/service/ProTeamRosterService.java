@@ -8,9 +8,9 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -19,12 +19,14 @@ public class ProTeamRosterService extends BaseEntityService {
     private final ProTeamRosterRepository repository;
     private final ModelUpdater updater;
 
+    @Transactional
     public ProTeamRoster create(@NotNull ProTeamRoster data) {
         data.setCreateDate(LocalDateTime.now());
         data.setModifDate(LocalDateTime.now());
         return repository.saveAndFlush(data);
     }
 
+    @Transactional
     public ProTeamRoster update(@NotNull ProTeamRoster data) {
         ProTeamRoster founded = repository.getReferenceById(data.getId());
         updater.proTeamRoster(founded, data);

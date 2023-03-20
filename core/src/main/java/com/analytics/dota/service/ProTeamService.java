@@ -11,6 +11,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -24,6 +25,7 @@ public class ProTeamService extends BaseEntityService {
     private final ProTeamRepository repository;
     private final ModelUpdater updater;
 
+    @Transactional
     public ProTeam create(@NotNull ProTeam data) {
         Optional<ProTeam> founded = findByTeamId(data.getTeamId());
         if (founded.isPresent()) {
@@ -35,6 +37,7 @@ public class ProTeamService extends BaseEntityService {
         return repository.saveAndFlush(data);
     }
 
+    @Transactional
     public ProTeam update(@NotNull ProTeam data) {
         ProTeam founded = repository.getReferenceById(data.getId());
         validateFields(founded, data);

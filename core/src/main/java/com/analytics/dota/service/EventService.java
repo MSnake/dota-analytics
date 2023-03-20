@@ -11,6 +11,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -24,6 +25,7 @@ public class EventService extends BaseEntityService {
     private final EventRepository repository;
     private final ModelUpdater updater;
 
+    @Transactional
     public Event create(@NotNull Event data) {
         Optional<Event> founded = findByEventId(data.getEventId());
         if (founded.isPresent()) {
@@ -35,6 +37,7 @@ public class EventService extends BaseEntityService {
         return repository.saveAndFlush(data);
     }
 
+    @Transactional
     public Event update(@NotNull Event data) {
         Event founded = repository.getReferenceById(data.getId());
         validateFields(founded, data);
