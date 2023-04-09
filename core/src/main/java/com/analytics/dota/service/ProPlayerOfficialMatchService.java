@@ -58,7 +58,7 @@ public class ProPlayerOfficialMatchService extends BaseEntityService {
     }
 
     public void validateFields(ProPlayerOfficialMatch source, ProPlayerOfficialMatch updated) {
-        if (source.getMatchId() != updated.getMatchId()) {
+        if (source.getMatchId().longValue() != updated.getMatchId().longValue()) {
             throw new ValidationException("Match id can't be changed.");
         }
     }

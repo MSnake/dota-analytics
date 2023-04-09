@@ -19,9 +19,9 @@ public class ProPlayerResponseDto {
     @NotBlank
     private String name;
     @NotNull
-    private Integer accountId;
+    private Long accountId;
     @NotNull
-    private Integer steamId;
+    private Long steamId;
     private String steamUrl;
     private String photoUrl;
     private String countryCode;

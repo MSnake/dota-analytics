@@ -8,6 +8,7 @@ public enum ProcessingDataType {
     ITEM("item"),
     EVENT("event"),
     PRO_TEAM("proTeam"),
+    PRO_TEAM_ROSTER("proTeamRoster"),
     PRO_PLAYER("proPlayer"),
     PRO_TEAM_OFFICIAL_MATCH("proTeamOfficialMatch"),
     PRO_PLAYER_OFFICIAL_MATCH("proPlayerOfficialMatch");

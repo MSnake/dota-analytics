@@ -12,12 +12,10 @@
             <column name="name" type="varchar" remarks="Имя игрока">
                 <constraints nullable="false"/>
             </column>
-            <column name="account_id" type="int" remarks="Идентификатор аккаунта игрока">
+            <column name="account_id" type="bigint" remarks="Идентификатор аккаунта игрока">
                 <constraints nullable="false"/>
             </column>
-            <column name="steam_id" type="int" remarks="Идентификатор steam аккаунта игрока">
-                <constraints nullable="false"/>
-            </column>
+            <column name="steam_id" type="bigint" remarks="Идентификатор steam аккаунта игрока"/>
             <column name="steam_url" type="varchar" remarks="URL steam аккаунта игрока"/>
             <column name="photo_url" type="varchar" remarks="URL с фото игрока"/>
             <column name="country_code" type="varchar(5)" remarks="Код страны игрока"/>

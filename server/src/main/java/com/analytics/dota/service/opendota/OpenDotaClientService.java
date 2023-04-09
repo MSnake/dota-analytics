@@ -6,7 +6,9 @@ import com.analytics.dota.model.opendota.HeroInfo;
 import com.analytics.dota.model.opendota.ItemInfo;
 import com.analytics.dota.model.opendota.MatchInfo;
 import com.analytics.dota.model.opendota.ProMatchInfo;
+import com.analytics.dota.model.opendota.ProTeamRosterPlayerInfo;
 import com.analytics.dota.model.opendota.TeamInfo;
+import com.analytics.dota.model.opendota.playerInfo.PlayerInfo;
 import com.analytics.dota.service.HeroService;
 import com.analytics.dota.service.ItemService;
 import com.analytics.dota.service.ProTeamOfficialMatchService;
@@ -64,6 +66,14 @@ public class OpenDotaClientService {
         TeamInfo teamsById = getTeamInfo(proTeamId);
         ProTeam proTeam = mapper.teamInfoToProTeam(teamsById);
         return proTeamService.create(proTeam);
+    }
+
+    public List<ProTeamRosterPlayerInfo> getTeamPlayersByTeamId(@NotNull Integer proTeamId) {
+        return openDotaClient.getTeamPlayersByTeamId(proTeamId);
+    }
+
+    public PlayerInfo getPlayerInfo(@NotNull Long accountId) {
+        return openDotaClient.getPlayerInfo(accountId);
     }
 
     public MatchInfo getMatchInfoById(@NotNull Long matchId) {

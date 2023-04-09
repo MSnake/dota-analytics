@@ -63,7 +63,7 @@ public class EventService extends BaseEntityService {
     }
 
     public void validateFields(Event source, Event updated) {
-        if (source.getEventId() != updated.getEventId()) {
+        if (source.getEventId().intValue() != updated.getEventId().intValue()) {
             throw new ValidationException("Event id can't be changed.");
         }
     }

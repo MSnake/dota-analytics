@@ -63,7 +63,7 @@ public class ProTeamService extends BaseEntityService {
     }
 
     public void validateFields(ProTeam source, ProTeam updated) {
-        if (source.getTeamId() != updated.getTeamId()) {
+        if (source.getTeamId().intValue() != updated.getTeamId().intValue()) {
             throw new ValidationException("Team id can't be changed.");
         }
     }

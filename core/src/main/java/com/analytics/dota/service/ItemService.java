@@ -67,7 +67,7 @@ public class ItemService extends BaseEntityService {
     }
 
     public void validateFields(Item source, Item updated) {
-        if (source.getItemId() != updated.getItemId()) {
+        if (source.getItemId().intValue() != updated.getItemId().intValue()) {
             throw new ValidationException("Item id can't be changed.");
         }
     }

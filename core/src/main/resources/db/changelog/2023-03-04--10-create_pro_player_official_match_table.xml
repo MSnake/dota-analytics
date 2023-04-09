@@ -9,7 +9,7 @@
             <column name="id" type="varchar(36)" remarks="Идентификатор записи в таблице">
                 <constraints primaryKey="true" primaryKeyName="pk_pro_player_official_match" unique="true"/>
             </column>
-            <column name="match_id" type="int" remarks="Идентификатор матча">
+            <column name="match_id" type="bigint" remarks="Идентификатор матча">
                 <constraints nullable="false"/>
             </column>
             <column name="pro_player_id" type="varchar(36)" remarks="Идентификатор записи игрока">

@@ -22,9 +22,9 @@ public class ProPlayer {
     @Column(name = "name")
     private String name;
     @Column(name = "account_id")
-    private Integer accountId;
+    private Long accountId;
     @Column(name = "steam_id")
-    private Integer steamId;
+    private Long steamId;
     @Column(name = "steam_url")
     private String steamUrl;
     @Column(name = "photo_url")

@@ -4,7 +4,9 @@ import com.analytics.dota.model.opendota.HeroInfo;
 import com.analytics.dota.model.opendota.ItemInfo;
 import com.analytics.dota.model.opendota.MatchInfo;
 import com.analytics.dota.model.opendota.ProMatchInfo;
+import com.analytics.dota.model.opendota.ProTeamRosterPlayerInfo;
 import com.analytics.dota.model.opendota.TeamInfo;
+import com.analytics.dota.model.opendota.playerInfo.PlayerInfo;
 import org.springframework.retry.annotation.Backoff;
 import org.springframework.retry.annotation.Retryable;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -49,8 +51,19 @@ public interface OpenDotaClient {
             backoff = @Backoff(delay = 60000, multiplier = 2))
     TeamInfo getTeamById(@PathVariable("id") Integer id);
 
+    @GetExchange("/teams/{id}/players")
+    @Retryable(maxAttempts = 5, value = {WebClientResponseException.class, IllegalStateException.class},
+            backoff = @Backoff(delay = 60000, multiplier = 2))
+    List<ProTeamRosterPlayerInfo> getTeamPlayersByTeamId(@PathVariable("id") Integer id);
+
+    @GetExchange("/players/{accountId}")
+    @Retryable(maxAttempts = 5, value = {WebClientResponseException.class, IllegalStateException.class},
+            backoff = @Backoff(delay = 60000, multiplier = 2))
+    PlayerInfo getPlayerInfo(@PathVariable("accountId") Long accountId);
+
     @GetExchange("/matches/{id}")
     @Retryable(maxAttempts = 5, value = {WebClientResponseException.class, IllegalStateException.class},
             backoff = @Backoff(delay = 60000, multiplier = 2))
     MatchInfo getMatchById(@PathVariable("id") Long id);
+
 }

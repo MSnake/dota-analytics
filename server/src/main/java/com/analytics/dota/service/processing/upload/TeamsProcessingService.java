@@ -4,8 +4,8 @@ import com.analytics.dota.db.model.ProTeam;
 import com.analytics.dota.mapper.ModelMapper;
 import com.analytics.dota.model.ProcessingDataType;
 import com.analytics.dota.model.opendota.TeamInfo;
-import com.analytics.dota.service.opendota.OpenDotaClientService;
 import com.analytics.dota.service.ProTeamService;
+import com.analytics.dota.service.opendota.OpenDotaClientService;
 import com.analytics.dota.service.processing.OpenDotaDataProcessing;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -30,6 +30,11 @@ public class TeamsProcessingService extends OpenDotaDataProcessing {
         return ProcessingDataType.PRO_TEAM;
     }
 
+    /**
+     * При загрузке про матчей сразу подтягиваются и команды, участвующие в этих матчах.
+     * Данная загрузка нужна для того чтобы предварительно загрузить список команд, чтобы делать меньше запросов при загрузке про матчей
+     * Делать ее е обязательно, но для ускорения можно
+     */
     @Override
     public void execute() {
         Integer currentPage = 0;

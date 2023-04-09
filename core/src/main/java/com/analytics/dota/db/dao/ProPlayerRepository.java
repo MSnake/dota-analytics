@@ -8,6 +8,7 @@ import java.util.Optional;
 
 @Repository
 public interface ProPlayerRepository extends JpaRepository<ProPlayer, String> {
-    Optional<ProPlayer> findByAccountId(Integer accountId);
-    Optional<ProPlayer> findBySteamId(Integer steamId);
+    Optional<ProPlayer> findByAccountId(Long accountId);
+
+    Optional<ProPlayer> findBySteamId(Long steamId);
 }

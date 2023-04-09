@@ -13,7 +13,7 @@
                 <constraints nullable="false"/>
             </column>
             <column name="tag" type="varchar(32)" remarks="Тэг команды"/>
-            <column name="team_id" type="int" remarks="Идентификатор команды">
+            <column name="team_id" type="bigint" remarks="Идентификатор команды">
                 <constraints nullable="false"/>
             </column>
             <column name="rating" type="double" remarks="Рейтинг команды"/>

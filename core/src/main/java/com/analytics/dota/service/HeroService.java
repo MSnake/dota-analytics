@@ -67,7 +67,7 @@ public class HeroService extends BaseEntityService {
     }
 
     public void validateFields(Hero source, Hero updated) {
-        if (source.getHeroId() != updated.getHeroId()) {
+        if (source.getHeroId().intValue() != updated.getHeroId().intValue()) {
             throw new ValidationException("Hero id can't be changed.");
         }
     }

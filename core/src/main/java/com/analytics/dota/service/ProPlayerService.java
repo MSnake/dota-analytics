@@ -50,11 +50,11 @@ public class ProPlayerService extends BaseEntityService {
         return repository.findById(id).orElseThrow(() -> new NotFoundException("Not found pro player by id = " + id));
     }
 
-    public Optional<ProPlayer> findByAccountId(@NotNull Integer accountId) {
+    public Optional<ProPlayer> findByAccountId(@NotNull Long accountId) {
         return repository.findByAccountId(accountId);
     }
 
-    public Optional<ProPlayer> findBySteamId(@NotNull Integer steamId) {
+    public Optional<ProPlayer> findBySteamId(@NotNull Long steamId) {
         return repository.findBySteamId(steamId);
     }
 
@@ -67,11 +67,8 @@ public class ProPlayerService extends BaseEntityService {
     }
 
     public void validateFields(ProPlayer source, ProPlayer updated) {
-        if (source.getAccountId() != updated.getAccountId()) {
+        if (source.getAccountId().longValue() != updated.getAccountId().longValue()) {
             throw new ValidationException("Account id can't be changed.");
-        }
-        if (source.getSteamId() != updated.getSteamId()) {
-            throw new ValidationException("Steam id can't be changed.");
         }
     }
 }
