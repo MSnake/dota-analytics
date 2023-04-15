@@ -21,15 +21,15 @@ import java.util.Optional;
 
 @Service
 @Slf4j
-public class TeamsPlayersProcessingService extends OpenDotaDataProcessing {
+public class TeamPlayersProcessingService extends OpenDotaDataProcessing {
 
     private final static String DEFAULT_PLAYER_NAME = "Unknown";
 
     private final ProTeamService proTeamService;
     private final ProPlayerService proPlayerService;
 
-    public TeamsPlayersProcessingService(OpenDotaClientService openDotaClientService, ModelMapper mapper,
-                                         ProTeamService proTeamService, ProPlayerService proPlayerService) {
+    public TeamPlayersProcessingService(OpenDotaClientService openDotaClientService, ModelMapper mapper,
+                                        ProTeamService proTeamService, ProPlayerService proPlayerService) {
         super(openDotaClientService, mapper);
         this.proTeamService = proTeamService;
         this.proPlayerService = proPlayerService;
@@ -45,26 +45,28 @@ public class TeamsPlayersProcessingService extends OpenDotaDataProcessing {
         List<ProTeam> teams = proTeamService.findAll();
         teams.forEach(team -> {
             List<ProTeamRosterPlayerInfo> teamPlayersInfo = openDotaClientService.getTeamPlayersByTeamId(team.getTeamId());
-            teamPlayersInfo.forEach(teamPlayerInfo -> {
-                PlayerInfo playerInfo = openDotaClientService.getPlayerInfo(teamPlayerInfo.getAccountId());
-                if (Objects.isNull(playerInfo.getProfile())) {
-                    log.error("TeamsPlayersProcessingService:execute empty player profile with account id {}", teamPlayerInfo.getAccountId());
-                    playerInfo.setProfile(new PlayerProfileInfo());
-                }
-                if (Objects.isNull(playerInfo.getProfile().getAccountId())) {
-                    log.error("TeamsPlayersProcessingService:execute empty player account id in profile when get player info by account id {}", teamPlayerInfo.getAccountId());
-                    playerInfo.getProfile().setAccountId(teamPlayerInfo.getAccountId());
-                }
-                ProPlayer proPlayer = mapPlayerInfoToProPlayer(playerInfo);
-                Optional<ProPlayer> founded = proPlayerService.findByAccountId(proPlayer.getAccountId());
-                if (founded.isPresent()) {
-                    proPlayer.setId(founded.get().getId());
-                    proPlayerService.update(proPlayer);
-                } else {
-                    proPlayerService.create(proPlayer);
-                }
-            });
+            teamPlayersInfo.forEach(this::createProPlayerData);
         });
+    }
+
+    public ProPlayer createProPlayerData(ProTeamRosterPlayerInfo teamPlayerInfo) {
+        PlayerInfo playerInfo = openDotaClientService.getPlayerInfo(teamPlayerInfo.getAccountId());
+        if (Objects.isNull(playerInfo.getProfile())) {
+            log.error("TeamsPlayersProcessingService:execute empty player profile with account id {}", teamPlayerInfo.getAccountId());
+            playerInfo.setProfile(new PlayerProfileInfo());
+        }
+        if (Objects.isNull(playerInfo.getProfile().getAccountId())) {
+            log.error("TeamsPlayersProcessingService:execute empty player account id in profile when get player info by account id {}", teamPlayerInfo.getAccountId());
+            playerInfo.getProfile().setAccountId(teamPlayerInfo.getAccountId());
+        }
+        ProPlayer proPlayer = mapPlayerInfoToProPlayer(playerInfo);
+        Optional<ProPlayer> founded = proPlayerService.findByAccountId(proPlayer.getAccountId());
+        if (founded.isPresent()) {
+            proPlayer.setId(founded.get().getId());
+            return proPlayerService.update(proPlayer);
+        } else {
+            return proPlayerService.create(proPlayer);
+        }
     }
 
     private ProPlayer mapPlayerInfoToProPlayer(PlayerInfo playerInfo) {
@@ -73,7 +75,7 @@ public class TeamsPlayersProcessingService extends OpenDotaDataProcessing {
         result.setAccountId(playerInfo.getProfile().getAccountId());
         String name = StringUtils.isNotEmpty(playerInfo.getProfile().getName()) ? playerInfo.getProfile().getName() : playerInfo.getProfile().getPersonaName();
         if (StringUtils.isEmpty(name)) {
-            log.error("TeamsPlayersProcessingService:mapPlayerInfoToProPlayer player name for account id {}", playerInfo.getProfile().getAccountId());
+            log.error("TeamsPlayersProcessingService:mapPlayerInfoToProPlayer empty player name for account id {}", playerInfo.getProfile().getAccountId());
             name = DEFAULT_PLAYER_NAME;
         }
         result.setName(name);

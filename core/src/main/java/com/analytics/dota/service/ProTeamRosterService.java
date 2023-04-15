@@ -11,6 +11,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.Objects;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -21,6 +23,9 @@ public class ProTeamRosterService extends BaseEntityService {
 
     @Transactional
     public ProTeamRoster create(@NotNull ProTeamRoster data) {
+        if (Objects.isNull(data.getStartDate())) {
+            data.setStartDate(LocalDateTime.now());
+        }
         data.setCreateDate(LocalDateTime.now());
         data.setModifDate(LocalDateTime.now());
         return repository.saveAndFlush(data);
@@ -35,6 +40,10 @@ public class ProTeamRosterService extends BaseEntityService {
 
     public ProTeamRoster findById(@NotBlank String id) {
         return repository.findById(id).orElseThrow(() -> new NotFoundException("Not found pro team roster by id = " + id));
+    }
+
+    public Optional<ProTeamRoster> findByProTeamIdAndProPlayerId(@NotBlank String teamId, @NotBlank String playerId) {
+        return repository.findByProTeamIdAndProPlayerId(teamId, playerId);
     }
 
     public void remove(@NotBlank String id) {

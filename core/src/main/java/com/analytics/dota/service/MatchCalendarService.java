@@ -70,7 +70,7 @@ public class MatchCalendarService extends BaseEntityService {
     }
 
     public List<MatchCalendar> findSameMatches(@NotNull String firstTeamId, @NotNull String secondTeamId, @NotNull String eventId, @NotNull LocalDateTime eventDate) {
-        return repository.findBySameMatch(firstTeamId, secondTeamId, eventId, eventDate);
+        return repository.findSameMatch(firstTeamId, secondTeamId, eventId, eventDate);
     }
 
     public List<MatchCalendar> findAll() {

@@ -27,5 +27,5 @@ public interface MatchCalendarRepository extends JpaRepository<MatchCalendar, St
     @Query(value = "select * from match_calendar a where (a.first_team_id = :firstTeamId and a.second_team_id = :secondTeamId) or " +
             "(a.first_team_id = :secondTeamId and a.second_team_id = :firstTeamId)" +
             "and a.event_id = :eventId and event_date = :eventDate", nativeQuery = true)
-    List<MatchCalendar> findBySameMatch(@NotNull String firstTeamId, @NotNull String secondTeamId, @NotNull String eventId, @NotNull LocalDateTime eventDate);
+    List<MatchCalendar> findSameMatch(@NotNull String firstTeamId, @NotNull String secondTeamId, @NotNull String eventId, @NotNull LocalDateTime eventDate);
 }
