@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="2023-04-10--02-insert_data_to_match_format_table" author="ashigaev" dbms="postgresql">
+        <comment>Добавление стандартных форматов в таблицу формат матча - match_format</comment>
+        <insert tableName="match_format">
+            <column name="id" value="28cf95fd-d661-4922-ae49-e185284d6571"/>
+            <column name="name" value="bo1"/>
+            <column name="description" value="best-of-1"/>
+            <column name="comment" value="Встреча из одной игры -> до 1 победы"/>
+            <column name="create_date" value="now()"/>
+            <column name="modif_date" value="now()"/>
+        </insert>
+        <insert tableName="match_format">
+            <column name="id" value="52ab9432-8c6c-430e-9433-ebbbc5de97e0"/>
+            <column name="name" value="bo2"/>
+            <column name="description" value="best-of-2"/>
+            <column name="comment" value="Встреча из двух игр, возможна ничья 1-1"/>
+            <column name="create_date" value="now()"/>
+            <column name="modif_date" value="now()"/>
+        </insert>
+        <insert tableName="match_format">
+            <column name="id" value="65e7a3c1-4d08-4517-ac58-bbea0935baf4"/>
+            <column name="name" value="bo3"/>
+            <column name="description" value="best-of-3"/>
+            <column name="comment" value="Встреча, состоящая максимум из трех игр. Побеждает команда, которая победит в двух играх"/>
+            <column name="create_date" value="now()"/>
+            <column name="modif_date" value="now()"/>
+        </insert>
+        <insert tableName="match_format">
+            <column name="id" value="c4dfecee-d39c-4d45-a0e5-18b55cbd7921"/>
+            <column name="name" value="bo5"/>
+            <column name="description" value="best-of-5"/>
+            <column name="comment" value="Встреча, состоящая максимум из пяти игр. Побеждает команда, которая победит в трех играх"/>
+            <column name="create_date" value="now()"/>
+            <column name="modif_date" value="now()"/>
+        </insert>
+        <insert tableName="match_format">
+            <column name="id" value="2c95094f-dafb-4d4e-943b-2abaab8207a4"/>
+            <column name="name" value="bo7"/>
+            <column name="description" value="best-of-7"/>
+            <column name="comment" value="Встреча, состоящая максимум из семи игр. Побеждает команда, которая победит в четырех играх"/>
+            <column name="create_date" value="now()"/>
+            <column name="modif_date" value="now()"/>
+        </insert>
+
+        <rollback>
+            <sql splitStatements="true">
+                TRUNCATE TABLE match_format;
+            </sql>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

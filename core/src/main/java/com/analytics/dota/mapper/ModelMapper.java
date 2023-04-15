@@ -3,6 +3,8 @@ package com.analytics.dota.mapper;
 import com.analytics.dota.db.model.Event;
 import com.analytics.dota.db.model.Hero;
 import com.analytics.dota.db.model.Item;
+import com.analytics.dota.db.model.MatchCalendar;
+import com.analytics.dota.db.model.MatchFormat;
 import com.analytics.dota.db.model.ProPlayer;
 import com.analytics.dota.db.model.ProPlayerOfficialMatch;
 import com.analytics.dota.db.model.ProTeam;
@@ -18,6 +20,8 @@ import com.analytics.dota.model.opendota.TeamInfo;
 import com.analytics.dota.model.request.EventRequestDto;
 import com.analytics.dota.model.request.HeroRequestDto;
 import com.analytics.dota.model.request.ItemRequestDto;
+import com.analytics.dota.model.request.MatchCalendarRequestDto;
+import com.analytics.dota.model.request.MatchFormatRequestDto;
 import com.analytics.dota.model.request.ProPlayerOfficialMatchRequestDto;
 import com.analytics.dota.model.request.ProPlayerRequestDto;
 import com.analytics.dota.model.request.ProTeamOfficialMatchRequestDto;
@@ -28,6 +32,8 @@ import com.analytics.dota.model.request.TeamHeroPickRequestDto;
 import com.analytics.dota.model.response.EventResponseDto;
 import com.analytics.dota.model.response.HeroResponseDto;
 import com.analytics.dota.model.response.ItemResponseDto;
+import com.analytics.dota.model.response.MatchCalendarResponseDto;
+import com.analytics.dota.model.response.MatchFormatResponseDto;
 import com.analytics.dota.model.response.ProPlayerOfficialMatchResponseDto;
 import com.analytics.dota.model.response.ProPlayerResponseDto;
 import com.analytics.dota.model.response.ProTeamOfficialMatchResponseDto;
@@ -113,6 +119,20 @@ public interface ModelMapper {
     @Mapping(target = "eventId", source = "leagueInfo.leagueId")
     @Mapping(target = "id", ignore = true)
     Event leagueInfoToEvent(LeagueInfo leagueInfo);
+
+    // Match Format Mappers
+    MatchFormat matchFormatRequestDtoToMatchFormat(MatchFormatRequestDto matchFormatRequestDto);
+
+    MatchFormatRequestDto matchFormatToMatchFormatRequestDto(MatchFormat matchFormat);
+
+    MatchFormatResponseDto matchFormatToMatchFormatResponseDto(MatchFormat matchFormat);
+
+    // Match Calendar Mappers
+    MatchCalendar matchCalendarRequestDtoToMatchCalendar(MatchCalendarRequestDto matchCalendarRequestDto);
+
+    MatchCalendarRequestDto matchCalendarToMatchCalendarRequestDto(MatchCalendar matchCalendar);
+
+    MatchCalendarResponseDto matchCalendarToMatchCalendarResponseDto(MatchCalendar matchCalendar);
 
     // HeroPick Mappers
     TeamHeroPick teamHeroPickRequestDtoToTeamHeroPick(TeamHeroPickRequestDto teamHeroPickRequestDto);

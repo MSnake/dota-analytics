@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="2023-04-10--03-create_match_calendar_table" author="ashigaev" dbms="postgresql">
+        <comment>Создание таблицы расписания матчей - match_calendar</comment>
+        <createTable tableName="match_calendar">
+            <column name="id" type="varchar(36)" remarks="Идентификатор записи в таблице">
+                <constraints primaryKey="true" primaryKeyName="pk_match_calendar" unique="true"/>
+            </column>
+            <column name="first_team_id" type="varchar(36)" remarks="Идентификатор записи первой команды встречи">
+                <constraints nullable="false"/>
+            </column>
+            <column name="second_team_id" type="varchar(36)" remarks="Идентификатор записи второй команды встречи">
+                <constraints nullable="false"/>
+            </column>
+            <column name="match_format_id" type="varchar(36)" remarks="Идентификатор записи формата проведения встречи">
+                <constraints nullable="false"/>
+            </column>
+            <column name="event_id" type="varchar(36)" remarks="Идентификатор записи справочника турниров">
+                <constraints nullable="false"/>
+            </column>
+            <column name="event_date" type="timestamp" remarks="Дата встречи">
+                <constraints nullable="false"/>
+            </column>
+            <column name="create_date" type="timestamp" remarks="Дата создания записи">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modif_date" type="timestamp" remarks="Дата последнего изменения записи">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <rollback>
+            <dropTable tableName="match_calendar" cascadeConstraints="true"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="2023-04-10--03-create_match_calendar_table(add constraints)" author="ashigaev" dbms="postgresql">
+        <comment>Добавление constraint'ов таблицы match_calendar</comment>
+        <addForeignKeyConstraint baseTableName="match_calendar"
+                                 baseColumnNames="first_team_id"
+                                 constraintName="fk_first_team"
+                                 referencedTableName="pro_team"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="match_calendar"
+                                 baseColumnNames="second_team_id"
+                                 constraintName="fk_second_team"
+                                 referencedTableName="pro_team"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="match_calendar"
+                                 baseColumnNames="match_format_id"
+                                 constraintName="fk_match_format"
+                                 referencedTableName="match_format"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="match_calendar"
+                                 baseColumnNames="event_id"
+                                 constraintName="fk_event"
+                                 referencedTableName="event"
+                                 referencedColumnNames="id"/>
+    </changeSet>
+
+</databaseChangeLog>

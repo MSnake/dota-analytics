@@ -3,6 +3,8 @@ package com.analytics.dota.mapper;
 import com.analytics.dota.db.model.Event;
 import com.analytics.dota.db.model.Hero;
 import com.analytics.dota.db.model.Item;
+import com.analytics.dota.db.model.MatchCalendar;
+import com.analytics.dota.db.model.MatchFormat;
 import com.analytics.dota.db.model.ProPlayer;
 import com.analytics.dota.db.model.ProPlayerOfficialMatch;
 import com.analytics.dota.db.model.ProTeam;
@@ -22,7 +24,7 @@ import java.time.LocalDateTime;
         unmappedTargetPolicy = ReportingPolicy.IGNORE,
         imports = {LocalDateTime.class}
 )
-public interface ModelUpdater {
+public interface  ModelUpdater {
     @Mapping(target = "createDate", ignore = true)
     @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")
     void proTeam(@MappingTarget ProTeam target, ProTeam source);
@@ -38,6 +40,14 @@ public interface ModelUpdater {
     @Mapping(target = "createDate", ignore = true)
     @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")
     void event(@MappingTarget Event target, Event source);
+
+    @Mapping(target = "createDate", ignore = true)
+    @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")
+    void matchFormat(@MappingTarget MatchFormat target, MatchFormat source);
+
+    @Mapping(target = "createDate", ignore = true)
+    @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")
+    void matchCalendar(@MappingTarget MatchCalendar target, MatchCalendar source);
 
     @Mapping(target = "createDate", ignore = true)
     @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")

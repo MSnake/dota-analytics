@@ -14,5 +14,8 @@
     <include file="2023-03-04--08-create_team_hero_ban_table.xml" relativeToChangelogFile="true"/>
     <include file="2023-03-04--09-create_pro_team_official_match_table.xml" relativeToChangelogFile="true"/>
     <include file="2023-03-04--10-create_pro_player_official_match_table.xml" relativeToChangelogFile="true"/>
+    <include file="2023-04-10--01-create_match_format_table.xml" relativeToChangelogFile="true"/>
+    <include file="2023-04-10--02-insert_data_to_match_format_table.xml" relativeToChangelogFile="true"/>
+    <include file="2023-04-10--03-create_match_calendar_table.xml" relativeToChangelogFile="true"/>
 
 </databaseChangeLog>
