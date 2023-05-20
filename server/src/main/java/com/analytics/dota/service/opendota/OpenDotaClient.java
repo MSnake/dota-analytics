@@ -2,7 +2,7 @@ package com.analytics.dota.service.opendota;
 
 import com.analytics.dota.model.opendota.HeroInfo;
 import com.analytics.dota.model.opendota.ItemInfo;
-import com.analytics.dota.model.opendota.MatchInfo;
+import com.analytics.dota.model.opendota.matches.MatchInfo;
 import com.analytics.dota.model.opendota.ProMatchInfo;
 import com.analytics.dota.model.opendota.ProTeamRosterPlayerInfo;
 import com.analytics.dota.model.opendota.TeamInfo;

@@ -17,6 +17,7 @@ import com.analytics.dota.model.opendota.ItemInfo;
 import com.analytics.dota.model.opendota.LeagueInfo;
 import com.analytics.dota.model.opendota.ProMatchInfo;
 import com.analytics.dota.model.opendota.TeamInfo;
+import com.analytics.dota.model.opendota.matches.MatchPlayerInfo;
 import com.analytics.dota.model.request.EventRequestDto;
 import com.analytics.dota.model.request.HeroRequestDto;
 import com.analytics.dota.model.request.ItemRequestDto;
@@ -41,6 +42,7 @@ import com.analytics.dota.model.response.ProTeamResponseDto;
 import com.analytics.dota.model.response.ProTeamRosterResponseDto;
 import com.analytics.dota.model.response.TeamHeroBanResponseDto;
 import com.analytics.dota.model.response.TeamHeroPickResponseDto;
+import jakarta.persistence.Column;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
@@ -162,6 +164,22 @@ public interface ModelMapper {
     @Mapping(target = "direTeamId", ignore = true)
     @Mapping(target = "radiantTeamId", ignore = true)
     ProTeamOfficialMatch proMatchInfoToProTeamOfficialMatch(ProMatchInfo proMatchInfo);
+
+    @Mapping(target = "duration", source = "matchPlayerInfo.duration", qualifiedByName = "longToLocalTime")
+    @Mapping(target = "matchDate", source = "matchPlayerInfo.startTime", qualifiedByName = "instantToLocalDateTime")
+    @Mapping(target = "winPredict", source = "matchPlayerInfo.predVict", defaultValue = "false")
+    @Mapping(target = "radiantTeam", source = "matchPlayerInfo.isRadiant")
+    @Mapping(target = "xpm", source = "matchPlayerInfo.xpPerMin")
+    @Mapping(target = "gpm", source = "matchPlayerInfo.goldPerMin")
+    @Mapping(target = "apm", source = "matchPlayerInfo.actionsPerMin")
+    @Mapping(target = "ping", source = "matchPlayerInfo.pings")
+    @Mapping(target = "takedFirstBlood", source = "matchPlayerInfo.firstbloodClaimed")
+    @Mapping(target = "stunDuration", source = "matchPlayerInfo.stuns")
+    @Mapping(target = "randomed", defaultValue = "false")
+    @Mapping(target = "repicked", defaultValue = "false")
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "heroId", ignore = true)
+    ProPlayerOfficialMatch matchPlayerInfoToProPlayerOfficialMatch(MatchPlayerInfo matchPlayerInfo);
 
     // ProPlayerOfficialMatch Mappers
     ProPlayerOfficialMatch proPlayerOfficialMatchRequestDtoToProPlayerOfficialMatch(ProPlayerOfficialMatchRequestDto proPlayerOfficialMatchRequestDto);

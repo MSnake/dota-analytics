@@ -6,6 +6,7 @@ import com.analytics.dota.model.ProcessingDataType;
 import com.analytics.dota.model.opendota.TeamInfo;
 import com.analytics.dota.service.ProTeamService;
 import com.analytics.dota.service.opendota.OpenDotaClientService;
+import com.analytics.dota.service.opendota.OpenDotaMapperHelper;
 import com.analytics.dota.service.processing.OpenDotaDataProcessing;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -15,13 +16,13 @@ import java.util.List;
 @Service
 @Slf4j
 public class TeamsProcessingService extends OpenDotaDataProcessing {
-
     private final static Double MIN_TEAM_RATING = Double.valueOf(1150);
 
     private final ProTeamService proTeamService;
 
-    public TeamsProcessingService(OpenDotaClientService openDotaClientService, ModelMapper mapper, ProTeamService proTeamService) {
-        super(openDotaClientService, mapper);
+    public TeamsProcessingService(OpenDotaClientService openDotaClientService, OpenDotaMapperHelper openDotaMapperHelper,
+                                  ModelMapper mapper, ProTeamService proTeamService) {
+        super(openDotaClientService, openDotaMapperHelper, mapper);
         this.proTeamService = proTeamService;
     }
 
@@ -33,7 +34,7 @@ public class TeamsProcessingService extends OpenDotaDataProcessing {
     /**
      * При загрузке про матчей сразу подтягиваются и команды, участвующие в этих матчах.
      * Данная загрузка нужна для того чтобы предварительно загрузить список команд, чтобы делать меньше запросов при загрузке про матчей
-     * Делать ее е обязательно, но для ускорения можно
+     * Делать ее не обязательно, но для ускорения можно
      */
     @Override
     public void execute() {

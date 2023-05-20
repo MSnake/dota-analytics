@@ -10,6 +10,9 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -59,6 +62,14 @@ public class ProTeamOfficialMatchService extends BaseEntityService {
 
     public Optional<Long> findMaxMatchId() {
         return repository.findMaxMatchId();
+    }
+
+    public Page<ProTeamOfficialMatch> findWithoutProPlayerMatches(int size, int page) {
+        return repository.findWithoutProPlayerMatches(PageRequest.of(page, size, Sort.by("match_id")));
+    }
+
+    public Long countWithoutProPlayerMatches() {
+        return repository.countWithoutProPlayerMatches();
     }
 
     public void remove(@NotBlank String id) {

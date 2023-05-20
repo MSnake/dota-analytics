@@ -6,6 +6,7 @@ import com.analytics.dota.model.ProcessingDataType;
 import com.analytics.dota.model.opendota.HeroInfo;
 import com.analytics.dota.service.HeroService;
 import com.analytics.dota.service.opendota.OpenDotaClientService;
+import com.analytics.dota.service.opendota.OpenDotaMapperHelper;
 import com.analytics.dota.service.processing.OpenDotaDataProcessing;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -19,8 +20,9 @@ public class HeroesProcessingService extends OpenDotaDataProcessing {
 
     private final HeroService heroService;
 
-    public HeroesProcessingService(OpenDotaClientService openDotaClientService, ModelMapper mapper, HeroService heroService) {
-        super(openDotaClientService, mapper);
+    public HeroesProcessingService(OpenDotaClientService openDotaClientService, OpenDotaMapperHelper openDotaMapperHelper,
+                                   ModelMapper mapper, HeroService heroService) {
+        super(openDotaClientService, openDotaMapperHelper, mapper);
         this.heroService = heroService;
     }
 

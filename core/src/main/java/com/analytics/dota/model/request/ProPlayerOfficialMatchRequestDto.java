@@ -15,43 +15,118 @@ import java.time.LocalTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ProPlayerOfficialMatchRequestDto {
-    @NotBlank
-    private String id;
+    /**
+     * Базовые параметры матча
+     */
     @NotNull
     private Long matchId;
     @NotBlank
-    private String proPlayerId;
-    @NotBlank
     private String proTeamOfficialMatchId;
     @NotBlank
+    private Long accountId;
+    @NotBlank
+    private String proPlayerId;
+    @NotBlank
     private String heroId;
-    private Boolean radiantTeam;
-    @NotNull
-    private LocalTime duration;
-    @NotNull
     private LocalDateTime matchDate;
+    private LocalTime duration;
+    private Boolean radiantTeam;
 
+    private Boolean randomed;
+    private Boolean repicked;
+    private Boolean winPredict;
+    /**
+     * Выйграл/проиграл
+     */
+    private Boolean win;
+
+    /**
+     * Технические параметры
+     */
+    private Short patch;
+    private Short gameMode;
+    private Short lobbyType;
+    private Short partySize;
+    private Short region;
+    private Short rankTier;
+    private Short ping;
+    private Short apm;
+
+    /**
+     * Метрики игры игрока
+     */
+    private Short level;
     private Boolean takedFirstBlood;
+    private Short buybackCount;
+
+    private Short kills;
+    private Short deaths;
+    private Short assists;
+    private Double kda;
+
+    private Short lastHits;
+    private Short denies;
+
+    private Short campsStacked;
+    private Short creepsStacked;
+
+    private Double stuns;
+
+    private Integer totalXp;
+    private Short xpm;
+    private Integer netWorth;
+    private Short gpm;
+    private Integer gold;
+    private Integer goldSpent;
+
+    /**
+     * Нанесенный урон
+     */
+    private Integer heroDamage;
+    private Integer heroHealing;
+    private Integer towerDamage;
+
+    /**
+     * Подобранные руны
+     */
+    private Short runePickups;
+    /**
+     * Покупка/установка вардов
+     */
+    private Short purchaseTpscroll;
+    private Short purchaseWardObserver;
+    private Short purchaseWardSentry;
+    private Short obsPlaced;
+    private Short senPlaced;
+
+    /**
+     * Убийства
+     */
+    private Short laneKills;
+    private Short neutralKills;
+    private Short ancientKills;
+    private Short necronomiconKills;
+    private Short roshanKills;
+    private Short courierKills;
+    private Short observerKills;
+    private Short sentryKills;
+    private Short towerKills;
+
+    /**
+     * Финальные итемы
+     */
+    private Integer item0;
+    private Integer item1;
+    private Integer item2;
+    private Integer item3;
+    private Integer item4;
+    private Integer item5;
+    private Integer itemNeutral;
+
     private Boolean takedFirstTower;
     private Boolean takedFirstRoshan;
     private Boolean snitchedAegis;
-
-    @NotNull
-    private Short xpm;
-    @NotNull
-    private Short gpm;
-    @NotNull
-    private Short kill;
-    @NotNull
-    private Short death;
-    @NotNull
-    private Short assist;
-    @NotNull
-    private Byte destroyedTower;
-    @NotNull
-    private Byte destroyedBarack;
-    @NotNull
-    private Byte roshanKill;
+    private Short barackKills;
 
     @NotNull
     private LocalDateTime createDate;

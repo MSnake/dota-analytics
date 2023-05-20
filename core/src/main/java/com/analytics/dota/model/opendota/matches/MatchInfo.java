@@ -1,5 +1,7 @@
-package com.analytics.dota.model.opendota;
+package com.analytics.dota.model.opendota.matches;
 
+import com.analytics.dota.model.opendota.LeagueInfo;
+import com.analytics.dota.model.opendota.TeamInfo;
 import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.fasterxml.jackson.databind.annotation.JsonNaming;
@@ -28,12 +30,15 @@ public class MatchInfo {
     private Instant startTime;
     private Long duration;
     private Byte lobbyType;
+    private Byte gameMode;
     private Boolean radiantWin;
     private Long firstBloodTime;
     private TeamInfo direTeam;
     private TeamInfo radiantTeam;
     private Integer seriesId;
     private Byte seriesType;
-    private List<PickBansInfo> picksBans;
+    private List<MatchPickBansInfo> picksBans;
+    private List<MatchPlayerInfo> players;
+    private List<MatchObjectiveInfo> objectives;
 
 }

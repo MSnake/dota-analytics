@@ -4,7 +4,7 @@ import com.analytics.dota.db.model.ProTeam;
 import com.analytics.dota.mapper.ModelMapper;
 import com.analytics.dota.model.opendota.HeroInfo;
 import com.analytics.dota.model.opendota.ItemInfo;
-import com.analytics.dota.model.opendota.MatchInfo;
+import com.analytics.dota.model.opendota.matches.MatchInfo;
 import com.analytics.dota.model.opendota.ProMatchInfo;
 import com.analytics.dota.model.opendota.ProTeamRosterPlayerInfo;
 import com.analytics.dota.model.opendota.TeamInfo;
@@ -28,11 +28,6 @@ import java.util.Map;
 public class OpenDotaClientService {
 
     private final OpenDotaClient openDotaClient;
-    private final ItemService itemService;
-    private final HeroService heroService;
-    private final ProTeamService proTeamService;
-    private final ProTeamOfficialMatchService proTeamOfficialMatchService;
-    private final ModelMapper mapper;
 
     public Map<String, ItemInfo> getAllItemsInfo() {
         return openDotaClient.getAllItems();
@@ -60,12 +55,6 @@ public class OpenDotaClientService {
 
     public List<ProMatchInfo> getProMatchesInfoLessThanMatchId(@NotNull Long matchId) {
         return openDotaClient.getProMatchesLessThanMatchId(matchId);
-    }
-
-    public ProTeam getProTeam(@NotNull Integer proTeamId) {
-        TeamInfo teamsById = getTeamInfo(proTeamId);
-        ProTeam proTeam = mapper.teamInfoToProTeam(teamsById);
-        return proTeamService.create(proTeam);
     }
 
     public List<ProTeamRosterPlayerInfo> getTeamPlayersByTeamId(@NotNull Integer proTeamId) {

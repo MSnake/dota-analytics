@@ -26,7 +26,7 @@ public class ProPlayerOfficialMatchService extends BaseEntityService {
 
     @Transactional
     public ProPlayerOfficialMatch create(@NotNull ProPlayerOfficialMatch data) {
-        Optional<ProPlayerOfficialMatch> founded = findByMatchId(data.getMatchId());
+        Optional<ProPlayerOfficialMatch> founded = findByMatchIdAndProPlayerId(data.getMatchId(), data.getProPlayerId());
         if (founded.isPresent()) {
             throw new AnalyticsDotaException("Pro player official match with match id " + data.getMatchId() + " already created.");
         }
@@ -51,6 +51,10 @@ public class ProPlayerOfficialMatchService extends BaseEntityService {
 
     public Optional<ProPlayerOfficialMatch> findByMatchId(@NotNull Long matchId) {
         return repository.findByMatchId(matchId);
+    }
+
+    public Optional<ProPlayerOfficialMatch> findByMatchIdAndProPlayerId(@NotNull Long matchId, @NotNull String proPlayerId) {
+        return repository.findByMatchIdAndProPlayerId(matchId, proPlayerId);
     }
 
     public void remove(@NotBlank String id) {

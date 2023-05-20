@@ -10,6 +10,7 @@ import com.analytics.dota.service.ProPlayerService;
 import com.analytics.dota.service.ProTeamRosterService;
 import com.analytics.dota.service.ProTeamService;
 import com.analytics.dota.service.opendota.OpenDotaClientService;
+import com.analytics.dota.service.opendota.OpenDotaMapperHelper;
 import com.analytics.dota.service.processing.OpenDotaDataProcessing;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -28,17 +29,14 @@ public class TeamRosterProcessingService extends OpenDotaDataProcessing {
     private final ProTeamService proTeamService;
     private final ProPlayerService proPlayerService;
     private final ProTeamRosterService proTeamRosterService;
-    private final TeamPlayersProcessingService playersProcessingService;
 
-    public TeamRosterProcessingService(OpenDotaClientService openDotaClientService, ModelMapper mapper,
-                                       ProTeamService proTeamService, ProPlayerService proPlayerService,
-                                       ProTeamRosterService proTeamRosterService,
-                                       TeamPlayersProcessingService playersProcessingService) {
-        super(openDotaClientService, mapper);
+    public TeamRosterProcessingService(OpenDotaClientService openDotaClientService, OpenDotaMapperHelper openDotaMapperHelper,
+                                       ModelMapper mapper, ProTeamService proTeamService, ProPlayerService proPlayerService,
+                                       ProTeamRosterService proTeamRosterService) {
+        super(openDotaClientService, openDotaMapperHelper, mapper);
         this.proTeamService = proTeamService;
         this.proPlayerService = proPlayerService;
         this.proTeamRosterService = proTeamRosterService;
-        this.playersProcessingService = playersProcessingService;
     }
 
     @Override
@@ -53,7 +51,7 @@ public class TeamRosterProcessingService extends OpenDotaDataProcessing {
             List<ProTeamRosterPlayerInfo> teamPlayersInfo = openDotaClientService.getTeamPlayersByTeamId(team.getTeamId());
             teamPlayersInfo.forEach(teamPlayerInfo -> {
                 Optional<ProPlayer> foundedByAccountId = proPlayerService.findByAccountId(teamPlayerInfo.getAccountId());
-                ProPlayer proPlayerData = foundedByAccountId.orElseGet(() -> playersProcessingService.createProPlayerData(teamPlayerInfo));
+                ProPlayer proPlayerData = foundedByAccountId.orElseGet(() -> openDotaMapperHelper.processProTeamRosterPlayerInfo(teamPlayerInfo));
                 Boolean isMember;
                 if (Objects.isNull(teamPlayerInfo.getIsCurrentTeamMember())) {
                     isMember = teamPlayersInfo.size() == DEFAULT_TEAM_SIZE;

@@ -10,4 +10,6 @@ import java.util.Optional;
 public interface ProPlayerOfficialMatchRepository extends JpaRepository<ProPlayerOfficialMatch, String> {
 
     Optional<ProPlayerOfficialMatch> findByMatchId(Long matchId);
+
+    Optional<ProPlayerOfficialMatch> findByMatchIdAndProPlayerId(Long matchId, String proPlayerId);
 }

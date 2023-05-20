@@ -1,4 +1,4 @@
-package com.analytics.dota.model.opendota;
+package com.analytics.dota.model.opendota.matches;
 
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.fasterxml.jackson.databind.annotation.JsonNaming;
@@ -12,7 +12,7 @@ import lombok.ToString;
 @ToString
 @NoArgsConstructor
 @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
-public class PickBansInfo {
+public class MatchPickBansInfo {
     private Long matchId;
     private Boolean isPick;
     private Integer heroId;

@@ -6,6 +6,7 @@ import com.analytics.dota.model.ProcessingDataType;
 import com.analytics.dota.model.opendota.ItemInfo;
 import com.analytics.dota.service.ItemService;
 import com.analytics.dota.service.opendota.OpenDotaClientService;
+import com.analytics.dota.service.opendota.OpenDotaMapperHelper;
 import com.analytics.dota.service.processing.OpenDotaDataProcessing;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -19,8 +20,9 @@ public class ItemsProcessingService extends OpenDotaDataProcessing {
 
     private final ItemService itemService;
 
-    public ItemsProcessingService(OpenDotaClientService openDotaClientService, ModelMapper mapper, ItemService itemService) {
-        super(openDotaClientService, mapper);
+    public ItemsProcessingService(OpenDotaClientService openDotaClientService, OpenDotaMapperHelper openDotaMapperHelper,
+                                  ModelMapper mapper, ItemService itemService) {
+        super(openDotaClientService, openDotaMapperHelper, mapper);
         this.itemService = itemService;
     }
 

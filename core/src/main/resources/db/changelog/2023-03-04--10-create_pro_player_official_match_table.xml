@@ -12,50 +12,92 @@
             <column name="match_id" type="bigint" remarks="Идентификатор матча">
                 <constraints nullable="false"/>
             </column>
-            <column name="pro_player_id" type="varchar(36)" remarks="Идентификатор записи игрока">
+            <column name="pro_team_official_match_id" type="varchar(36)" remarks="Идентификатор записи официального матча про команд">
                 <constraints nullable="false"/>
             </column>
-            <column name="pro_team_official_match_id" type="varchar(36)" remarks="Идентификатор записи официального матча про команд">
+            <column name="account_id" type="bigint" remarks="Идентификатор аккаунта игрока">
+                <constraints nullable="false"/>
+            </column>
+            <column name="pro_player_id" type="varchar(36)" remarks="Идентификатор записи игрока">
                 <constraints nullable="false"/>
             </column>
             <column name="hero_id" type="varchar(36)" remarks="Идентификатор записи героя">
                 <constraints nullable="false"/>
             </column>
+            <column name="match_date" type="timestamp" remarks="Дата/время матча"/>
+            <column name="duration" type="time" remarks="Длительность матча"/>
             <column name="is_radiant_team" type="boolean" remarks="Признак игры за сторону сил света"/>
-            <column name="duration" type="time" remarks="Длительность матча">
-                <constraints nullable="false"/>
-            </column>
-            <column name="match_date" type="timestamp" remarks="Дата/время матча">
-                <constraints nullable="false"/>
-            </column>
+            <column name="is_randomed" type="boolean" defaultValueBoolean="false" remarks="Признак выбора героя случайно"/>
+            <column name="is_repicked" type="boolean" defaultValueBoolean="false" remarks="Признак перевыбора героя"/>
+            <column name="is_win_predict" type="boolean" defaultValueBoolean="false" remarks="Признак предсказания победы"/>
+            <column name="is_win" type="boolean" remarks="Признак победы в матче"/>
+            <column name="patch" type="tinyint" remarks="Номер патча игры"/>
+            <column name="game_mode" type="tinyint" remarks="Тип игры"/>
+            <column name="lobby_type" type="tinyint" remarks="Тип лобби"/>
+            <column name="party_size" type="tinyint" remarks="Размер группы"/>
+            <column name="region" type="tinyint" remarks="Регион"/>
+            <column name="rank_tier" type="tinyint" remarks="Ранк-тир"/>
+            <column name="ping" type="tinyint" remarks="Пинг"/>
+            <column name="apm" type="tinyint" remarks="Количество действий в минуту"/>
+
+            <column name="level" type="tinyint" remarks="Уровень героя на конец игры"/>
             <column name="taked_first_blood" type="boolean" remarks="Сделал fist blood в матче"/>
+            <column name="buyback_count" type="tinyint" remarks="Количество байбеков в матче"/>
+
+            <column name="kills" type="tinyint" remarks="Показатель количества убийств в матче"/>
+            <column name="deaths" type="tinyint" remarks="Показатель количества смертей в матче"/>
+            <column name="assists" type="tinyint" remarks="Показатель количества помощи в убийствах в матче"/>
+            <column name="kda" type="double" remarks="Показатель KDA"/>
+            <column name="last_hits" type="tinyint" remarks="Показатель количества добитых вражеских юнитов"/>
+            <column name="denies" type="tinyint" remarks="Показатель количества добитых дружественных юнитов"/>
+
+            <column name="camps_stacked" type="tinyint" remarks="Показатель количества стакнутых кемпов"/>
+            <column name="creeps_stacked" type="tinyint" remarks="Показатель количества стакнутых крипов"/>
+            <column name="stun_duration" type="double" remarks="Показатель количества времени застаненных врагов"/>
+
+            <column name="total_xp" type="int" remarks="Показатель количества полученного опыта"/>
+            <column name="xpm" type="tinyint" remarks="Показатель количества полученного опыта в минуту"/>
+            <column name="total_gold" type="int" remarks="Показатель количества добытого золота"/>
+            <column name="net_worth" type="int" remarks="Показатель общей ценности"/>
+            <column name="gpm" type="tinyint" remarks="Показатель количества заработанного золота в минуту"/>
+            <column name="gold" type="int" remarks="Показатель количества золота на руках"/>
+            <column name="gold_spent" type="int" remarks="Показатель количества потреченного золота"/>
+
+            <column name="hero_damage" type="int" remarks="Показатель количества нанесенного урона героям противника"/>
+            <column name="hero_healing" type="int" remarks="Показатель количества восстановленного здоровья союзникам"/>
+            <column name="tower_damage" type="int" remarks="Показатель количества нанесенного урона по башням противника"/>
+
+            <column name="rune_pickups" type="tinyint" remarks="Показатель количества подобранных рун"/>
+
+            <column name="purchase_tpscroll" type="tinyint" defaultValueNumeric="0" remarks="Показатель количества купленных свитков телепортации"/>
+            <column name="purchase_ward_observer" type="tinyint" defaultValueNumeric="0" remarks="Показатель количества купленных обсервер вардов"/>
+            <column name="purchase_ward_sentry" type="tinyint" defaultValueNumeric="0" remarks="Показатель количества купленных сентри вардов"/>
+            <column name="obs_placed" type="tinyint" defaultValueNumeric="0" remarks="Показатель количества установленных обсервер вардов"/>
+            <column name="sen_placed" type="tinyint" defaultValueNumeric="0" remarks="Показатель количества установленных сентри вардов"/>
+
+            <column name="lane_kills" type="tinyint" remarks="Показатель количества убийств крипов на линии"/>
+            <column name="neutral_kills" type="tinyint" remarks="Показатель количества убийств нейтральных крипов"/>
+            <column name="ancient_kills" type="tinyint" remarks="Показатель количества убийств древних крипов"/>
+            <column name="necronomicon_kills" type="tinyint" remarks="Показатель количества убийств некрономиконов"/>
+            <column name="roshan_kills" type="tinyint" remarks="Показатель количества убийств рошанов"/>
+            <column name="courier_kills" type="tinyint" remarks="Показатель количества убийств курьеров"/>
+            <column name="observer_kills" type="tinyint" remarks="Показатель количества убийств обсервер вардов"/>
+            <column name="sentry_kills" type="tinyint" remarks="Показатель количества убийств сентри вардов"/>
+            <column name="tower_kills" type="tinyint" remarks="Показатель количества убничтоженных башен"/>
+
+            <column name="item_0" type="tinyint" remarks="Идентификатор предмета в слоте 0"/>
+            <column name="item_1" type="tinyint" remarks="Идентификатор предмета в слоте 1"/>
+            <column name="item_2" type="tinyint" remarks="Идентификатор предмета в слоте 2"/>
+            <column name="item_3" type="tinyint" remarks="Идентификатор предмета в слоте 3"/>
+            <column name="item_4" type="tinyint" remarks="Идентификатор предмета в слоте 4"/>
+            <column name="item_5" type="tinyint" remarks="Идентификатор предмета в слоте 5"/>
+            <column name="item_neutral" type="tinyint" remarks="Идентификатор предмета в слоте нейтрального предмета"/>
+
+
             <column name="taked_first_tower" type="boolean" remarks="Разрушил первую вышку в матче"/>
             <column name="taked_first_roshan" type="boolean" remarks="Убил первого рошана в матче"/>
             <column name="snitched_aegis" type="boolean" remarks="Украл аегис в матче"/>
-            <column name="xpm" type="int" remarks="Показатель количества опыта в минуту">
-                <constraints nullable="false"/>
-            </column>
-            <column name="gpm" type="tinyint" remarks="Показатель количества заработанного золота в минуту в матче">
-                <constraints nullable="false"/>
-            </column>
-            <column name="kill" type="tinyint" remarks="Показатель количества убийств в матче">
-                <constraints nullable="false"/>
-            </column>
-            <column name="death" type="tinyint" remarks="Показатель количества смертей в матче">
-                <constraints nullable="false"/>
-            </column>
-            <column name="assist" type="tinyint" remarks="Показатель количества помощи в убийствах в матче">
-                <constraints nullable="false"/>
-            </column>
-            <column name="destroyed_tower" type="tinyint" remarks="Показатель количества уничтоженных башен в матче">
-                <constraints nullable="false"/>
-            </column>
-            <column name="destroyed_barack" type="tinyint" remarks="Показатель количества уничтоженных бараков в матче">
-                <constraints nullable="false"/>
-            </column>
-            <column name="roshan_kill" type="tinyint" remarks="Показатель количества убийств рошана в матче">
-                <constraints nullable="false"/>
-            </column>
+            <column name="barack_kills" type="tinyint" remarks="Показатель количества уничтоженных бараков в матче"/>
             <column name="create_date" type="timestamp" remarks="Дата создания записи">
                 <constraints nullable="false"/>
             </column>
