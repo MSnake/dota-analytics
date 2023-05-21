@@ -7,7 +7,6 @@ import com.analytics.dota.model.ProcessingDataType;
 import com.analytics.dota.model.opendota.matches.MatchInfo;
 import com.analytics.dota.service.ProPlayerOfficialMatchService;
 import com.analytics.dota.service.ProTeamOfficialMatchService;
-import com.analytics.dota.service.ProTeamService;
 import com.analytics.dota.service.opendota.OpenDotaClientService;
 import com.analytics.dota.service.opendota.OpenDotaMapperHelper;
 import com.analytics.dota.service.processing.OpenDotaDataProcessing;
@@ -23,15 +22,13 @@ import java.util.Optional;
 public class TeamPlayerOfficialMatchProcessingService extends OpenDotaDataProcessing {
     private final static Integer PAGE_SIZE = 100;
 
-    private final ProTeamService proTeamService;
     private final ProTeamOfficialMatchService proTeamOfficialMatchService;
     private final ProPlayerOfficialMatchService proPlayerOfficialMatchService;
 
     public TeamPlayerOfficialMatchProcessingService(OpenDotaClientService openDotaClientService, OpenDotaMapperHelper openDotaMapperHelper,
-                                                    ModelMapper mapper, ProTeamService proTeamService, ProTeamOfficialMatchService proTeamOfficialMatchService,
+                                                    ModelMapper mapper, ProTeamOfficialMatchService proTeamOfficialMatchService,
                                                     ProPlayerOfficialMatchService proPlayerOfficialMatchService) {
         super(openDotaClientService, openDotaMapperHelper, mapper);
-        this.proTeamService = proTeamService;
         this.proTeamOfficialMatchService = proTeamOfficialMatchService;
         this.proPlayerOfficialMatchService = proPlayerOfficialMatchService;
     }
@@ -50,7 +47,6 @@ public class TeamPlayerOfficialMatchProcessingService extends OpenDotaDataProces
         log.info("COUNT PRO TEAM OFFICIAL MATCHES WITHOUT PRO PLAYER OFFICIAL MATCHES {}", proTeamOfficialMatchService.countWithoutProPlayerMatches());
         int currentPage = 0;
         boolean hasNext = true;
-        log.info("PAGE # {}", currentPage);
         while (hasNext) {
             log.info("PAGE # {}", currentPage);
             Page<ProTeamOfficialMatch> withoutProPlayerMatches = proTeamOfficialMatchService.findWithoutProPlayerMatches(PAGE_SIZE, currentPage);

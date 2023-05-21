@@ -7,7 +7,6 @@ import com.analytics.dota.db.model.ProTeam;
 import com.analytics.dota.mapper.ModelMapper;
 import com.analytics.dota.model.opendota.ProTeamRosterPlayerInfo;
 import com.analytics.dota.model.opendota.TeamInfo;
-import com.analytics.dota.model.opendota.matches.MatchInfo;
 import com.analytics.dota.model.opendota.matches.MatchObjectiveInfo;
 import com.analytics.dota.model.opendota.matches.MatchObjectiveKeyEnum;
 import com.analytics.dota.model.opendota.matches.MatchObjectiveTypeEnum;
@@ -54,7 +53,7 @@ public class OpenDotaMapperHelper {
             Optional<ProPlayer> foundedPlayer = proPlayerService.findByAccountId(accountId);
             if (foundedPlayer.isEmpty()) {
                 PlayerInfo playerInfo = openDotaClientService.getPlayerInfo(accountId);
-                return createProPlayerData(playerInfo);
+                return saveProPlayerData(playerInfo);
             }
             return foundedPlayer.get();
         } catch (OpenDotaEmptyResponseException ex) {
@@ -78,7 +77,7 @@ public class OpenDotaMapperHelper {
         }
     }
 
-    public ProPlayer createProPlayerData(PlayerInfo playerInfo) {
+    public ProPlayer saveProPlayerData(PlayerInfo playerInfo) {
         ProPlayer proPlayer = mapPlayerInfoToProPlayer(playerInfo);
         Optional<ProPlayer> founded = proPlayerService.findByAccountId(proPlayer.getAccountId());
         if (founded.isPresent()) {
@@ -116,7 +115,7 @@ public class OpenDotaMapperHelper {
             log.error("OpenDotaMapperHelper:processProTeamRosterPlayerInfo empty player account id in profile when get player info by account id {}", proTeamRosterPlayerInfo.getAccountId());
             playerInfo.getProfile().setAccountId(proTeamRosterPlayerInfo.getAccountId());
         }
-        return createProPlayerData(playerInfo);
+        return saveProPlayerData(playerInfo);
     }
 
     public Optional<ProPlayerOfficialMatch> mapMatchPlayerInfoToProPlayerOfficialMatch(MatchPlayerInfo matchPlayerInfo, List<MatchObjectiveInfo> objectivesInfo) {
@@ -221,25 +220,25 @@ public class OpenDotaMapperHelper {
         result.setSnitchedAegis(false);
         result.setTakedFirstRoshan(false);
         if (Objects.nonNull(matchPlayerInfo.getPlayerSlot())) {
-            int teamNumber = matchPlayerInfo.getPlayerSlot().intValue() > 4 ? RADIANT_TEAM_NUMBER : DIRE_TEAM_NUMBER;
+            int teamNumber = matchPlayerInfo.getPlayerSlot() > 4 ? RADIANT_TEAM_NUMBER : DIRE_TEAM_NUMBER;
             List<MatchObjectiveInfo> killedRoshans = objectivesInfo.stream()
                     .filter(data -> MatchObjectiveTypeEnum.get(data.getType()) == MatchObjectiveTypeEnum.ROSHAN_KILL)
-                    .sorted(Comparator.comparing(MatchObjectiveInfo::getTime)).collect(Collectors.toList());
+                    .sorted(Comparator.comparing(MatchObjectiveInfo::getTime)).toList();
             List<MatchObjectiveInfo> pickUpAegis = objectivesInfo.stream()
                     .filter(data -> MatchObjectiveTypeEnum.get(data.getType()) == MatchObjectiveTypeEnum.GET_AEGIS)
-                    .sorted(Comparator.comparing(MatchObjectiveInfo::getTime)).collect(Collectors.toList());
+                    .sorted(Comparator.comparing(MatchObjectiveInfo::getTime)).toList();
             Optional<MatchObjectiveInfo> killedRoshansFirstFound = killedRoshans.stream().findFirst();
             if (killedRoshansFirstFound.isPresent()) {
                 MatchObjectiveInfo killedFirstRoshanInfo = killedRoshansFirstFound.get();
-                if (Objects.nonNull(killedFirstRoshanInfo.getTeam()) && teamNumber == killedFirstRoshanInfo.getTeam().intValue()) {
+                if (Objects.nonNull(killedFirstRoshanInfo.getTeam()) && teamNumber == killedFirstRoshanInfo.getTeam()) {
                     result.setTakedFirstRoshan(true);
                 }
             }
             for (int i = 0; i < killedRoshans.size(); i++) {
                 MatchObjectiveInfo killedRoshanInfo = killedRoshans.get(i);
-                if (pickUpAegis.size() < i) {
+                if (i <= pickUpAegis.size()) {
                     MatchObjectiveInfo getAegisInfo = pickUpAegis.get(i);
-                    if (Objects.nonNull(killedRoshanInfo.getTeam()) && teamNumber != killedRoshanInfo.getTeam().intValue() &&
+                    if (Objects.nonNull(killedRoshanInfo.getTeam()) && teamNumber != killedRoshanInfo.getTeam() &&
                             Objects.nonNull(getAegisInfo.getPlayerSlot()) && getAegisInfo.getPlayerSlot().intValue() == matchPlayerInfo.getPlayerSlot()) {
                         result.setSnitchedAegis(true);
                     }
@@ -266,23 +265,7 @@ public class OpenDotaMapperHelper {
                 result.setPurchaseWardSentry(value.shortValue());
             }
         }
-
-        //TODO как искать?
-        //result.setTakedFirstRoshan(false);
-        return Optional.ofNullable(result);
+        return Optional.of(result);
 
     }
-
-//    public ProPlayerOfficialMatch processMatchInfoToProPlayerOfficialMatch(MatchInfo matchInfo) {
-//        matchInfo.getPlayers().forEach(data -> {
-//            ProPlayerOfficialMatch proPlayerOfficialMatch = mapMatchPlayerInfoToProPlayerOfficialMatch(data).orElse(null);
-//            if (Objects.nonNull(proPlayerOfficialMatch)) {
-//                proPlayerOfficialMatch.setProTeamOfficialMatchId(createdOfficialMatch.getId());
-//                Optional<ProPlayerOfficialMatch> foundedMatchInfo = proPlayerOfficialMatchService.findByMatchIdAndProPlayerId(proPlayerOfficialMatch.getMatchId(), proPlayerOfficialMatch.getProPlayerId());
-//                if (foundedMatchInfo.isEmpty()) {
-//                    proPlayerOfficialMatchService.create(proPlayerOfficialMatch);
-//                }
-//            }
-//        });
-//    }
 }

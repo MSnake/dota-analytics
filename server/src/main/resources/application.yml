@@ -2,7 +2,7 @@
 server:
   port: 8080
   servlet:
-    contextPath: /da
+    contextPath: /dota-analytic
   error:
     include-message: always
 
@@ -23,8 +23,9 @@ management:
 
 spring:
   application:
-    name: apitest
+    name: dota-analytic
   datasource:
+    driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://localhost:5433/da?currentSchema=da
     username: da
     password: da
@@ -55,3 +56,20 @@ springdoc:
 
 opendota:
   url: 'https://api.opendota.com'
+
+app:
+  processing:
+    period: 90
+  scheduler:
+    cron:
+      upload:
+        matches: '0 0 2 * * ?'
+        heroes: '0 0 0 * * ?'
+        items: '0 0 0 * * ?'
+        teamPlayers: '0 0 1 * * ?'
+        teamPlayersOfficialMatch: '0 0 9 * * ?'
+      update:
+        roster: '0 0 8 * * ?'
+    lock:
+      defaultTime: '1h'
+      minTime: '10s'
