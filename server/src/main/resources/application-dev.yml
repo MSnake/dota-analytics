@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://195.62.52.91:5432/da?currentSchema=da
+    username: da
+    password: da

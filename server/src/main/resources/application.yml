@@ -26,9 +26,6 @@ spring:
     name: dota-analytic
   datasource:
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://localhost:5433/da?currentSchema=da
-    username: da
-    password: da
     hikari:
       schema: da
       connection-init-sql: CREATE SCHEMA IF NOT EXISTS da;
@@ -42,8 +39,7 @@ spring:
 
   liquibase:
     change-log: classpath:db/liquibase-changelog.xml
-#  config:
-#    use-legacy-processing: true
+
 # swagger-ui custom path
 springdoc:
   swagger-ui:
