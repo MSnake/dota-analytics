@@ -236,7 +236,7 @@ public class OpenDotaMapperHelper {
             }
             for (int i = 0; i < killedRoshans.size(); i++) {
                 MatchObjectiveInfo killedRoshanInfo = killedRoshans.get(i);
-                if (i <= pickUpAegis.size()) {
+                if (i < pickUpAegis.size()) {
                     MatchObjectiveInfo getAegisInfo = pickUpAegis.get(i);
                     if (Objects.nonNull(killedRoshanInfo.getTeam()) && teamNumber != killedRoshanInfo.getTeam() &&
                             Objects.nonNull(getAegisInfo.getPlayerSlot()) && getAegisInfo.getPlayerSlot().intValue() == matchPlayerInfo.getPlayerSlot()) {
