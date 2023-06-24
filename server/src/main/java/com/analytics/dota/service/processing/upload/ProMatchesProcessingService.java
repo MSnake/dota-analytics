@@ -21,6 +21,8 @@ import com.analytics.dota.service.TeamHeroPickService;
 import com.analytics.dota.service.opendota.OpenDotaClientService;
 import com.analytics.dota.service.opendota.OpenDotaMapperHelper;
 import com.analytics.dota.service.processing.OpenDotaDataProcessing;
+import com.analytics.dota.utils.AnalyticsDotaException;
+import com.analytics.dota.utils.NotFoundException;
 import jakarta.validation.constraints.NotNull;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -30,6 +32,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.time.LocalTime;
+import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.Comparator;
 import java.util.List;
@@ -92,14 +95,17 @@ public class ProMatchesProcessingService extends OpenDotaDataProcessing {
         Long maxMatchIdDb = proTeamOfficialMatchService.findMaxMatchId().orElse(null);
         if (Objects.nonNull(maxMatchIdDb)) {
             List<ProMatchInfo> proMatches = openDotaClientService.getProMatchesInfo();
-            proMatches.forEach(selfService::processProMatchInfo);
+            List<ProMatchInfo> toUpload = proMatches.stream()
+                    .filter(data -> data.getMatchId() > maxMatchIdDb)
+                    .toList();
+            toUpload.forEach(selfService::processProMatchInfo);
             Long minMatchId = proMatches.stream().map(ProMatchInfo::getMatchId).min(Long::compareTo).orElse(Long.MIN_VALUE);
             while (maxMatchIdDb < minMatchId) {
                 proMatches = openDotaClientService.getProMatchesInfoLessThanMatchId(minMatchId);
-                proMatches.forEach(selfService::processProMatchInfo);
+                toUpload = proMatches.stream().filter(data -> data.getMatchId() > maxMatchIdDb).collect(Collectors.toList());
+                toUpload.forEach(selfService::processProMatchInfo);
                 minMatchId = proMatches.stream().map(ProMatchInfo::getMatchId).min(Long::compareTo).orElse(Long.MIN_VALUE);
             }
-
         }
     }
 
@@ -110,16 +116,20 @@ public class ProMatchesProcessingService extends OpenDotaDataProcessing {
             proMatches.forEach(selfService::processProMatchInfo);
             minMatchId = proMatches.stream().map(ProMatchInfo::getMatchId).min(Long::compareTo).orElse(Long.MIN_VALUE);
         }
-        Instant minMatchDate;
-        Instant nowDate = Instant.now();
-        do {
+        String minMatchIdStringValue = minMatchId.toString();
+        ProTeamOfficialMatch proTeamOfficialMatch = proTeamOfficialMatchService.findByMatchId(minMatchId)
+                .orElseThrow(() -> new AnalyticsDotaException("ProMatchesProcessingService::uploadMatches not found pro team official match by id = " + minMatchIdStringValue));
+        Instant minMatchDate = proTeamOfficialMatch.getMatchDate().toInstant(ZoneOffset.UTC);
+        Instant startAnalyzed = Instant.now().minus(statPeriod, ChronoUnit.DAYS);
+        while (minMatchDate.isAfter(startAnalyzed)) {
             List<ProMatchInfo> proMatches = openDotaClientService.getProMatchesInfoLessThanMatchId(minMatchId);
-            proMatches.forEach(selfService::processProMatchInfo);
-            minMatchDate = proMatches.stream().map(ProMatchInfo::getStartTime).min(Instant::compareTo)
-                    .orElse(nowDate.minus(statPeriod + 1, ChronoUnit.DAYS));
-            minMatchId = proMatches.stream().map(ProMatchInfo::getMatchId).min(Long::compareTo).orElse(Long.MIN_VALUE);
-
-        } while (minMatchDate.isAfter(nowDate.minus(statPeriod, ChronoUnit.DAYS)));
+            List<ProMatchInfo> toUpload = proMatches.stream()
+                    .filter(data -> Objects.nonNull(data.getStartTime()))
+                    .filter(data -> data.getStartTime().isAfter(startAnalyzed))
+                    .toList();
+            toUpload.forEach(selfService::processProMatchInfo);
+            minMatchDate = proMatches.stream().map(ProMatchInfo::getStartTime).min(Instant::compareTo).orElse(startAnalyzed);
+        }
     }
 
     @Transactional
