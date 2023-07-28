@@ -10,6 +10,13 @@ app:
   processing:
     period: 90
   scheduler:
+    enablers:
+      uploadProMatches: true
+      uploadHeroes: false
+      uploadItems: false
+      uploadTeamPlayers: false
+      uploadTeamPlayersOfficialMatch: true
+      updateRoster: false
     cron:
       upload:
         matches: '0 0 2 * * ?'
