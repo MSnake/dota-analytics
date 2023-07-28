@@ -22,7 +22,6 @@ import com.analytics.dota.service.opendota.OpenDotaClientService;
 import com.analytics.dota.service.opendota.OpenDotaMapperHelper;
 import com.analytics.dota.service.processing.OpenDotaDataProcessing;
 import com.analytics.dota.utils.AnalyticsDotaException;
-import com.analytics.dota.utils.NotFoundException;
 import jakarta.validation.constraints.NotNull;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -112,9 +111,8 @@ public class ProMatchesProcessingService extends OpenDotaDataProcessing {
     private void uploadMatches() {
         Long minMatchId = proTeamOfficialMatchService.findMinMatchId().orElse(null);
         if (Objects.isNull(minMatchId)) {
-            List<ProMatchInfo> proMatches = openDotaClientService.getProMatchesInfo();
-            proMatches.forEach(selfService::processProMatchInfo);
-            minMatchId = proMatches.stream().map(ProMatchInfo::getMatchId).min(Long::compareTo).orElse(Long.MIN_VALUE);
+            List<ProMatchInfo> uploaded = uploadMatchesLessThanMatchId(minMatchId);
+            minMatchId = uploaded.stream().map(ProMatchInfo::getMatchId).min(Long::compareTo).orElse(Long.MIN_VALUE);
         }
         String minMatchIdStringValue = minMatchId.toString();
         ProTeamOfficialMatch proTeamOfficialMatch = proTeamOfficialMatchService.findByMatchId(minMatchId)
@@ -122,14 +120,24 @@ public class ProMatchesProcessingService extends OpenDotaDataProcessing {
         Instant minMatchDate = proTeamOfficialMatch.getMatchDate().toInstant(ZoneOffset.UTC);
         Instant startAnalyzed = Instant.now().minus(statPeriod, ChronoUnit.DAYS);
         while (minMatchDate.isAfter(startAnalyzed)) {
-            List<ProMatchInfo> proMatches = openDotaClientService.getProMatchesInfoLessThanMatchId(minMatchId);
-            List<ProMatchInfo> toUpload = proMatches.stream()
-                    .filter(data -> Objects.nonNull(data.getStartTime()))
-                    .filter(data -> data.getStartTime().isAfter(startAnalyzed))
-                    .toList();
-            toUpload.forEach(selfService::processProMatchInfo);
-            minMatchDate = proMatches.stream().map(ProMatchInfo::getStartTime).min(Instant::compareTo).orElse(startAnalyzed);
+            List<ProMatchInfo> uploaded = uploadMatchesLessThanMatchId(minMatchId);
+            minMatchDate = uploaded.stream().map(ProMatchInfo::getStartTime).min(Instant::compareTo).orElse(startAnalyzed);
+            minMatchId = uploaded.stream().map(ProMatchInfo::getMatchId).min(Long::compareTo).orElse(Long.MIN_VALUE);
         }
+    }
+
+    public List<ProMatchInfo> uploadMatchesLessThanMatchId(Long matchId) {
+        List<ProMatchInfo> proMatches;
+        if (Objects.isNull(matchId)) {
+            proMatches = openDotaClientService.getProMatchesInfo();
+        } else {
+            proMatches = openDotaClientService.getProMatchesInfoLessThanMatchId(matchId);
+        }
+        List<ProMatchInfo> toUpload = proMatches.stream()
+                .filter(data -> Objects.nonNull(data.getStartTime()))
+                .toList();
+        toUpload.forEach(selfService::processProMatchInfo);
+        return toUpload;
     }
 
     @Transactional
