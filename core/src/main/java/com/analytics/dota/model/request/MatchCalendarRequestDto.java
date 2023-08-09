@@ -20,8 +20,8 @@ public class MatchCalendarRequestDto {
     private String secondTeamId;
     @NotBlank
     private String matchFormatId;
-    @NotBlank
     private String eventId;
+    private String eventName;
     @NotNull
     private LocalDateTime eventDate;
 }

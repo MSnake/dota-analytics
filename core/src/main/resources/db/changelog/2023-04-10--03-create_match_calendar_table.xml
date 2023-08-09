@@ -18,9 +18,8 @@
             <column name="match_format_id" type="varchar(36)" remarks="Идентификатор записи формата проведения встречи">
                 <constraints nullable="false"/>
             </column>
-            <column name="event_id" type="varchar(36)" remarks="Идентификатор записи справочника турниров">
-                <constraints nullable="false"/>
-            </column>
+            <column name="event_id" type="varchar(36)" remarks="Идентификатор записи справочника турниров"/>
+            <column name="event_name" type="varchar(255)" remarks="Название турнира"/>
             <column name="event_date" type="timestamp" remarks="Дата встречи">
                 <constraints nullable="false"/>
             </column>

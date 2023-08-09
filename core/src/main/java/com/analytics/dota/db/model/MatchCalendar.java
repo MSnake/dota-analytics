@@ -27,6 +27,8 @@ public class MatchCalendar {
     private String matchFormatId;
     @Column(name = "event_id")
     private String eventId;
+    @Column(name = "event_name")
+    private String eventName;
     @Column(name = "event_date")
     private LocalDateTime eventDate;
     @Column(name = "create_date")
