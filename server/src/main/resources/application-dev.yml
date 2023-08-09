@@ -12,6 +12,7 @@ app:
       uploadProMatches: false
       uploadHeroes: false
       uploadItems: false
+      uploadTeams: false
       uploadTeamPlayers: false
       uploadTeamPlayersOfficialMatch: false
       updateRoster: false

@@ -66,6 +66,7 @@ app:
       uploadProMatches: true
       uploadHeroes: true
       uploadItems: true
+      uploadTeams: true
       uploadTeamPlayers: true
       uploadTeamPlayersOfficialMatch: true
       updateRoster: true
@@ -74,6 +75,7 @@ app:
         matches: '0 0 2 * * ?'
         heroes: '0 0 0 * * ?'
         items: '0 0 0 * * ?'
+        teams: '0 30 0 * * ?'
         teamPlayers: '0 0 1 * * ?'
         teamPlayersOfficialMatch: '0 0 9 * * ?'
       update:
