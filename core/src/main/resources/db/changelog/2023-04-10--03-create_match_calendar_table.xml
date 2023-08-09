@@ -53,11 +53,6 @@
                                  constraintName="fk_match_format"
                                  referencedTableName="match_format"
                                  referencedColumnNames="id"/>
-        <addForeignKeyConstraint baseTableName="match_calendar"
-                                 baseColumnNames="event_id"
-                                 constraintName="fk_event"
-                                 referencedTableName="event"
-                                 referencedColumnNames="id"/>
     </changeSet>
 
 </databaseChangeLog>
