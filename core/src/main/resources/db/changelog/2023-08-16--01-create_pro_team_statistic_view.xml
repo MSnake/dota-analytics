@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="2023-08-16--01-create_pro_team_statistic_view" author="ashigaev" dbms="postgresql">
+        <comment>Создание таблицы расписания матчей - match_calendar</comment>
+        <sqlFile dbms="postgresql"
+                 path="sql/2023-08-16--01-create_pro_team_statistic_view.sql"
+                 relativeToChangelogFile="true"/>
+        <rollback>
+            <dropView viewName="pro_team_statistic_view"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

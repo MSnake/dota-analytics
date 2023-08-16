@@ -21,8 +21,12 @@ public class MatchCalendar {
     private String id;
     @Column(name = "first_team_id")
     private String firstTeamId;
+    @Column(name = "first_team_score")
+    private Integer firstTeamScore;
     @Column(name = "second_team_id")
     private String secondTeamId;
+    @Column(name = "second_team_score")
+    private Integer secondTeamScore;
     @Column(name = "match_format_id")
     private String matchFormatId;
     @Column(name = "event_id")

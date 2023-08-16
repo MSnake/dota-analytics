@@ -18,8 +18,10 @@ public class MatchCalendarResponseDto {
     private String id;
     @NotBlank
     private String firstTeamId;
+    private Integer firstTeamScore;
     @NotBlank
     private String secondTeamId;
+    private Integer secondTeamScore;
     @NotBlank
     private String matchFormatId;
     private String eventId;

@@ -12,9 +12,11 @@
             <column name="first_team_id" type="varchar(36)" remarks="Идентификатор записи первой команды встречи">
                 <constraints nullable="false"/>
             </column>
+            <column name="first_team_score" type="int" remarks="Счет первой команды" defaultValue="0"/>
             <column name="second_team_id" type="varchar(36)" remarks="Идентификатор записи второй команды встречи">
                 <constraints nullable="false"/>
             </column>
+            <column name="second_team_score" type="int" remarks="Счет второй команды" defaultValue="0"/>
             <column name="match_format_id" type="varchar(36)" remarks="Идентификатор записи формата проведения встречи">
                 <constraints nullable="false"/>
             </column>

@@ -16,8 +16,10 @@ import java.time.LocalDateTime;
 public class MatchCalendarRequestDto {
     @NotBlank
     private String firstTeamId;
+    private Integer firstTeamScore;
     @NotBlank
     private String secondTeamId;
+    private Integer secondTeamScore;
     @NotBlank
     private String matchFormatId;
     private String eventId;
