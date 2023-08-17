@@ -7,7 +7,7 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.sql.Time;
+import java.time.LocalTime;
 
 @Entity
 @Table(name = "pro_team_statistic_view")
@@ -62,22 +62,22 @@ public class ProTeamStatistic {
     private Double currentWinRate;
 
     @Column(name = "avg_radiant_first_blood_time")
-    private Time avgRadiantFirstBloodTime;
+    private LocalTime avgRadiantFirstBloodTime;
 
     @Column(name = "avg_dire_first_blood_time")
-    private Time avgDireFirstBloodTime;
+    private LocalTime avgDireFirstBloodTime;
 
     @Column(name = "avg_first_blood_time")
-    private Time avgFirstBloodTime;
+    private LocalTime avgFirstBloodTime;
 
     @Column(name = "avg_radiant_duration")
-    private Time avgRadiantDuration;
+    private LocalTime avgRadiantDuration;
 
     @Column(name = "avg_dire_duration")
-    private Time avgDireDuration;
+    private LocalTime avgDireDuration;
 
     @Column(name = "avg_duration")
-    private Time avgDuration;
+    private LocalTime avgDuration;
 
     @Column(name = "avg_apm")
     private Double avgApm;

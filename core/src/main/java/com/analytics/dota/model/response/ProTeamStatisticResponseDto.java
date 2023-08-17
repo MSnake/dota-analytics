@@ -6,7 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.sql.Time;
+import java.time.LocalTime;
 
 @Getter
 @Setter
@@ -45,17 +45,17 @@ public class ProTeamStatisticResponseDto {
     @Schema(description = "Процент побед на основе обработанных матчей")
     private Double currentWinRate;
     @Schema(description = "Среднее время совершения первого убийства за сторону света")
-    private Time avgRadiantFirstBloodTime;
+    private LocalTime avgRadiantFirstBloodTime;
     @Schema(description = "Среднее время совершения первого убийства за сторону тьмы")
-    private Time avgDireFirstBloodTime;
+    private LocalTime avgDireFirstBloodTime;
     @Schema(description = "Общее среднее время совершения первого убийства")
-    private Time avgFirstBloodTime;
+    private LocalTime avgFirstBloodTime;
     @Schema(description = "Средняя продолжительность матча за сторону света")
-    private Time avgRadiantDuration;
+    private LocalTime avgRadiantDuration;
     @Schema(description = "Средняя продолжительность матча за сторону тьмы")
-    private Time avgDireDuration;
+    private LocalTime avgDireDuration;
     @Schema(description = "Общая средняя продолжительность матча")
-    private Time avgDuration;
+    private LocalTime avgDuration;
     @Schema(description = "Среднее количество нажатий в минуту")
     private Double avgApm;
     @Schema(description = "Средний достигаемый уровень героя игроками")
