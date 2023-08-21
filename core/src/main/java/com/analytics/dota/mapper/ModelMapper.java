@@ -7,6 +7,7 @@ import com.analytics.dota.db.model.MatchCalendar;
 import com.analytics.dota.db.model.MatchFormat;
 import com.analytics.dota.db.model.ProPlayer;
 import com.analytics.dota.db.model.ProPlayerOfficialMatch;
+import com.analytics.dota.db.model.ProPlayerStatistic;
 import com.analytics.dota.db.model.ProTeam;
 import com.analytics.dota.db.model.ProTeamOfficialMatch;
 import com.analytics.dota.db.model.ProTeamRoster;
@@ -38,6 +39,7 @@ import com.analytics.dota.model.response.MatchCalendarResponseDto;
 import com.analytics.dota.model.response.MatchFormatResponseDto;
 import com.analytics.dota.model.response.ProPlayerOfficialMatchResponseDto;
 import com.analytics.dota.model.response.ProPlayerResponseDto;
+import com.analytics.dota.model.response.ProPlayerStatisticResponseDto;
 import com.analytics.dota.model.response.ProTeamOfficialMatchResponseDto;
 import com.analytics.dota.model.response.ProTeamResponseDto;
 import com.analytics.dota.model.response.ProTeamRosterResponseDto;
@@ -192,6 +194,8 @@ public interface ModelMapper {
 
     // Views Mappers
     ProTeamStatisticResponseDto proTeamStatisticToProTeamStatisticResponseDto(ProTeamStatistic proTeamStatistic);
+
+    ProPlayerStatisticResponseDto proPlayerStatisticToProPlayerStatisticResponseDto(ProPlayerStatistic proPlayerStatistic);
 
     @Named("longToLocalTime")
     default LocalTime longToLocalTime(Long duration) {

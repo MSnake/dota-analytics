@@ -18,5 +18,6 @@
     <include file="2023-04-10--02-insert_data_to_match_format_table.xml" relativeToChangelogFile="true"/>
     <include file="2023-04-10--03-create_match_calendar_table.xml" relativeToChangelogFile="true"/>
     <include file="2023-08-16--01-create_pro_team_statistic_view.xml" relativeToChangelogFile="true"/>
+    <include file="2023-08-21--01-create_pro_player_statistic_view.xml" relativeToChangelogFile="true"/>
 
 </databaseChangeLog>

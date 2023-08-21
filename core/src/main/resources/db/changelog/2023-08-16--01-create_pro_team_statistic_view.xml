@@ -4,7 +4,7 @@
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
 
     <changeSet id="2023-08-16--01-create_pro_team_statistic_view" author="ashigaev" dbms="postgresql">
-        <comment>Создание таблицы расписания матчей - match_calendar</comment>
+        <comment>Создание представления с информацией о статистике про команд - pro_team_statistic_view</comment>
         <sqlFile dbms="postgresql"
                  path="sql/2023-08-16--01-create_pro_team_statistic_view.sql"
                  relativeToChangelogFile="true"/>
