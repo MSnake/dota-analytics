@@ -97,28 +97,45 @@ with main_pro_team_stat as
           FROM pro_player_official_match ppom
                    LEFT JOIN pro_team_official_match ptom on ppom.pro_team_official_match_id = ptom.id),
 
-     pro_player_off_match_by_team_stat as
+     pro_player_off_match_by_team_and_match as
          (SELECT ppombt.team_id                                                        as team_id,
+                 ppombt.match_id                                                       as match_id,
                  count(team_id) / 5                                                    as processed,
+                 sum(ppombt.apm)                                                       as sum_apm,
                  avg(ppombt.apm)                                                       as avg_apm,
                  avg(ppombt.duration)::time                                            as avg_duration,
+                 sum(ppombt.level)                                                     as sum_level,
                  avg(ppombt.level)                                                     as avg_level,
                  sum(ppombt.buyback_count)                                             as sum_buyback_count,
+                 sum(ppombt.kills)                                                     as sum_kills,
                  avg(ppombt.kills)                                                     as avg_kills,
+                 sum(ppombt.death)                                                     as sum_death,
                  avg(ppombt.death)                                                     as avg_death,
+                 sum(ppombt.assists)                                                   as sum_assists,
                  avg(ppombt.assists)                                                   as avg_assists,
+                 sum(ppombt.kda)                                                       as sum_kda,
                  avg(ppombt.kda)                                                       as avg_kda,
+                 sum(ppombt.last_hits)                                                 as sum_last_hits,
                  avg(ppombt.last_hits)                                                 as avg_last_hits,
+                 sum(ppombt.denies)                                                    as sum_denies,
                  avg(ppombt.denies)                                                    as avg_denies,
                  sum(ppombt.camps_stacked)                                             as sum_camps_stacked,
                  sum(ppombt.creeps_stacked)                                            as sum_creeps_stacked,
+                 sum(ppombt.stun_duration)                                             as sum_stun_duration,
                  avg(ppombt.stun_duration)                                             as avg_stun_duration,
+                 sum(ppombt.total_xp)                                                  as sum_total_xp,
                  avg(ppombt.total_xp)                                                  as avg_total_xp,
+                 sum(ppombt.xpm)                                                       as sum_xpm,
                  avg(ppombt.xpm)                                                       as avg_xpm,
+                 sum(ppombt.net_worth)                                                 as sum_net_worth,
                  avg(ppombt.net_worth)                                                 as avg_net_worth,
+                 sum(ppombt.gpm)                                                       as sum_gpm,
                  avg(ppombt.gpm)                                                       as avg_gpm,
+                 sum(ppombt.hero_damage)                                               as sum_hero_damage,
                  avg(ppombt.hero_damage)                                               as avg_hero_damage,
+                 sum(ppombt.hero_healing)                                              as sum_hero_healing,
                  avg(ppombt.hero_healing)                                              as avg_hero_healing,
+                 sum(ppombt.tower_damage)                                              as sum_tower_damage,
                  avg(ppombt.tower_damage)                                              as avg_tower_damage,
                  sum(ppombt.rune_pickups)                                              as sum_rune_pickups,
                  sum(ppombt.obs_placed)                                                as sum_observer_placed,
@@ -137,122 +154,322 @@ with main_pro_team_stat as
                  sum(case when ppombt.taked_first_tower = true then 1 else 0 end)      as taked_first_tower_sum,
                  sum(case when ppombt.snitched_aegis = true then 1 else 0 end)         as snitched_aegis_sum
           FROM pro_player_off_match_by_team ppombt
+          GROUP BY ppombt.team_id, ppombt.match_id),
+
+
+     pro_player_off_match_by_team_stat as
+         (SELECT ppombt.team_id                                                     as team_id,
+                 sum(ppombt.processed)                                              as processed,
+                 sum(ppombt.sum_apm)                                                as sum_apm,
+                 avg(ppombt.avg_apm)                                                as avg_apm,
+                 avg(ppombt.avg_duration)::time                                     as avg_duration,
+                 sum(ppombt.sum_level)                                              as sum_level,
+                 avg(ppombt.avg_level)                                              as avg_level,
+                 sum(ppombt.sum_buyback_count)                                      as sum_buyback_count,
+                 sum(ppombt.sum_kills)                                              as sum_kills,
+                 avg(ppombt.avg_kills)                                              as avg_kills,
+                 sum(ppombt.sum_death)                                              as sum_death,
+                 avg(ppombt.avg_death)                                              as avg_death,
+                 sum(ppombt.sum_assists)                                            as sum_assists,
+                 avg(ppombt.avg_assists)                                            as avg_assists,
+                 sum(ppombt.sum_kda)                                                as sum_kda,
+                 avg(ppombt.avg_kda)                                                as avg_kda,
+                 sum(ppombt.sum_last_hits)                                          as sum_last_hits,
+                 avg(ppombt.avg_last_hits)                                          as avg_last_hits,
+                 sum(ppombt.sum_denies)                                             as sum_denies,
+                 avg(ppombt.avg_denies)                                             as avg_denies,
+                 sum(ppombt.sum_camps_stacked)                                      as sum_camps_stacked,
+                 sum(ppombt.sum_creeps_stacked)                                     as sum_creeps_stacked,
+                 sum(ppombt.sum_stun_duration)                                      as sum_stun_duration,
+                 avg(ppombt.avg_stun_duration)                                      as avg_stun_duration,
+                 sum(ppombt.sum_total_xp)                                           as sum_total_xp,
+                 avg(ppombt.avg_total_xp)                                           as avg_total_xp,
+                 sum(ppombt.sum_xpm)                                                as sum_xpm,
+                 avg(ppombt.avg_xpm)                                                as avg_xpm,
+                 sum(ppombt.sum_net_worth)                                          as sum_net_worth,
+                 avg(ppombt.avg_net_worth)                                          as avg_net_worth,
+                 sum(ppombt.sum_gpm)                                                as sum_gpm,
+                 avg(ppombt.avg_gpm)                                                as avg_gpm,
+                 sum(ppombt.sum_hero_damage)                                        as sum_hero_damage,
+                 avg(ppombt.avg_hero_damage)                                        as avg_hero_damage,
+                 sum(ppombt.sum_hero_healing)                                       as sum_hero_healing,
+                 avg(ppombt.avg_hero_healing)                                       as avg_hero_healing,
+                 sum(ppombt.sum_tower_damage)                                       as sum_tower_damage,
+                 avg(ppombt.avg_tower_damage)                                       as avg_tower_damage,
+                 sum(ppombt.sum_rune_pickups)                                       as sum_rune_pickups,
+                 sum(ppombt.sum_observer_placed)                                    as sum_observer_placed,
+                 sum(ppombt.sum_sentry_placed)                                      as sum_sentry_placed,
+                 sum(ppombt.sum_lane_kills)                                         as sum_lane_kills,
+                 sum(ppombt.sum_neutral_kills)                                      as sum_neutral_kills,
+                 sum(ppombt.sum_ancient_kills)                                      as sum_ancient_kills,
+                 sum(ppombt.sum_roshan_kills)                                       as sum_roshan_kills,
+                 sum(ppombt.sum_courier_kills)                                      as sum_courier_kills,
+                 sum(ppombt.sum_observer_kills)                                     as sum_observer_kills,
+                 sum(ppombt.sum_sentry_kills)                                       as sum_sentry_kills,
+                 sum(ppombt.sum_tower_kills)                                        as sum_tower_kills,
+                 sum(ppombt.sum_barack_kills)                                       as sum_barack_kills,
+                 sum(case when ppombt.taked_first_blood_sum > 0 then 1 else 0 end)  as taked_first_blood_sum,
+                 sum(case when ppombt.taked_first_roshan_sum > 0 then 1 else 0 end) as taked_first_roshan_sum,
+                 sum(case when ppombt.taked_first_tower_sum > 0 then 1 else 0 end)  as taked_first_tower_sum,
+                 sum(case when ppombt.taked_first_tower_sum > 0 then 1 else 0 end)  as snitched_aegis_sum
+          FROM pro_player_off_match_by_team_and_match ppombt
           GROUP BY ppombt.team_id)
 
-SELECT mpts.id                                                                           as team_id,
-       mpts.name                                                                         as name,
-       mpts.tag                                                                          as tag,
-       mpts.rating                                                                       as taring,
-       mpts.all_win_rate                                                                 as all_win_rate,
-       mpts.all_wins                                                                     as all_wins,
-       mpts.all_losses                                                                   as all_losses,
+SELECT mpts.id                                                                            as team_id,
+       mpts.name                                                                          as name,
+       mpts.tag                                                                           as tag,
+       mpts.rating                                                                        as rating,
+       mpts.all_win_rate                                                                  as all_win_rate,
+       mpts.all_wins                                                                      as all_wins,
+       mpts.all_losses                                                                    as all_losses,
 
        -- radiant_pro_team_stat and dire_pro_team_stat
-       ppombts.processed                                                                 as processed_matches,
-       case when rpts.processed is null then 0 else rpts.processed end                   as radiant_match_processed,
-       case when dpts.processed is null then 0 else dpts.processed end                   as dire_match_processed,
+       case when ppombts.processed is null then 0 else ppombts.processed end              as processed_matches,
+       case when rpts.processed is null then 0 else rpts.processed end                    as radiant_match_processed,
+       case when dpts.processed is null then 0 else dpts.processed end                    as dire_match_processed,
        case
            when rpts.radiant_win_count is null then 0
-           else rpts.radiant_win_count end                                               as radiant_win_count,
+           else rpts.radiant_win_count end                                                as radiant_win_count,
        case
            when dpts.dire_win_count is null then 0
-           else dpts.dire_win_count end                                                  as dire_win_count,
+           else dpts.dire_win_count end                                                   as dire_win_count,
        case
-           when rpts.radiant_win_count is null then 0
+           when rpts.radiant_win_count is null or rpts.processed is null or rpts.processed = 0 then 0
            else round((rpts.radiant_win_count::numeric / rpts.processed)::numeric,
-                      2) end                                                             as current_radiant_win_rate,
+                      2) end                                                              as current_radiant_win_rate,
        case
-           when dpts.dire_win_count is null then 0
-           else round((dpts.dire_win_count::numeric / dpts.processed)::numeric, 2) end   as current_dire_win_rate,
+           when dpts.dire_win_count is null or dpts.processed is null or dpts.processed = 0 then 0
+           else round((dpts.dire_win_count::numeric / dpts.processed)::numeric, 2) end    as current_dire_win_rate,
        case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when dpts.dire_win_count is null and rpts.radiant_win_count is null then 0
            when rpts.radiant_win_count is null and dpts.dire_win_count is not null then round(
                    (dpts.dire_win_count::numeric / ppombts.processed)::numeric, 2)
            when dpts.dire_win_count is null and rpts.radiant_win_count is not null then round(
                    (rpts.radiant_win_count::numeric / ppombts.processed)::numeric, 2)
-           when dpts.dire_win_count is null and rpts.radiant_win_count is null then 0
            else round(((rpts.radiant_win_count + dpts.dire_win_count)::numeric / ppombts.processed)::numeric,
-                      2) end                                                             as current_win_rate,
-       rpts.avg_fist_blood_time                                                          as avg_radiant_fist_blood_time,
-       dpts.avg_fist_blood_time                                                          as avg_dire_fist_blood_time,
+                      2) end                                                              as current_win_rate,
        case
+           when rpts.avg_fist_blood_time is null then '00:00'::time
+           else rpts.avg_fist_blood_time end                                              as avg_radiant_fist_blood_time,
+       case
+           when dpts.avg_fist_blood_time is null then '00:00'::time
+           else dpts.avg_fist_blood_time end                                              as avg_dire_fist_blood_time,
+       case
+           when rpts.avg_fist_blood_time is null and dpts.avg_fist_blood_time is null then '00:00'::time
            when rpts.avg_fist_blood_time is null and dpts.avg_fist_blood_time is not null then dpts.avg_fist_blood_time::time
            when dpts.avg_fist_blood_time is null and rpts.avg_fist_blood_time is not null then rpts.avg_fist_blood_time::time
            else ((dpts.avg_fist_blood_time::time + rpts.avg_fist_blood_time::interval) /
-                 2)::time end                                                            as avg_fist_blood_time,
-       case when rpts.avg_duration is null then '00:00'::time else rpts.avg_duration end as avg_radiant_duration,
-       case when dpts.avg_duration is null then '00:00'::time else dpts.avg_duration end as avg_dire_duration,
+                 2)::time end                                                             as avg_fist_blood_time,
+       case
+           when rpts.avg_duration is null then '00:00'::time
+           else rpts.avg_duration end                                                     as avg_radiant_duration,
+       case
+           when dpts.avg_duration is null then '00:00'::time
+           else dpts.avg_duration end                                                     as avg_dire_duration,
 
        -- pro_player_off_match_by_team_stat
-       ppombts.avg_duration                                                              as avg_duration,
-       round(ppombts.avg_apm::numeric, 2)                                                as avg_apm,
-       round(ppombts.avg_level::numeric, 2)                                              as avg_level,
-       ppombts.sum_buyback_count                                                         as sum_buyback_count,
-       round(ppombts.sum_buyback_count::numeric / ppombts.processed::numeric, 2)         as avg_buyback_count,
-       round(ppombts.avg_kills::numeric, 2)                                              as avg_kills,
-       round(ppombts.avg_death::numeric, 2)                                              as avg_death,
-       round(ppombts.avg_assists::numeric, 2)                                            as avg_assists,
-       round(ppombts.avg_kda::numeric, 2)                                                as avg_kda,
-       round(ppombts.avg_last_hits::numeric, 2)                                          as avg_last_hits,
-       round(ppombts.avg_denies::numeric, 2)                                             as avg_denies,
-       ppombts.sum_camps_stacked                                                         as sum_camps_stacked,
-       round(ppombts.sum_camps_stacked::numeric / ppombts.processed::numeric, 2)         as avg_camps_stacked,
-       ppombts.sum_creeps_stacked                                                        as sum_creeps_stacked,
-       round(ppombts.sum_creeps_stacked::numeric / ppombts.processed::numeric, 2)        as avg_creeps_stacked,
-       round(ppombts.avg_stun_duration::numeric, 2)                                      as avg_stun_duration,
-       round(ppombts.avg_total_xp::numeric, 2)                                           as avg_total_xp,
-       round(ppombts.avg_xpm::numeric, 2)                                                as avg_xpm,
-       round(ppombts.avg_net_worth::numeric, 2)                                          as avg_net_worth,
-       round(ppombts.avg_gpm::numeric, 2)                                                as avg_gpm,
-       round(ppombts.avg_hero_damage::numeric, 2)                                        as avg_hero_damage,
-       round(ppombts.avg_hero_healing::numeric, 2)                                       as avg_hero_healing,
-       round(ppombts.avg_tower_damage::numeric, 2)                                       as avg_tower_damage,
-       ppombts.sum_rune_pickups                                                          as sum_rune_pickups,
-       round(ppombts.sum_rune_pickups::numeric / ppombts.processed::numeric, 2)          as avg_rune_pickups,
-       ppombts.sum_observer_placed                                                       as sum_observer_placed,
-       round(ppombts.sum_observer_placed::numeric / ppombts.processed::numeric,
-             2)                                                                          as avg_observer_placed,
-       ppombts.sum_sentry_placed                                                         as sum_sentry_placed,
-       round(ppombts.sum_sentry_placed::numeric / ppombts.processed::numeric,
-             2)                                                                          as avg_sentry_placed,
-       ppombts.sum_lane_kills                                                            as sum_lane_kills,
-       round(ppombts.sum_lane_kills::numeric / ppombts.processed::numeric,
-             2)                                                                          as avg_lane_kills,
-       ppombts.sum_neutral_kills                                                         as sum_neutral_kills,
-       round(ppombts.sum_neutral_kills::numeric / ppombts.processed::numeric,
-             2)                                                                          as avg_neutral_kills,
-       ppombts.sum_ancient_kills                                                         as sum_ancient_kills,
-       round(ppombts.sum_ancient_kills::numeric / ppombts.processed::numeric,
-             2)                                                                          as avg_ancient_kills,
-       ppombts.sum_roshan_kills                                                          as sum_roshan_kills,
-       round(ppombts.sum_roshan_kills::numeric / ppombts.processed::numeric,
-             2)                                                                          as avg_roshan_kills,
-       ppombts.sum_courier_kills                                                         as sum_courier_kills,
-       round(ppombts.sum_courier_kills::numeric / ppombts.processed::numeric,
-             2)                                                                          as avg_courier_kills,
-       ppombts.sum_observer_kills                                                        as sum_observer_kills,
-       round(ppombts.sum_observer_kills::numeric / ppombts.processed::numeric,
-             2)                                                                          as avg_observer_kills,
-       ppombts.sum_sentry_kills                                                          as sum_sentry_kills,
-       round(ppombts.sum_sentry_kills::numeric / ppombts.processed::numeric,
-             2)                                                                          as avg_sentry_kills,
-       ppombts.sum_tower_kills                                                           as sum_tower_kills,
-       round(ppombts.sum_tower_kills::numeric / ppombts.processed::numeric,
-             2)                                                                          as avg_tower_kills,
-       ppombts.sum_barack_kills                                                          as sum_barack_kills,
-       round(ppombts.sum_barack_kills::numeric / ppombts.processed::numeric,
-             2)                                                                          as avg_barack_kills,
-       ppombts.taked_first_blood_sum                                                     as taked_first_blood_sum,
-       round(ppombts.taked_first_blood_sum::numeric / ppombts.processed::numeric,
-             2)                                                                          as taked_first_blood_rate,
-       ppombts.taked_first_roshan_sum                                                    as taked_first_roshan_sum,
-       round(ppombts.taked_first_roshan_sum::numeric / ppombts.processed::numeric,
-             2)                                                                          as taked_first_roshan_rate,
-       ppombts.taked_first_tower_sum                                                     as taked_first_tower_sum,
-       round(ppombts.taked_first_tower_sum::numeric / ppombts.processed::numeric,
-             2)                                                                          as taked_first_tower_rate,
-       ppombts.snitched_aegis_sum                                                        as snitched_aegis_sum,
-       round(ppombts.snitched_aegis_sum::numeric / ppombts.processed::numeric,
-             2)                                                                          as snitched_aegis_rate
+       case
+           when ppombts.avg_duration is null then '00:00'::time
+           else ppombts.avg_duration end                                                  as avg_duration,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_apm is null then 0
+           else round(ppombts.sum_apm::numeric / ppombts.processed, 2) end                as avg_apm,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_level is null then 0
+           else round(ppombts.sum_level::numeric / ppombts.processed, 2) end              as avg_level,
+       case
+           when ppombts.sum_buyback_count is null then 0
+           else ppombts.sum_buyback_count end                                             as sum_buyback_count,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_buyback_count is null then 0
+           else round(ppombts.sum_buyback_count::numeric / ppombts.processed, 2) end      as avg_buyback_count,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_kills is null then 0
+           else round(ppombts.sum_kills::numeric / ppombts.processed, 2) end              as avg_kills,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_death is null then 0
+           else round(ppombts.sum_death::numeric / ppombts.processed, 2) end              as avg_death,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_assists is null then 0
+           else round(ppombts.sum_assists::numeric / ppombts.processed, 2) end            as avg_assists,
+
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_kda is null then 0
+           else round(ppombts.sum_kda::numeric / ppombts.processed, 2) end                as avg_kda,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_last_hits is null then 0
+           else round(ppombts.sum_last_hits::numeric / ppombts.processed, 2) end          as avg_last_hits,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_denies is null then 0
+           else round(ppombts.sum_denies::numeric / ppombts.processed, 2) end             as avg_denies,
+       case
+           when ppombts.sum_camps_stacked is null then 0
+           else ppombts.sum_camps_stacked end                                             as sum_camps_stacked,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_camps_stacked is null then 0
+           else round(ppombts.sum_camps_stacked::numeric / ppombts.processed, 2) end      as avg_camps_stacked,
+       case
+           when ppombts.sum_creeps_stacked is null then 0
+           else ppombts.sum_creeps_stacked end                                            as sum_creeps_stacked,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_creeps_stacked is null then 0
+           else round(ppombts.sum_creeps_stacked::numeric / ppombts.processed, 2) end     as avg_creeps_stacked,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_stun_duration is null then 0
+           else round(ppombts.sum_stun_duration::numeric / ppombts.processed, 2) end      as avg_stun_duration,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_total_xp is null then 0
+           else round(ppombts.sum_total_xp::numeric / ppombts.processed, 2) end           as avg_total_xp,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_xpm is null then 0
+           else round(ppombts.sum_xpm::numeric / ppombts.processed, 2) end                as avg_xpm,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_net_worth is null then 0
+           else round(ppombts.sum_net_worth::numeric / ppombts.processed, 2) end          as avg_net_worth,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_gpm is null then 0
+           else round(ppombts.sum_gpm::numeric / ppombts.processed, 2) end                as avg_gpm,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_hero_damage is null then 0
+           else round(ppombts.sum_hero_damage::numeric / ppombts.processed, 2) end        as avg_hero_damage,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_hero_healing is null then 0
+           else round(ppombts.sum_hero_healing::numeric / ppombts.processed, 2) end       as avg_hero_healing,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_tower_damage is null then 0
+           else round(ppombts.sum_tower_damage::numeric / ppombts.processed, 2) end       as avg_tower_damage,
+       case
+           when ppombts.sum_rune_pickups is null then 0
+           else ppombts.sum_rune_pickups end                                              as sum_rune_pickups,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_rune_pickups is null then 0
+           else round(ppombts.sum_rune_pickups::numeric / ppombts.processed, 2) end       as avg_rune_pickups,
+       case
+           when ppombts.sum_observer_placed is null then 0
+           else ppombts.sum_observer_placed end                                           as sum_observer_placed,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_observer_placed is null then 0
+           else round(ppombts.sum_observer_placed::numeric / ppombts.processed, 2) end    as avg_observer_placed,
+       case
+           when ppombts.sum_sentry_placed is null then 0
+           else ppombts.sum_sentry_placed end                                             as sum_sentry_placed,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_sentry_placed is null then 0
+           else round(ppombts.sum_sentry_placed::numeric / ppombts.processed, 2) end      as avg_sentry_placed,
+       case
+           when ppombts.sum_lane_kills is null then 0
+           else ppombts.sum_lane_kills end                                                as sum_lane_kills,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_lane_kills is null then 0
+           else round(ppombts.sum_lane_kills::numeric / ppombts.processed, 2) end         as avg_lane_kills,
+       case
+           when ppombts.sum_neutral_kills is null then 0
+           else ppombts.sum_neutral_kills end                                             as sum_neutral_kills,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_neutral_kills is null then 0
+           else round(ppombts.sum_neutral_kills::numeric / ppombts.processed, 2) end      as avg_neutral_kills,
+       case
+           when ppombts.sum_ancient_kills is null then 0
+           else ppombts.sum_ancient_kills end                                             as sum_ancient_kills,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_ancient_kills is null then 0
+           else round(ppombts.sum_ancient_kills::numeric / ppombts.processed, 2) end      as avg_ancient_kills,
+       case
+           when ppombts.sum_roshan_kills is null then 0
+           else ppombts.sum_roshan_kills end                                              as sum_roshan_kills,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_roshan_kills is null then 0
+           else round(ppombts.sum_roshan_kills::numeric / ppombts.processed, 2) end       as avg_roshan_kills,
+       case
+           when ppombts.sum_courier_kills is null then 0
+           else ppombts.sum_courier_kills end                                             as sum_courier_kills,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_courier_kills is null then 0
+           else round(ppombts.sum_courier_kills::numeric / ppombts.processed, 2) end      as avg_courier_kills,
+       case
+           when ppombts.sum_observer_kills is null then 0
+           else ppombts.sum_observer_kills end                                            as sum_observer_kills,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_observer_kills is null then 0
+           else round(ppombts.sum_observer_kills::numeric / ppombts.processed, 2) end     as avg_observer_kills,
+       case
+           when ppombts.sum_sentry_kills is null then 0
+           else ppombts.sum_sentry_kills end                                              as sum_sentry_kills,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_sentry_kills is null then 0
+           else round(ppombts.sum_sentry_kills::numeric / ppombts.processed, 2) end       as avg_sentry_kills,
+       case
+           when ppombts.sum_tower_kills is null then 0
+           else ppombts.sum_tower_kills end                                               as sum_tower_kills,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_tower_kills is null then 0
+           else round(ppombts.sum_tower_kills::numeric / ppombts.processed, 2) end        as avg_tower_kills,
+       case
+           when ppombts.sum_barack_kills is null then 0
+           else ppombts.sum_barack_kills end                                              as sum_barack_kills,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.sum_barack_kills is null then 0
+           else round(ppombts.sum_barack_kills::numeric / ppombts.processed, 2) end       as avg_barack_kills,
+       case
+           when ppombts.taked_first_blood_sum is null then 0
+           else ppombts.taked_first_blood_sum end                                         as taked_first_blood_sum,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.taked_first_blood_sum is null then 0
+           else round(ppombts.taked_first_blood_sum::numeric / ppombts.processed, 2) end  as taked_first_blood_rate,
+       case
+           when ppombts.taked_first_roshan_sum is null then 0
+           else ppombts.taked_first_roshan_sum end                                        as taked_first_roshan_sum,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.taked_first_roshan_sum is null then 0
+           else round(ppombts.taked_first_roshan_sum::numeric / ppombts.processed, 2) end as taked_first_roshan_rate,
+       case
+           when ppombts.taked_first_tower_sum is null then 0
+           else ppombts.taked_first_tower_sum end                                         as taked_first_tower_sum,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.taked_first_tower_sum is null then 0
+           else round(ppombts.taked_first_tower_sum::numeric / ppombts.processed, 2) end  as taked_first_tower_rate,
+       case
+           when ppombts.snitched_aegis_sum is null then 0
+           else ppombts.snitched_aegis_sum end                                            as snitched_aegis_sum,
+       case
+           when ppombts.processed is null or ppombts.processed = 0 then 0
+           when ppombts.snitched_aegis_sum is null then 0
+           else round(ppombts.snitched_aegis_sum::numeric / ppombts.processed, 2) end     as snitched_aegis_rate
 FROM main_pro_team_stat mpts
          LEFT JOIN radiant_pro_team_stat rpts on mpts.id = rpts.team_id
          LEFT JOIN dire_pro_team_stat dpts on mpts.id = dpts.team_id
