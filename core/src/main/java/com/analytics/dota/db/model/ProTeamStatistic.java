@@ -94,6 +94,9 @@ public class ProTeamStatistic {
     @Column(name = "avg_kills")
     private Double avgKills;
 
+    @Column(name = "kills_per_minute")
+    private Double killsPerMinute;
+
     @Column(name = "avg_death")
     private Double avgDeath;
 
