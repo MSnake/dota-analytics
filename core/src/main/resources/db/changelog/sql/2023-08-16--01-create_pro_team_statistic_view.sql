@@ -18,44 +18,43 @@ CREATE VIEW pro_team_statistic_view
              taked_first_tower_rate, sum_snitched_aegis, snitched_aegis_rate)
 AS
 with main_pro_team_stat as
-         (SELECT pt.id::character varying(36)                                                    as id,
-                 pt.name::character varying(36)                                                  as name,
-                 pt.tag                                                                          as tag,
-                 pt.rating                                                                       as rating,
-                 round((pt.wins::numeric / (pt.wins::numeric + pt.losses::numeric))::numeric, 2) as all_win_rate,
-                 pt.wins                                                                         as all_wins,
-                 pt.losses                                                                       as all_losses
-          FROM pro_team pt
-          WHERE pt.wins + pt.losses > 0),
+         (SELECT pt.id                                                             as id,
+                 pt.name                                                           as name,
+                 pt.tag                                                            as tag,
+                 pt.rating                                                         as rating,
+                 case
+                     when pt.wins is null or pt.wins = 0 then 0
+                     else pt.wins end                                              as all_wins,
+                 case
+                     when pt.losses is null or pt.losses = 0 then 0
+                     else pt.losses end                                            as all_losses,
+                 case
+                     when pt.wins is null or pt.wins = 0 then 0
+                     when pt.losses is null or pt.losses = 0 then 1
+                     else round((pt.wins / (pt.wins + pt.losses))::numeric, 2) end as all_win_rate
+          FROM pro_team pt),
 
      radiant_pro_team_stat as
          (SELECT ptom.radiant_team_id                                        as team_id,
-                 count(*)                                                    as processed,
+                 count(ptom.radiant_team_id)                                 as processed,
                  sum(case when ptom.is_radiant_win = true then 1 else 0 end) as radiant_win_count,
                  avg(ptom.first_blood_time)::time                            as avg_fist_blood_time,
-                 sum(ptom.first_blood_time)::time                            as sum_fist_blood_time,
-                 avg(duration)::time                                         as avg_duration,
-                 sum(duration)::time                                         as sum_duration
+                 avg(duration)::time                                         as avg_duration
           FROM pro_team_official_match ptom
           GROUP BY ptom.radiant_team_id),
 
      dire_pro_team_stat as
          (SELECT ptom.dire_team_id                                            as team_id,
-                 count(*)                                                     as processed,
+                 count(ptom.dire_team_id)                                     as processed,
                  sum(case when ptom.is_radiant_win = false then 1 else 0 end) as dire_win_count,
                  avg(ptom.first_blood_time)::time                             as avg_fist_blood_time,
-                 sum(ptom.first_blood_time)::time                             as sum_fist_blood_time,
-                 avg(duration)::time                                          as avg_duration,
-                 sum(duration)::time                                          as sum_duration
+                 avg(duration)::time                                          as avg_duration
           FROM pro_team_official_match ptom
           GROUP BY ptom.dire_team_id),
 
      pro_player_off_match_by_team as
          (SELECT case when ppom.is_radiant_team = true then ptom.radiant_team_id else ptom.dire_team_id end as team_id,
                  ppom.match_id                                                                              as match_id,
-                 ppom.pro_team_official_match_id                                                            as pro_team_official_match_id,
-                 ppom.pro_player_id                                                                         as pro_player_id,
-                 ppom.hero_id                                                                               as hero_id,
                  ppom.duration                                                                              as duration,
                  ppom.is_radiant_team                                                                       as is_radiant_team,
                  ppom.is_win                                                                                as is_win,
@@ -100,44 +99,27 @@ with main_pro_team_stat as
 
      pro_player_off_match_by_team_and_match as
          (SELECT ppombt.team_id                                                        as team_id,
-                 ppombt.match_id                                                       as match_id,
-                 count(team_id) / 5                                                    as processed,
+                 count(ppombt.team_id) / 5                                             as processed,
                  sum(ppombt.apm)                                                       as sum_apm,
-                 avg(ppombt.apm)                                                       as avg_apm,
                  avg(ppombt.duration)::time                                            as avg_duration,
                  sum(ppombt.level)                                                     as sum_level,
-                 avg(ppombt.level)                                                     as avg_level,
                  sum(ppombt.buyback_count)                                             as sum_buyback_count,
                  sum(ppombt.kills)                                                     as sum_kills,
-                 avg(ppombt.kills)                                                     as avg_kills,
                  sum(ppombt.death)                                                     as sum_death,
-                 avg(ppombt.death)                                                     as avg_death,
                  sum(ppombt.assists)                                                   as sum_assists,
-                 avg(ppombt.assists)                                                   as avg_assists,
                  sum(ppombt.kda)                                                       as sum_kda,
-                 avg(ppombt.kda)                                                       as avg_kda,
                  sum(ppombt.last_hits)                                                 as sum_last_hits,
-                 avg(ppombt.last_hits)                                                 as avg_last_hits,
                  sum(ppombt.denies)                                                    as sum_denies,
-                 avg(ppombt.denies)                                                    as avg_denies,
                  sum(ppombt.camps_stacked)                                             as sum_camps_stacked,
                  sum(ppombt.creeps_stacked)                                            as sum_creeps_stacked,
                  sum(ppombt.stun_duration)                                             as sum_stun_duration,
-                 avg(ppombt.stun_duration)                                             as avg_stun_duration,
                  sum(ppombt.total_xp)                                                  as sum_total_xp,
-                 avg(ppombt.total_xp)                                                  as avg_total_xp,
                  sum(ppombt.xpm)                                                       as sum_xpm,
-                 avg(ppombt.xpm)                                                       as avg_xpm,
                  sum(ppombt.net_worth)                                                 as sum_net_worth,
-                 avg(ppombt.net_worth)                                                 as avg_net_worth,
                  sum(ppombt.gpm)                                                       as sum_gpm,
-                 avg(ppombt.gpm)                                                       as avg_gpm,
                  sum(ppombt.hero_damage)                                               as sum_hero_damage,
-                 avg(ppombt.hero_damage)                                               as avg_hero_damage,
                  sum(ppombt.hero_healing)                                              as sum_hero_healing,
-                 avg(ppombt.hero_healing)                                              as avg_hero_healing,
                  sum(ppombt.tower_damage)                                              as sum_tower_damage,
-                 avg(ppombt.tower_damage)                                              as avg_tower_damage,
                  sum(ppombt.rune_pickups)                                              as sum_rune_pickups,
                  sum(ppombt.obs_placed)                                                as sum_observer_placed,
                  sum(ppombt.sen_placed)                                                as sum_sentry_placed,
@@ -162,42 +144,26 @@ with main_pro_team_stat as
          (SELECT ppombt.team_id                                                       as team_id,
                  sum(ppombt.processed)                                                as processed,
                  sum(ppombt.sum_apm)                                                  as sum_apm,
-                 avg(ppombt.avg_apm)                                                  as avg_apm,
                  avg(ppombt.avg_duration)::time                                       as avg_duration,
                  round(extract(epoch from sum(ppombt.avg_duration)) / 60, 0)::integer as played_minutes,
                  sum(ppombt.sum_level)                                                as sum_level,
-                 avg(ppombt.avg_level)                                                as avg_level,
                  sum(ppombt.sum_buyback_count)                                        as sum_buyback_count,
                  sum(ppombt.sum_kills)                                                as sum_kills,
-                 avg(ppombt.avg_kills)                                                as avg_kills,
                  sum(ppombt.sum_death)                                                as sum_death,
-                 avg(ppombt.avg_death)                                                as avg_death,
                  sum(ppombt.sum_assists)                                              as sum_assists,
-                 avg(ppombt.avg_assists)                                              as avg_assists,
                  sum(ppombt.sum_kda)                                                  as sum_kda,
-                 avg(ppombt.avg_kda)                                                  as avg_kda,
                  sum(ppombt.sum_last_hits)                                            as sum_last_hits,
-                 avg(ppombt.avg_last_hits)                                            as avg_last_hits,
                  sum(ppombt.sum_denies)                                               as sum_denies,
-                 avg(ppombt.avg_denies)                                               as avg_denies,
                  sum(ppombt.sum_camps_stacked)                                        as sum_camps_stacked,
                  sum(ppombt.sum_creeps_stacked)                                       as sum_creeps_stacked,
                  sum(ppombt.sum_stun_duration)                                        as sum_stun_duration,
-                 avg(ppombt.avg_stun_duration)                                        as avg_stun_duration,
                  sum(ppombt.sum_total_xp)                                             as sum_total_xp,
-                 avg(ppombt.avg_total_xp)                                             as avg_total_xp,
                  sum(ppombt.sum_xpm)                                                  as sum_xpm,
-                 avg(ppombt.avg_xpm)                                                  as avg_xpm,
                  sum(ppombt.sum_net_worth)                                            as sum_net_worth,
-                 avg(ppombt.avg_net_worth)                                            as avg_net_worth,
                  sum(ppombt.sum_gpm)                                                  as sum_gpm,
-                 avg(ppombt.avg_gpm)                                                  as avg_gpm,
                  sum(ppombt.sum_hero_damage)                                          as sum_hero_damage,
-                 avg(ppombt.avg_hero_damage)                                          as avg_hero_damage,
                  sum(ppombt.sum_hero_healing)                                         as sum_hero_healing,
-                 avg(ppombt.avg_hero_healing)                                         as avg_hero_healing,
                  sum(ppombt.sum_tower_damage)                                         as sum_tower_damage,
-                 avg(ppombt.avg_tower_damage)                                         as avg_tower_damage,
                  sum(ppombt.sum_rune_pickups)                                         as sum_rune_pickups,
                  sum(ppombt.sum_observer_placed)                                      as sum_observer_placed,
                  sum(ppombt.sum_sentry_placed)                                        as sum_sentry_placed,
@@ -476,7 +442,7 @@ SELECT mpts.id                                                                  
            when ppombts.processed is null or ppombts.processed = 0 then 0
            when ppombts.snitched_aegis_sum is null then 0
            else round(ppombts.snitched_aegis_sum::numeric / ppombts.processed, 2) end     as snitched_aegis_rate
-FROM main_pro_team_stat mpts
-         LEFT JOIN radiant_pro_team_stat rpts on mpts.id = rpts.team_id
-         LEFT JOIN dire_pro_team_stat dpts on mpts.id = dpts.team_id
-         LEFT JOIN pro_player_off_match_by_team_stat ppombts on mpts.id = ppombts.team_id;
+FROM pro_player_off_match_by_team_stat ppombts
+         LEFT JOIN radiant_pro_team_stat rpts on ppombts.team_id = rpts.team_id
+         LEFT JOIN dire_pro_team_stat dpts on ppombts.team_id = dpts.team_id
+         LEFT JOIN main_pro_team_stat mpts on ppombts.team_id = mpts.id;
