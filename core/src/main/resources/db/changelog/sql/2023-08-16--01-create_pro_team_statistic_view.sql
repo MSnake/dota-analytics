@@ -5,7 +5,8 @@ CREATE VIEW pro_team_statistic_view
              current_dire_win_rate, current_win_rate, avg_radiant_first_blood_time, avg_dire_first_blood_time,
              avg_first_blood_time, avg_radiant_duration, avg_dire_duration,
              avg_duration, avg_apm, avg_level, sum_buyback_count, avg_buyback_count, avg_kills, kills_per_minute,
-             avg_death, avg_assists, avg_kda, avg_last_hits, avg_denies, sum_camps_stacked, avg_camps_stacked,
+             avg_death, deaths_per_minute, avg_assists, avg_kda, avg_last_hits, avg_denies, sum_camps_stacked,
+             avg_camps_stacked,
              sum_creeps_stacked,
              avg_creeps_stacked, avg_stun_duration, avg_total_xp, avg_xpm, avg_net_worth, avg_gpm, avg_hero_damage,
              avg_hero_healing, avg_tower_damage, sum_rune_pickups, avg_rune_pickups, sum_observer_placed,
@@ -267,6 +268,10 @@ SELECT mpts.id                                                                  
            when ppombts.processed is null or ppombts.processed = 0 then 0
            when ppombts.sum_death is null then 0
            else round(ppombts.sum_death::numeric / ppombts.processed, 2) end              as avg_death,
+       case
+           when ppombts.played_minutes is null or ppombts.played_minutes = 0 then 0
+           when ppombts.sum_death is null then 0
+           else round(ppombts.sum_death::numeric / ppombts.played_minutes, 2) end         as deaths_per_minute,
        case
            when ppombts.processed is null or ppombts.processed = 0 then 0
            when ppombts.sum_assists is null then 0

@@ -70,6 +70,8 @@ public class ProTeamStatisticResponseDto {
     private Double killsPerMinute;
     @Schema(description = "Среднее количество смертей за матч")
     private Double avgDeath;
+    @Schema(description = "Количество смертей в минуту")
+    private Double deathsPerMinute;
     @Schema(description = "Среднее количество помощи за матч")
     private Double avgAssists;
     @Schema(description = "Средний показатель KDA за матч")
