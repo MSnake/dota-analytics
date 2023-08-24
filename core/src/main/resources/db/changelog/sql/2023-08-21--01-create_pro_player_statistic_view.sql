@@ -1,5 +1,6 @@
 CREATE VIEW pro_player_statistic_view
             (pro_player_id, player_name, country_code, processed_matches, win_count, win_rate, avg_match_duration,
+             played_minutes,
              radiant_match_count, dire_match_count, radiant_win_count, dire_win_count, radiant_win_rate, dire_win_rate,
              avg_radiant_duration, avg_dire_duration,
              avg_apm, avg_level, sum_buyback_count, avg_buyback_count, avg_kills, avg_death, avg_assists,
@@ -73,6 +74,7 @@ with pro_player_off_match_info as
                          when ppomi.is_radiant_team = false then ppomi.duration
                          else '00:00'::time end)                                                 as sum_dire_duration,
                  avg(ppomi.duration)::time                                                       as avg_match_duration,
+                  round(extract(epoch from sum(ppomi.duration)) / 60, 0)::integer                 as played_minutes,
                   avg(ppomi.apm)                                                                  as avg_apm,
                  avg(ppomi.level)                                                                as avg_level,
                  sum(ppomi.buyback_count)                                                        as sum_buyback_count,
@@ -139,6 +141,9 @@ SELECT ppoms.pro_player_id                                                      
        case
            when ppoms.avg_match_duration is null then '00:00'::time
            else ppoms.avg_match_duration end                                             as avg_match_duration,
+       case
+           when ppoms.played_minutes is null then 0
+           else ppoms.played_minutes end                                                 as played_minutes,
 
        -- radiant_side_statistic and dire_side_statistic
        case
@@ -172,71 +177,172 @@ SELECT ppoms.pro_player_id                                                      
            else (ppoms.sum_dire_duration / ppoms.dire_match_count)::time end             as avg_dire_duration,
 
        -- pro_player_off_match_by_team_stat
-       round(ppoms.avg_apm::numeric, 2)                                                  as avg_apm,
-       round(ppoms.avg_level::numeric, 2)                                                as avg_level,
-       ppoms.sum_buyback_count                                                           as sum_buyback_count,
-       round(ppoms.avg_buyback_count::numeric, 2)                                        as avg_buyback_count,
-       round(ppoms.avg_kills::numeric, 2)                                                as avg_kills,
-       round(ppoms.avg_death::numeric, 2)                                                as avg_death,
-       round(ppoms.avg_assists::numeric, 2)                                              as avg_assists,
-       round(ppoms.avg_kda::numeric, 2)                                                  as avg_kda,
-       round(ppoms.avg_last_hits::numeric, 2)                                            as avg_last_hits,
-       round(ppoms.avg_denies::numeric, 2)                                               as avg_denies,
-       ppoms.sum_camps_stacked                                                           as sum_camps_stacked,
+       case
+           when ppoms.avg_apm is null then 0
+           else round(ppoms.avg_apm::numeric, 2) end                                     as avg_apm,
+       case
+           when ppoms.avg_level is null then 0
+           else round(ppoms.avg_level::numeric, 2) end                                   as avg_level,
+       case
+           when ppoms.sum_buyback_count is null then 0
+           else ppoms.sum_buyback_count end                                              as sum_buyback_count,
+       case
+           when ppoms.avg_buyback_count is null then 0
+           else round(ppoms.avg_buyback_count::numeric, 2) end                           as avg_buyback_count,
+       case
+           when ppoms.avg_kills is null then 0
+           else round(ppoms.avg_kills::numeric, 2) end                                   as avg_kills,
+       case
+           when ppoms.avg_death is null then 0
+           else round(ppoms.avg_death::numeric, 2) end                                   as avg_death,
+       case
+           when ppoms.avg_assists is null then 0
+           else round(ppoms.avg_assists::numeric, 2) end                                 as avg_assists,
+       case
+           when ppoms.avg_kda is null then 0
+           else round(ppoms.avg_kda::numeric, 2) end                                     as avg_kda,
+       case
+           when ppoms.avg_last_hits is null then 0
+           else round(ppoms.avg_last_hits::numeric, 2) end                               as avg_last_hits,
+       case
+           when ppoms.avg_denies is null then 0
+           else round(ppoms.avg_denies::numeric, 2) end                                  as avg_denies,
+       case
+           when ppoms.sum_camps_stacked is null then 0
+           else ppoms.sum_camps_stacked end                                              as sum_camps_stacked,
        round(ppoms.avg_camps_stacked::numeric, 2)                                        as avg_camps_stacked,
-       ppoms.sum_creeps_stacked                                                          as sum_creeps_stacked,
-       round(ppoms.avg_creeps_stacked::numeric, 2)                                       as avg_creeps_stacked,
-       round(ppoms.avg_stun_duration::numeric, 2)                                        as avg_stun_duration,
-       round(ppoms.avg_total_xp::numeric, 2)                                             as avg_total_xp,
-       round(ppoms.avg_xpm::numeric, 2)                                                  as avg_xpm,
-       round(ppoms.avg_net_worth::numeric, 2)                                            as avg_net_worth,
-       round(ppoms.avg_gpm::numeric, 2)                                                  as avg_gpm,
-
-       round(ppoms.avg_hero_damage::numeric, 2)                                          as avg_hero_damage,
-       round(ppoms.avg_hero_healing::numeric, 2)                                         as avg_hero_healing,
-       round(ppoms.avg_tower_damage::numeric, 2)                                         as avg_tower_damage,
-       ppoms.sum_rune_pickups                                                            as sum_rune_pickups,
-       round(ppoms.avg_rune_pickups::numeric, 2)                                         as avg_rune_pickups,
-       ppoms.sum_observer_placed                                                         as sum_observer_placed,
-       round(ppoms.avg_observer_placed::numeric, 2)                                      as avg_observer_placed,
-       ppoms.sum_sentry_placed                                                           as sum_sentry_placed,
-       round(ppoms.avg_sentry_placed::numeric, 2)                                        as avg_sentry_placed,
-       ppoms.sum_lane_kills                                                              as sum_lane_kills,
-       round(ppoms.avg_lane_kills::numeric, 2)                                           as avg_lane_kills,
-       ppoms.sum_neutral_kills                                                           as sum_neutral_kills,
-       round(ppoms.avg_neutral_kills::numeric, 2)                                        as avg_neutral_kills,
-       ppoms.sum_ancient_kills                                                           as sum_ancient_kills,
-       round(ppoms.avg_ancient_kills::numeric, 2)                                        as avg_ancient_kills,
-       ppoms.sum_roshan_kills                                                            as sum_roshan_kills,
-       round(ppoms.avg_roshan_kills::numeric, 2)                                         as avg_roshan_kills,
-       ppoms.sum_courier_kills                                                           as sum_courier_kills,
-       round(ppoms.avg_courier_kills::numeric, 2)                                        as avg_courier_kills,
-       ppoms.sum_observer_kills                                                          as sum_observer_kills,
-       round(ppoms.avg_observer_kills::numeric, 2)                                       as avg_observer_kills,
-       ppoms.sum_sentry_kills                                                            as sum_sentry_kills,
-       round(ppoms.avg_sentry_kills::numeric, 2)                                         as avg_sentry_kills,
-       ppoms.sum_tower_kills                                                             as sum_tower_kills,
-       round(ppoms.avg_tower_kills::numeric, 2)                                          as avg_tower_kills,
-       ppoms.sum_barack_kills                                                            as sum_barack_kills,
-       round(ppoms.avg_barack_kills::numeric, 2)                                         as avg_barack_kills,
-       ppoms.taked_first_blood_sum                                                       as taked_first_blood_sum,
+       case
+           when ppoms.sum_creeps_stacked is null then 0
+           else ppoms.sum_creeps_stacked end                                             as sum_creeps_stacked,
+       case
+           when ppoms.avg_creeps_stacked is null then 0
+           else round(ppoms.avg_creeps_stacked::numeric, 2) end                          as avg_creeps_stacked,
+       case
+           when ppoms.avg_stun_duration is null then 0
+           else round(ppoms.avg_stun_duration::numeric, 2) end                           as avg_stun_duration,
+       case
+           when ppoms.avg_total_xp is null then 0
+           else round(ppoms.avg_total_xp::numeric, 2) end                                as avg_total_xp,
+       case
+           when ppoms.avg_xpm is null then 0
+           else round(ppoms.avg_xpm::numeric, 2) end                                     as avg_xpm,
+       case
+           when ppoms.avg_net_worth is null then 0
+           else round(ppoms.avg_net_worth::numeric, 2) end                               as avg_net_worth,
+       case
+           when ppoms.avg_gpm is null then 0
+           else round(ppoms.avg_gpm::numeric, 2) end                                     as avg_gpm,
+       case
+           when ppoms.avg_hero_damage is null then 0
+           else round(ppoms.avg_hero_damage::numeric, 2) end                             as avg_hero_damage,
+       case
+           when ppoms.avg_hero_healing is null then 0
+           else round(ppoms.avg_hero_healing::numeric, 2) end                            as avg_hero_healing,
+       case
+           when ppoms.avg_tower_damage is null then 0
+           else round(ppoms.avg_tower_damage::numeric, 2) end                            as avg_tower_damage,
+       case
+           when ppoms.sum_rune_pickups is null then 0
+           else ppoms.sum_rune_pickups end                                               as sum_rune_pickups,
+       case
+           when ppoms.avg_rune_pickups is null then 0
+           else round(ppoms.avg_rune_pickups::numeric, 2) end                            as avg_rune_pickups,
+       case
+           when ppoms.sum_observer_placed is null then 0
+           else ppoms.sum_observer_placed end                                            as sum_observer_placed,
+       case
+           when ppoms.avg_observer_placed is null then 0
+           else round(ppoms.avg_observer_placed::numeric, 2) end                         as avg_observer_placed,
+       case
+           when ppoms.sum_sentry_placed is null then 0
+           else ppoms.sum_sentry_placed end                                              as sum_sentry_placed,
+       case
+           when ppoms.avg_sentry_placed is null then 0
+           else round(ppoms.avg_sentry_placed::numeric, 2) end                           as avg_sentry_placed,
+       case
+           when ppoms.sum_lane_kills is null then 0
+           else ppoms.sum_lane_kills end                                                 as sum_lane_kills,
+       case
+           when ppoms.avg_lane_kills is null then 0
+           else round(ppoms.avg_lane_kills::numeric, 2) end                              as avg_lane_kills,
+       case
+           when ppoms.sum_neutral_kills is null then 0
+           else ppoms.sum_neutral_kills end                                              as sum_neutral_kills,
+       case
+           when ppoms.avg_neutral_kills is null then 0
+           else round(ppoms.avg_neutral_kills::numeric, 2) end                           as avg_neutral_kills,
+       case
+           when ppoms.sum_ancient_kills is null then 0
+           else ppoms.sum_ancient_kills end                                              as sum_ancient_kills,
+       case
+           when ppoms.avg_ancient_kills is null then 0
+           else round(ppoms.avg_ancient_kills::numeric, 2) end                           as avg_ancient_kills,
+       case
+           when ppoms.sum_roshan_kills is null then 0
+           else ppoms.sum_roshan_kills end                                               as sum_roshan_kills,
+       case
+           when ppoms.avg_roshan_kills is null then 0
+           else round(ppoms.avg_roshan_kills::numeric, 2) end                            as avg_roshan_kills,
+       case
+           when ppoms.sum_courier_kills is null then 0
+           else ppoms.sum_courier_kills end                                              as sum_courier_kills,
+       case
+           when ppoms.avg_courier_kills is null then 0
+           else round(ppoms.avg_courier_kills::numeric, 2) end                           as avg_courier_kills,
+       case
+           when ppoms.sum_observer_kills is null then 0
+           else ppoms.sum_observer_kills end                                             as sum_observer_kills,
+       case
+           when ppoms.avg_observer_kills is null then 0
+           else round(ppoms.avg_observer_kills::numeric, 2) end                          as avg_observer_kills,
+       case
+           when ppoms.sum_sentry_kills is null then 0
+           else ppoms.sum_sentry_kills end                                               as sum_sentry_kills,
+       case
+           when ppoms.avg_sentry_kills is null then 0
+           else round(ppoms.avg_sentry_kills::numeric, 2) end                            as avg_sentry_kills,
+       case
+           when ppoms.sum_tower_kills is null then 0
+           else ppoms.sum_tower_kills end                                                as sum_tower_kills,
+       case
+           when ppoms.avg_tower_kills is null then 0
+           else round(ppoms.avg_tower_kills::numeric, 2) end                             as avg_tower_kills,
+       case
+           when ppoms.sum_barack_kills is null then 0
+           else ppoms.sum_barack_kills end                                               as sum_barack_kills,
+       case
+           when ppoms.avg_barack_kills is null then 0
+           else round(ppoms.avg_barack_kills::numeric, 2) end                            as avg_barack_kills,
+       case
+           when ppoms.taked_first_blood_sum is null then 0
+           else ppoms.taked_first_blood_sum end                                          as taked_first_blood_sum,
        case
            when ppoms.processed_matches is null or ppoms.processed_matches = 0 then 0::numeric
+           when ppoms.taked_first_blood_sum is null then 0
            else round(ppoms.taked_first_blood_sum::numeric / ppoms.processed_matches::numeric,
                       2) end                                                             as taked_first_blood_rate,
-       ppoms.taked_first_roshan_sum                                                      as taked_first_roshan_sum,
+       case
+           when ppoms.taked_first_roshan_sum is null then 0
+           else ppoms.taked_first_roshan_sum end                                         as taked_first_roshan_sum,
        case
            when ppoms.processed_matches is null or ppoms.processed_matches = 0 then 0::numeric
+           when ppoms.taked_first_roshan_sum is null then 0
            else round(ppoms.taked_first_roshan_sum::numeric / ppoms.processed_matches::numeric,
                       2) end                                                             as taked_first_roshan_rate,
-       ppoms.taked_first_tower_sum                                                       as taked_first_tower_sum,
+       case
+           when ppoms.taked_first_tower_sum is null then 0
+           else ppoms.taked_first_tower_sum end                                          as taked_first_tower_sum,
        case
            when ppoms.processed_matches is null or ppoms.processed_matches = 0 then 0::numeric
+           when ppoms.taked_first_tower_sum is null then 0
            else round(ppoms.taked_first_tower_sum::numeric / ppoms.processed_matches::numeric,
                       2) end                                                             as taked_first_tower_rate,
-       ppoms.snitched_aegis_sum                                                          as snitched_aegis_sum,
+       case
+           when ppoms.snitched_aegis_sum is null then 0
+           else ppoms.snitched_aegis_sum end                                             as snitched_aegis_sum,
        case
            when ppoms.processed_matches is null or ppoms.processed_matches = 0 then 0::numeric
+           when ppoms.snitched_aegis_sum is null then 0
            else round(ppoms.snitched_aegis_sum::numeric / ppoms.processed_matches::numeric,
                       2) end                                                             as snitched_aegis_rate
 FROM pro_player_off_match_stat ppoms
