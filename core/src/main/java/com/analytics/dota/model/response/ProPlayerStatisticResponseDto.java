@@ -54,8 +54,12 @@ public class ProPlayerStatisticResponseDto {
     private Double avgBuybackCount;
     @Schema(description = "Среднее количество убийств вражеских героев за матч")
     private Double avgKills;
+    @Schema(description = "Количество убийств вражеских героев в минуту")
+    private Double killsPerMinute;
     @Schema(description = "Среднее количество смертей за матч")
     private Double avgDeath;
+    @Schema(description = "Количество смертей в минуту")
+    private Double deathsPerMinute;
     @Schema(description = "Среднее количество помощи за матч")
     private Double avgAssists;
     @Schema(description = "Средний показатель KDA за матч")

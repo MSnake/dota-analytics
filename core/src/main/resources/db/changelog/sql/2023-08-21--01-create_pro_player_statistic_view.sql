@@ -1,14 +1,12 @@
 CREATE VIEW pro_player_statistic_view
             (pro_player_id, player_name, country_code, processed_matches, win_count, win_rate, avg_match_duration,
-             played_minutes,
              radiant_match_count, dire_match_count, radiant_win_count, dire_win_count, radiant_win_rate, dire_win_rate,
              avg_radiant_duration, avg_dire_duration,
-             avg_apm, avg_level, sum_buyback_count, avg_buyback_count, avg_kills, avg_death, avg_assists,
-             avg_kda, avg_last_hits, avg_denies, sum_camps_stacked, avg_camps_stacked, sum_creeps_stacked,
+             avg_apm, avg_level, sum_buyback_count, avg_buyback_count, avg_kills, kills_per_minute, avg_death, deaths_per_minute,
+             avg_assists, avg_kda, avg_last_hits, avg_denies, sum_camps_stacked, avg_camps_stacked, sum_creeps_stacked,
              avg_creeps_stacked, avg_stun_duration, avg_total_xp, avg_xpm, avg_net_worth, avg_gpm, avg_hero_damage,
              avg_hero_healing, avg_tower_damage,
-             sum_rune_pickups, avg_rune_pickups, sum_observer_placed, avg_observer_placed, sum_sentry_placed,
-             avg_sentry_placed,
+             sum_rune_pickups, avg_rune_pickups, sum_observer_placed, avg_observer_placed, sum_sentry_placed, avg_sentry_placed,
              sum_lane_kills, avg_lane_kills, sum_neutral_kills, avg_neutral_kills,
              sum_ancient_kills, avg_ancient_kills, sum_roshan_kills, avg_roshan_kills, sum_courier_kills,
              avg_courier_kills, sum_observer_kills, avg_observer_kills, sum_sentry_kills, avg_sentry_kills,
@@ -79,7 +77,9 @@ with pro_player_off_match_info as
                  avg(ppomi.level)                                                                as avg_level,
                  sum(ppomi.buyback_count)                                                        as sum_buyback_count,
                  avg(ppomi.buyback_count)                                                        as avg_buyback_count,
+                 sum(ppomi.kills)                                                                as sum_kills,
                  avg(ppomi.kills)                                                                as avg_kills,
+                 sum(ppomi.death)                                                                as sum_death,
                  avg(ppomi.death)                                                                as avg_death,
                  avg(ppomi.assists)                                                              as avg_assists,
                  avg(ppomi.kda)                                                                  as avg_kda,
@@ -141,9 +141,6 @@ SELECT ppoms.pro_player_id                                                      
        case
            when ppoms.avg_match_duration is null then '00:00'::time
            else ppoms.avg_match_duration end                                             as avg_match_duration,
-       case
-           when ppoms.played_minutes is null then 0
-           else ppoms.played_minutes end                                                 as played_minutes,
 
        -- radiant_side_statistic and dire_side_statistic
        case
@@ -193,8 +190,16 @@ SELECT ppoms.pro_player_id                                                      
            when ppoms.avg_kills is null then 0
            else round(ppoms.avg_kills::numeric, 2) end                                   as avg_kills,
        case
+           when ppoms.played_minutes is null or ppoms.played_minutes = 0 then 0
+           when ppoms.sum_kills is null or ppoms.sum_kills = 0 then 0
+           else round(ppoms.sum_kills::numeric / ppoms.played_minutes, 2) end            as kills_per_minute,
+       case
            when ppoms.avg_death is null then 0
            else round(ppoms.avg_death::numeric, 2) end                                   as avg_death,
+       case
+           when ppoms.played_minutes is null or ppoms.played_minutes = 0 then 0
+           when ppoms.sum_death is null or ppoms.sum_death = 0 then 0
+           else round(ppoms.sum_death::numeric / ppoms.played_minutes, 2) end            as deaths_per_minute,
        case
            when ppoms.avg_assists is null then 0
            else round(ppoms.avg_assists::numeric, 2) end                                 as avg_assists,

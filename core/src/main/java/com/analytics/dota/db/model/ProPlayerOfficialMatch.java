@@ -40,7 +40,6 @@ public class ProPlayerOfficialMatch {
     private LocalTime duration;
     @Column(name = "is_radiant_team")
     private Boolean radiantTeam;
-
     @Column(name = "is_randomed")
     private Boolean randomed;
     @Column(name = "is_repicked")

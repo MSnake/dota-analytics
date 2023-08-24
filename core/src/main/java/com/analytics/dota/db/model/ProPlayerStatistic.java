@@ -76,8 +76,14 @@ public class ProPlayerStatistic {
     @Column(name = "avg_kills")
     private Double avgKills;
 
+    @Column(name = "kills_per_minute")
+    private Double killsPerMinute;
+
     @Column(name = "avg_death")
     private Double avgDeath;
+
+    @Column(name = "deaths_per_minute")
+    private Double deathsPerMinute;
 
     @Column(name = "avg_assists")
     private Double avgAssists;
