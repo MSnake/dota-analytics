@@ -1,9 +1,11 @@
 package com.analytics.dota.service.processing.upload;
 
 import com.analytics.dota.db.model.Event;
+import com.analytics.dota.db.model.Hero;
 import com.analytics.dota.db.model.ProPlayerOfficialMatch;
 import com.analytics.dota.db.model.ProTeam;
 import com.analytics.dota.db.model.ProTeamOfficialMatch;
+import com.analytics.dota.db.model.ProTeamOfficialPickBan;
 import com.analytics.dota.db.model.TeamHeroBan;
 import com.analytics.dota.db.model.TeamHeroPick;
 import com.analytics.dota.mapper.ModelMapper;
@@ -16,6 +18,7 @@ import com.analytics.dota.service.EventService;
 import com.analytics.dota.service.HeroService;
 import com.analytics.dota.service.ProPlayerOfficialMatchService;
 import com.analytics.dota.service.ProTeamOfficialMatchService;
+import com.analytics.dota.service.ProTeamOfficialPickBanService;
 import com.analytics.dota.service.TeamHeroBanService;
 import com.analytics.dota.service.TeamHeroPickService;
 import com.analytics.dota.service.opendota.OpenDotaClientService;
@@ -28,6 +31,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 import java.time.Instant;
 import java.time.LocalTime;
@@ -37,7 +41,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.stream.Collectors;
+
+import static java.util.stream.Collectors.toList;
 
 /**
  * Основной сервис загрузки про матчей команд
@@ -58,6 +63,7 @@ public class ProMatchesProcessingService extends OpenDotaDataProcessing {
     private final TeamHeroBanService teamHeroBanService;
     private final ProTeamOfficialMatchService proTeamOfficialMatchService;
     private final ProPlayerOfficialMatchService proPlayerOfficialMatchService;
+    private final ProTeamOfficialPickBanService proTeamOfficialPickBanService;
     private final ProMatchesProcessingService selfService;
     private final Integer statPeriod;
 
@@ -66,6 +72,7 @@ public class ProMatchesProcessingService extends OpenDotaDataProcessing {
                                        TeamHeroPickService teamHeroPickService, TeamHeroBanService teamHeroBanService,
                                        ProTeamOfficialMatchService proTeamOfficialMatchService,
                                        ProPlayerOfficialMatchService proPlayerOfficialMatchService,
+                                       ProTeamOfficialPickBanService proTeamOfficialPickBanService,
                                        @Lazy ProMatchesProcessingService selfService,
                                        @Value("${app.processing.period}") Integer statPeriod) {
         super(openDotaClientService, openDotaMapperHelper, mapper);
@@ -75,6 +82,7 @@ public class ProMatchesProcessingService extends OpenDotaDataProcessing {
         this.teamHeroBanService = teamHeroBanService;
         this.proTeamOfficialMatchService = proTeamOfficialMatchService;
         this.proPlayerOfficialMatchService = proPlayerOfficialMatchService;
+        this.proTeamOfficialPickBanService = proTeamOfficialPickBanService;
         this.statPeriod = statPeriod;
         this.selfService = selfService;
     }
@@ -101,7 +109,7 @@ public class ProMatchesProcessingService extends OpenDotaDataProcessing {
             Long minMatchId = proMatches.stream().map(ProMatchInfo::getMatchId).min(Long::compareTo).orElse(Long.MIN_VALUE);
             while (maxMatchIdDb < minMatchId) {
                 proMatches = openDotaClientService.getProMatchesInfoLessThanMatchId(minMatchId);
-                toUpload = proMatches.stream().filter(data -> data.getMatchId() > maxMatchIdDb).collect(Collectors.toList());
+                toUpload = proMatches.stream().filter(data -> data.getMatchId() > maxMatchIdDb).collect(toList());
                 toUpload.forEach(selfService::processProMatchInfo);
                 minMatchId = proMatches.stream().map(ProMatchInfo::getMatchId).min(Long::compareTo).orElse(Long.MIN_VALUE);
             }
@@ -152,6 +160,7 @@ public class ProMatchesProcessingService extends OpenDotaDataProcessing {
             Optional<ProTeamOfficialMatch> proTeamOfficialMatch = mapProMatchInfoToProTeamOfficialMatch(proMatchInfo, matchInfo);
             if (proTeamOfficialMatch.isPresent()) {
                 ProTeamOfficialMatch createdOfficialMatch = proTeamOfficialMatchService.create(proTeamOfficialMatch.get());
+                fillPicksBans(matchInfo.getPicksBans(), createdOfficialMatch.getId(), createdOfficialMatch.getRadiantTeamId(), createdOfficialMatch.getDireTeamId());
                 matchInfo.getPlayers().forEach(data -> {
                     ProPlayerOfficialMatch proPlayerOfficialMatch = openDotaMapperHelper.mapMatchPlayerInfoToProPlayerOfficialMatch(data, matchInfo.getObjectives()).orElse(null);
                     if (Objects.nonNull(proPlayerOfficialMatch)) {
@@ -217,7 +226,7 @@ public class ProMatchesProcessingService extends OpenDotaDataProcessing {
         List<MatchPickBansInfo> filteredPicksBansInfo = sourceMatchPickBansInfo.stream()
                 .filter(pickBan -> !pickBan.getIsPick() && Objects.equals(pickBan.getTeam(), DotaSideType.RADIANT.getSideNumber()))
                 .sorted(Comparator.comparing(MatchPickBansInfo::getOrder))
-                .collect(Collectors.toList());
+                .collect(toList());
         if (filteredPicksBansInfo.isEmpty()) {
             log.error("ProMatchesProcessingService:fillPickBans empty radiant bans for match id {}", proTeamOfficialMatch.getMatchId());
         } else {
@@ -231,7 +240,7 @@ public class ProMatchesProcessingService extends OpenDotaDataProcessing {
         filteredPicksBansInfo = sourceMatchPickBansInfo.stream()
                 .filter(pickBan -> pickBan.getIsPick() && Objects.equals(pickBan.getTeam(), DotaSideType.RADIANT.getSideNumber()))
                 .sorted(Comparator.comparing(MatchPickBansInfo::getOrder))
-                .collect(Collectors.toList());
+                .collect(toList());
         if (filteredPicksBansInfo.isEmpty()) {
             log.error("ProMatchesProcessingService:fillPickBans empty radiant picks for match id {}", proTeamOfficialMatch.getMatchId());
         } else {
@@ -244,7 +253,7 @@ public class ProMatchesProcessingService extends OpenDotaDataProcessing {
         filteredPicksBansInfo = sourceMatchPickBansInfo.stream()
                 .filter(pickBan -> !pickBan.getIsPick() && Objects.equals(pickBan.getTeam(), DotaSideType.DIRE.getSideNumber()))
                 .sorted(Comparator.comparing(MatchPickBansInfo::getOrder))
-                .collect(Collectors.toList());
+                .collect(toList());
         if (filteredPicksBansInfo.isEmpty()) {
             log.error("ProMatchesProcessingService:fillPickBans empty dire bans for match id {}", proTeamOfficialMatch.getMatchId());
         } else {
@@ -257,7 +266,7 @@ public class ProMatchesProcessingService extends OpenDotaDataProcessing {
         filteredPicksBansInfo = sourceMatchPickBansInfo.stream()
                 .filter(pickBan -> pickBan.getIsPick() && Objects.equals(pickBan.getTeam(), DotaSideType.DIRE.getSideNumber()))
                 .sorted(Comparator.comparing(MatchPickBansInfo::getOrder))
-                .collect(Collectors.toList());
+                .collect(toList());
         if (filteredPicksBansInfo.isEmpty()) {
             log.error("ProMatchesProcessingService:fillPickBans empty dire picks for match id {}", proTeamOfficialMatch.getMatchId());
         } else {
@@ -317,5 +326,52 @@ public class ProMatchesProcessingService extends OpenDotaDataProcessing {
             heroService.findByHeroId(matchPickBansInfo.get(6).getHeroId()).ifPresent(data -> teamHeroBan.setSeventhBanHeroId(data.getId()));
         }
         return Optional.of(teamHeroBanService.create(teamHeroBan));
+    }
+
+    // NEW LOGIC
+    private void fillPicksBans(@NotNull List<MatchPickBansInfo> sourceMatchPickBansInfo, @NotNull String proMatchId, String radiantTeamId, String direTeamId) {
+        List<MatchPickBansInfo> filteredPicksBansInfo = sourceMatchPickBansInfo.stream()
+                .filter(pickBan -> Objects.equals(pickBan.getTeam(), DotaSideType.RADIANT.getSideNumber()))
+                .sorted(Comparator.comparing(MatchPickBansInfo::getOrder))
+                .collect(toList());
+        if (StringUtils.hasText(radiantTeamId)) {
+            createProTeamOfficialPicksBans(filteredPicksBansInfo, proMatchId, radiantTeamId);
+        } else {
+            log.error("ProMatchesProcessingService:fillPicksBans radiant pro team is undefined in pro match id {}", proMatchId);
+        }
+
+        filteredPicksBansInfo = sourceMatchPickBansInfo.stream()
+                .filter(pickBan -> Objects.equals(pickBan.getTeam(), DotaSideType.DIRE.getSideNumber()))
+                .sorted(Comparator.comparing(MatchPickBansInfo::getOrder))
+                .collect(toList());
+        if (StringUtils.hasText(direTeamId)) {
+            createProTeamOfficialPicksBans(filteredPicksBansInfo, proMatchId, direTeamId);
+        } else {
+            log.error("ProMatchesProcessingService:fillPicksBans dire pro team is undefined in pro match id {}", proMatchId);
+        }
+    }
+
+    private void createProTeamOfficialPicksBans(@NotNull List<MatchPickBansInfo> matchPickBansInfo, @NotNull String proMatchId, @NotNull String proTeamId) {
+        if (matchPickBansInfo.isEmpty()) {
+            log.error("ProMatchesProcessingService:createTeamPickBan empty picks/bans for pro team id {} in pro match id {}", proTeamId, proMatchId);
+            return;
+        }
+        if (matchPickBansInfo.size() < 10) {
+            log.error("ProMatchesProcessingService:createTeamPicksBans can't define all picks/bans for team {} in pro match id {}", proTeamId, proMatchId);
+        }
+        matchPickBansInfo.stream()
+                .filter(data -> Objects.nonNull(data.getHeroId()) && Objects.nonNull(data.getIsPick()) && Objects.nonNull(data.getOrder()))
+                .map(data -> {
+                    ProTeamOfficialPickBan pickBan = new ProTeamOfficialPickBan();
+                    pickBan.setProTeamOfficialMatchId(proMatchId);
+                    pickBan.setProTeamId(proTeamId);
+                    pickBan.setIsPick(data.getIsPick());
+                    pickBan.setOrder(data.getOrder());
+                    Optional<Hero> foundedHero = heroService.findByHeroId(data.getHeroId());
+                    if (foundedHero.isEmpty()) return null;
+                    pickBan.setHeroId(foundedHero.get().getId());
+                    return pickBan;
+                }).filter(Objects::nonNull).forEach(proTeamOfficialPickBanService::create);
+
     }
 }

@@ -21,7 +21,7 @@ public class ProTeamOfficialPickBanRequestDto {
     @NotNull
     private Boolean isPick;
     @NotNull
-    private Short order;
+    private Integer order;
     @NotBlank
     private String heroId;
 }
