@@ -9,6 +9,7 @@ import com.analytics.dota.db.model.ProPlayer;
 import com.analytics.dota.db.model.ProPlayerOfficialMatch;
 import com.analytics.dota.db.model.ProTeam;
 import com.analytics.dota.db.model.ProTeamOfficialMatch;
+import com.analytics.dota.db.model.ProTeamOfficialPickBan;
 import com.analytics.dota.db.model.ProTeamRoster;
 import com.analytics.dota.db.model.TeamHeroBan;
 import com.analytics.dota.db.model.TeamHeroPick;
@@ -24,7 +25,7 @@ import java.time.LocalDateTime;
         unmappedTargetPolicy = ReportingPolicy.IGNORE,
         imports = {LocalDateTime.class}
 )
-public interface  ModelUpdater {
+public interface ModelUpdater {
     @Mapping(target = "createDate", ignore = true)
     @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")
     void proTeam(@MappingTarget ProTeam target, ProTeam source);
@@ -72,4 +73,9 @@ public interface  ModelUpdater {
     @Mapping(target = "createDate", ignore = true)
     @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")
     void proPlayerOfficialMatch(@MappingTarget ProPlayerOfficialMatch target, ProPlayerOfficialMatch source);
+
+
+    @Mapping(target = "createDate", ignore = true)
+    @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")
+    void proTeamOfficialPickBan(@MappingTarget ProTeamOfficialPickBan target, ProTeamOfficialPickBan source);
 }

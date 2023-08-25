@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="2023-08-26--01-create_pro_team_official_pick_ban_table" author="ashigaev" dbms="postgresql">
+        <comment>Создание таблицы пиков/банов героев про команды в официальных матчах - pro_team_official_pick_ban</comment>
+        <createTable tableName="pro_team_official_pick_ban">
+            <column name="id" type="varchar(36)" remarks="Идентификатор записи в таблице">
+                <constraints primaryKey="true" primaryKeyName="pk_pro_team_official_pick_ban" unique="true"/>
+            </column>
+            <column name="pro_team_official_match_id" type="varchar(36)" remarks="Идентификатор записи официального матча про команд">
+                <constraints nullable="true"/>
+            </column>
+            <column name="pro_team_id" type="varchar(36)" remarks="Идентификатор записи про команды">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_pick" type="boolean" remarks="Является ли пиком">
+                <constraints nullable="false"/>
+            </column>
+            <column name="order" type="tinyint" remarks="Порядок">
+                <constraints nullable="false"/>
+            </column>
+            <column name="hero_id" type="varchar(36)" remarks="Идентификатор записи героя">
+                <constraints nullable="false"/>
+            </column>
+            <column name="create_date" type="timestamp" remarks="Дата создания записи">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modif_date" type="timestamp" remarks="Дата последнего изменения записи">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <rollback>
+            <dropTable tableName="pro_team_official_pick_ban" cascadeConstraints="true"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="2023-08-26--01-create_pro_team_official_pick_ban_table(add constraints)" author="ashigaev" dbms="postgresql">
+        <comment>Добавление constraint'ов таблицы team_hero_pick</comment>
+        <addForeignKeyConstraint baseTableName="pro_team_official_pick_ban"
+                                 baseColumnNames="pro_team_official_match_id"
+                                 constraintName="fk_pro_team_official_match_id"
+                                 referencedTableName="pro_team_official_match"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_pick_ban"
+                                 baseColumnNames="pro_team_id"
+                                 constraintName="fk_pro_team_id"
+                                 referencedTableName="pro_team"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="pro_team_official_pick_ban"
+                                 baseColumnNames="hero_id"
+                                 constraintName="fk_hero_id"
+                                 referencedTableName="hero"
+                                 referencedColumnNames="id"/>
+    </changeSet>
+
+</databaseChangeLog>

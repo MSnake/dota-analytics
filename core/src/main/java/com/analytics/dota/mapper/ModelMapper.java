@@ -10,6 +10,7 @@ import com.analytics.dota.db.model.ProPlayerOfficialMatch;
 import com.analytics.dota.db.model.ProPlayerStatistic;
 import com.analytics.dota.db.model.ProTeam;
 import com.analytics.dota.db.model.ProTeamOfficialMatch;
+import com.analytics.dota.db.model.ProTeamOfficialPickBan;
 import com.analytics.dota.db.model.ProTeamRoster;
 import com.analytics.dota.db.model.ProTeamStatistic;
 import com.analytics.dota.db.model.TeamHeroBan;
@@ -29,6 +30,7 @@ import com.analytics.dota.model.request.MatchFormatRequestDto;
 import com.analytics.dota.model.request.ProPlayerOfficialMatchRequestDto;
 import com.analytics.dota.model.request.ProPlayerRequestDto;
 import com.analytics.dota.model.request.ProTeamOfficialMatchRequestDto;
+import com.analytics.dota.model.request.ProTeamOfficialPickBanRequestDto;
 import com.analytics.dota.model.request.ProTeamRequestDto;
 import com.analytics.dota.model.request.ProTeamRosterRequestDto;
 import com.analytics.dota.model.request.TeamHeroBanRequestDto;
@@ -42,6 +44,7 @@ import com.analytics.dota.model.response.ProPlayerOfficialMatchResponseDto;
 import com.analytics.dota.model.response.ProPlayerResponseDto;
 import com.analytics.dota.model.response.ProPlayerStatisticResponseDto;
 import com.analytics.dota.model.response.ProTeamOfficialMatchResponseDto;
+import com.analytics.dota.model.response.ProTeamOfficialPickBanResponseDto;
 import com.analytics.dota.model.response.ProTeamResponseDto;
 import com.analytics.dota.model.response.ProTeamRosterResponseDto;
 import com.analytics.dota.model.response.ProTeamStatisticResponseDto;
@@ -194,6 +197,13 @@ public interface ModelMapper {
     ProPlayerOfficialMatchResponseDto proPlayerOfficialMatchToProPlayerOfficialMatchResponseDto(ProPlayerOfficialMatch proPlayerOfficialMatch);
 
     TeamsVersusSeriesResultResponseDto teamsVersusSeriesResultToTeamsVersusSeriesResultResponseDto(TeamsVersusSeriesResult teamsVersusSeriesResult);
+
+    //  ProTeamOfficialPickBan Mappers
+    ProTeamOfficialPickBanRequestDto proTeamOfficialPickBanToProTeamOfficialPickBanRequestDto(ProTeamOfficialPickBan proTeamOfficialPickBan);
+
+    ProTeamOfficialPickBanResponseDto proTeamOfficialPickBanToProTeamOfficialPickBanResponseDto(ProTeamOfficialPickBan proTeamOfficialPickBan);
+
+    ProTeamOfficialPickBan proTeamOfficialPickBanRequestDtoToProTeamOfficialPickBan(ProTeamOfficialPickBanRequestDto proTeamOfficialPickBanRequestDto);
 
     // Views Mappers
     ProTeamStatisticResponseDto proTeamStatisticToProTeamStatisticResponseDto(ProTeamStatistic proTeamStatistic);
