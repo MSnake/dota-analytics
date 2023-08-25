@@ -18,7 +18,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
+
+import static java.util.stream.Collectors.toList;
 
 /**
  * Контроллер для работы с opendota
@@ -36,12 +37,12 @@ public class OpenDotaController {
     @GetMapping(value = "/pro/matches")
     @Operation(summary = "Получение информации о про матчах")
     public List<ProTeamOfficialMatchResponseDto> getProMatches(@Parameter(description = "идентификатор матча", example = "123456789", required = false)
-                                            @RequestParam(name = "lessThanMatchId", required = false) Long lessThanMatchId) {
+                                                               @RequestParam(name = "lessThanMatchId", required = false) Long lessThanMatchId) {
         List<ProMatchInfo> proMatches = (lessThanMatchId == null) ? openDotaClient.getProMatches() : openDotaClient.getProMatchesLessThanMatchId(lessThanMatchId);
         return proMatches.stream()
-                .map(data-> mapper.proMatchInfoToProTeamOfficialMatch(data))
-                .map(data-> mapper.proTeamOfficialMatchToProTeamOfficialMatchResponseDto(data))
-                .collect(Collectors.toList());
+                .map(mapper::proMatchInfoToProTeamOfficialMatch)
+                .map(mapper::proTeamOfficialMatchToProTeamOfficialMatchResponseDto)
+                .collect(toList());
     }
 
     @GetMapping(value = "/heroes")

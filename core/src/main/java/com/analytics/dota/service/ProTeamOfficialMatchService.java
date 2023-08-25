@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -74,6 +75,10 @@ public class ProTeamOfficialMatchService extends BaseEntityService {
 
     public void remove(@NotBlank String id) {
         repository.deleteById(id);
+    }
+
+    public List<ProTeamOfficialMatch> findVersusHistory(String firstId, String secondId) {
+        return repository.findVersusHistory(firstId, secondId);
     }
 
     public void validateFields(ProTeamOfficialMatch source, ProTeamOfficialMatch updated) {

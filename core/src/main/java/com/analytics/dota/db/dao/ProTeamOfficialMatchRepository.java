@@ -5,8 +5,10 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -30,4 +32,8 @@ public interface ProTeamOfficialMatchRepository extends JpaRepository<ProTeamOff
     @Query(value = "select count(*) from pro_team_official_match tom left join pro_player_official_match pom on pom.pro_team_official_match_id = tom.id " +
             "where pom.pro_team_official_match_id is null", nativeQuery = true)
     Long countWithoutProPlayerMatches();
+
+    @Query(value = "select tom.* from pro_team_official_match tom where (radiant_team_id = :firstId and dire_team_id = :secondId) " +
+            "or  (radiant_team_id = :secondId and dire_team_id = :firstId)", nativeQuery = true)
+    List<ProTeamOfficialMatch> findVersusHistory(@Param("firstId") String firstId, @Param("secondId") String secondId);
 }

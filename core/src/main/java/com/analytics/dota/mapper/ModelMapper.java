@@ -14,6 +14,7 @@ import com.analytics.dota.db.model.ProTeamRoster;
 import com.analytics.dota.db.model.ProTeamStatistic;
 import com.analytics.dota.db.model.TeamHeroBan;
 import com.analytics.dota.db.model.TeamHeroPick;
+import com.analytics.dota.model.TeamsVersusSeriesResult;
 import com.analytics.dota.model.opendota.HeroInfo;
 import com.analytics.dota.model.opendota.ItemInfo;
 import com.analytics.dota.model.opendota.LeagueInfo;
@@ -46,6 +47,7 @@ import com.analytics.dota.model.response.ProTeamRosterResponseDto;
 import com.analytics.dota.model.response.ProTeamStatisticResponseDto;
 import com.analytics.dota.model.response.TeamHeroBanResponseDto;
 import com.analytics.dota.model.response.TeamHeroPickResponseDto;
+import com.analytics.dota.model.response.versus.TeamsVersusSeriesResultResponseDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
@@ -191,6 +193,7 @@ public interface ModelMapper {
 
     ProPlayerOfficialMatchResponseDto proPlayerOfficialMatchToProPlayerOfficialMatchResponseDto(ProPlayerOfficialMatch proPlayerOfficialMatch);
 
+    TeamsVersusSeriesResultResponseDto teamsVersusSeriesResultToTeamsVersusSeriesResultResponseDto(TeamsVersusSeriesResult teamsVersusSeriesResult);
 
     // Views Mappers
     ProTeamStatisticResponseDto proTeamStatisticToProTeamStatisticResponseDto(ProTeamStatistic proTeamStatistic);

@@ -18,7 +18,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
-import java.util.stream.Collectors;
+
+import static java.util.stream.Collectors.toList;
 
 /**
  * Контроллер для работы с сущностью "Event"
@@ -47,6 +48,6 @@ public class EventController {
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Получение информации о событиях/турнирах")
     public List<EventResponseDto> findAll() {
-        return service.findAll().stream().map(data -> mapper.eventToEventResponseDto(data)).collect(Collectors.toList());
+        return service.findAll().stream().map(mapper::eventToEventResponseDto).collect(toList());
     }
 }

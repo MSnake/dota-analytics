@@ -23,7 +23,8 @@ import org.springframework.web.bind.annotation.RestController;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
-import java.util.stream.Collectors;
+
+import static java.util.stream.Collectors.toList;
 
 /**
  * Контроллер для работы с сущностью "MatchCalendar"
@@ -64,9 +65,9 @@ public class MatchCalendarController {
                                                   @RequestParam(value = "startDateTime", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startDateTime) {
 
         if (Objects.nonNull(startDateTime)) {
-            return service.findMatchesAfterDate(startDateTime).stream().map(mapper::matchCalendarToMatchCalendarResponseDto).collect(Collectors.toList());
+            return service.findMatchesAfterDate(startDateTime).stream().map(mapper::matchCalendarToMatchCalendarResponseDto).collect(toList());
         }
-        return service.findAll().stream().map(mapper::matchCalendarToMatchCalendarResponseDto).collect(Collectors.toList());
+        return service.findAll().stream().map(mapper::matchCalendarToMatchCalendarResponseDto).collect(toList());
     }
 
     @GetMapping(value = "/event/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -75,9 +76,9 @@ public class MatchCalendarController {
                                                               @Parameter(description = "дата начала поиска матчей", example = "2023-04-10T00:00")
                                                               @RequestParam(value = "startDateTime", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startDateTime) {
         if (Objects.nonNull(startDateTime)) {
-            return service.findMatchesForEventAndEventDateAfter(id, startDateTime).stream().map(mapper::matchCalendarToMatchCalendarResponseDto).collect(Collectors.toList());
+            return service.findMatchesForEventAndEventDateAfter(id, startDateTime).stream().map(mapper::matchCalendarToMatchCalendarResponseDto).collect(toList());
         }
-        return service.findMatchesForEvent(id).stream().map(mapper::matchCalendarToMatchCalendarResponseDto).collect(Collectors.toList());
+        return service.findMatchesForEvent(id).stream().map(mapper::matchCalendarToMatchCalendarResponseDto).collect(toList());
     }
 
     @GetMapping(value = "/team/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -86,9 +87,9 @@ public class MatchCalendarController {
                                                              @Parameter(description = "дата начала поиска матчей", example = "2023-04-10T00:00")
                                                              @RequestParam(value = "startDateTime", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startDateTime) {
         if (Objects.nonNull(startDateTime)) {
-            return service.findMatchesForTeamAndEventDateAfter(id, startDateTime).stream().map(mapper::matchCalendarToMatchCalendarResponseDto).collect(Collectors.toList());
+            return service.findMatchesForTeamAndEventDateAfter(id, startDateTime).stream().map(mapper::matchCalendarToMatchCalendarResponseDto).collect(toList());
         }
-        return service.findMatchesForTeam(id).stream().map(mapper::matchCalendarToMatchCalendarResponseDto).collect(Collectors.toList());
+        return service.findMatchesForTeam(id).stream().map(mapper::matchCalendarToMatchCalendarResponseDto).collect(toList());
     }
 
     @DeleteMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
