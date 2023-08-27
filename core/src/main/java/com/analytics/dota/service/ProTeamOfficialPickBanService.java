@@ -27,10 +27,10 @@ public class ProTeamOfficialPickBanService extends BaseEntityService {
 
     @Transactional
     public ProTeamOfficialPickBan create(@NotNull ProTeamOfficialPickBan data) {
-        Optional<ProTeamOfficialPickBan> founded = findTheSame(data.getProTeamOfficialMatchId(), data.getProTeamId(), data.getIsPick(), data.getHeroId());
+        Optional<ProTeamOfficialPickBan> founded = findTheSame(data.getProTeamOfficialMatchId(), data.getProTeamId(), data.getHeroId());
         if (founded.isPresent()) {
             throw new AnalyticsDotaException("Pro team official match hero pick ban for pro team official match " + data.getProTeamOfficialMatchId() +
-                    " team " + data.getProTeamId() + " pick marker " + data.getIsPick() + " hero id " + data.getHeroId() + " already created.");
+                    " team " + data.getProTeamId() + " hero id " + data.getHeroId() + " already created.");
         }
         data.setCreateDate(LocalDateTime.now());
         data.setModifDate(LocalDateTime.now());
@@ -55,8 +55,8 @@ public class ProTeamOfficialPickBanService extends BaseEntityService {
         return repository.findByProTeamOfficialMatchId(proTeamOfficialMatchId);
     }
 
-    public Optional<ProTeamOfficialPickBan> findTheSame(@NotNull String proTeamOfficialMatchId, @NotNull String proTeamId, Boolean isPick, @NotNull String heroId) {
-        return repository.findByProTeamOfficialMatchIdAndProTeamIdAndIsPickAndHeroId(proTeamOfficialMatchId, proTeamId, isPick, heroId);
+    public Optional<ProTeamOfficialPickBan> findTheSame(@NotNull String proTeamOfficialMatchId, @NotNull String proTeamId, @NotNull String heroId) {
+        return repository.findByProTeamOfficialMatchIdAndProTeamIdAndHeroId(proTeamOfficialMatchId, proTeamId, heroId);
     }
 
     public void remove(@NotBlank String id) {

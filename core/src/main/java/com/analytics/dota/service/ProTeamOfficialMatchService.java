@@ -65,6 +65,10 @@ public class ProTeamOfficialMatchService extends BaseEntityService {
         return repository.findMaxMatchId();
     }
 
+    public Page<ProTeamOfficialMatch> getAllPageable(int size, int page) {
+        return repository.findAll(PageRequest.of(page, size, Sort.by("match_date")));
+    }
+
     public Page<ProTeamOfficialMatch> findWithoutProPlayerMatches(int size, int page) {
         return repository.findWithoutProPlayerMatches(PageRequest.of(page, size, Sort.by("match_id")));
     }

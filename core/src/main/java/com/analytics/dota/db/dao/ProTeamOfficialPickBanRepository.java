@@ -12,6 +12,5 @@ public interface ProTeamOfficialPickBanRepository extends JpaRepository<ProTeamO
 
     List<ProTeamOfficialPickBan> findByProTeamOfficialMatchId(String proTeamOfficialMatchId);
 
-    Optional<ProTeamOfficialPickBan> findByProTeamOfficialMatchIdAndProTeamIdAndIsPickAndHeroId(String proTeamOfficialMatchId,
-                                                                                                String proTeamId, Boolean isPick, String heroId);
+    Optional<ProTeamOfficialPickBan> findByProTeamOfficialMatchIdAndProTeamIdAndHeroId(String proTeamOfficialMatchId, String proTeamId, String heroId);
 }
