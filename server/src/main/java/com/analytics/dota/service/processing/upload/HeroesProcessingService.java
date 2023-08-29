@@ -70,7 +70,7 @@ public class HeroesProcessingService extends OpenDotaDataProcessing {
             log.warn("empty hero image url in hero: {}", hero.getName());
         }
         if (StringUtils.hasText(hero.getIconUrl())) {
-            hero.setImageUrl(openDotaConfiguration.getUrl() + hero.getIconUrl());
+            hero.setIconUrl(openDotaConfiguration.getUrl() + hero.getIconUrl());
         } else {
             log.warn("empty hero icon url in hero: {}", hero.getName());
         }

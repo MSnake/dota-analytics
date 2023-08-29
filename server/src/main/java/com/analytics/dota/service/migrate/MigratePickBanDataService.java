@@ -103,6 +103,10 @@ public class MigratePickBanDataService {
         savePickBan(matchId, teamId, false, 4, heroId);
         heroId = teamHeroBan.getFifthBanHeroId();
         savePickBan(matchId, teamId, false, 5, heroId);
+        heroId = teamHeroBan.getSixthBanHeroId();
+        savePickBan(matchId, teamId, false, 6, heroId);
+        heroId = teamHeroBan.getSeventhBanHeroId();
+        savePickBan(matchId, teamId, false, 7, heroId);
     }
 
     private void savePickBan(@NotNull String matchId, @NotNull String teamId, @NotNull Boolean isPick, @NotNull Integer order, String heroId) {

@@ -12,6 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 @Service
@@ -44,16 +45,18 @@ public class TeamsProcessingService extends OpenDotaDataProcessing {
         while (minRating > MIN_TEAM_RATING) {
             List<TeamInfo> teamsByPage = openDotaClientService.getTeamsInfoByPage(currentPage++);
             minRating = teamsByPage.stream().map(TeamInfo::getRating).min(Double::compareTo).orElse(0d);
-            teamsByPage.stream().filter(data -> data.getRating() >= MIN_TEAM_RATING).forEach(data -> {
-                ProTeam proTeam = mapper.teamInfoToProTeam(data);
-                Optional<ProTeam> founded = proTeamService.findByTeamId(proTeam.getTeamId());
-                if (founded.isPresent()) {
-                    proTeam.setId(founded.get().getId());
-                    proTeamService.update(proTeam);
-                } else {
-                    proTeamService.create(proTeam);
-                }
-            });
+            teamsByPage.stream()
+                    .filter(data -> Objects.nonNull(data.getRating()) && data.getRating() >= MIN_TEAM_RATING)
+                    .forEach(data -> {
+                        ProTeam proTeam = mapper.teamInfoToProTeam(data);
+                        Optional<ProTeam> founded = proTeamService.findByTeamId(proTeam.getTeamId());
+                        if (founded.isPresent()) {
+                            proTeam.setId(founded.get().getId());
+                            proTeamService.update(proTeam);
+                        } else {
+                            proTeamService.create(proTeam);
+                        }
+                    });
         }
     }
 }

@@ -27,7 +27,7 @@ public class ProTeamOfficialPickBan {
     private String proTeamId;
     @Column(name = "is_pick")
     private Boolean isPick;
-    @Column(name = "order")
+    @Column(name = "ord")
     private Integer order;
     @Column(name = "hero_id")
     private String heroId;

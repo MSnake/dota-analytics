@@ -356,7 +356,7 @@ public class ProMatchesProcessingService extends OpenDotaDataProcessing {
             log.error("ProMatchesProcessingService:createTeamPickBan empty picks/bans for pro team id {} in pro match id {}", proTeamId, proMatchId);
             return;
         }
-        if (matchPickBansInfo.size() < 10) {
+        if (matchPickBansInfo.size() < 12) {
             log.error("ProMatchesProcessingService:createTeamPicksBans can't define all picks/bans for team {} in pro match id {}", proTeamId, proMatchId);
         }
         matchPickBansInfo.stream()

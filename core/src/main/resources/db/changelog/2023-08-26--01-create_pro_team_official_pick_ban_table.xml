@@ -18,7 +18,7 @@
             <column name="is_pick" type="boolean" remarks="Является ли пиком">
                 <constraints nullable="false"/>
             </column>
-            <column name="order" type="tinyint" remarks="Порядок">
+            <column name="ord" type="tinyint" remarks="Порядок">
                 <constraints nullable="false"/>
             </column>
             <column name="hero_id" type="varchar(36)" remarks="Идентификатор записи героя">
