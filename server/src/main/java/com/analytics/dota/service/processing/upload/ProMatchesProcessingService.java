@@ -37,6 +37,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import static java.util.stream.Collectors.toList;
 
@@ -242,12 +243,35 @@ public class ProMatchesProcessingService extends OpenDotaDataProcessing {
         if (matchPickBansInfo.size() < 12) {
             log.error("ProMatchesProcessingService:createTeamPicksBans can't define all picks/bans for team {} in pro match id {}", proTeamId, proMatchId);
         }
-        matchPickBansInfo.stream()
+        List<MatchPickBansInfo> pickList = matchPickBansInfo.stream()
                 .filter(data -> Objects.nonNull(data.getHeroId()) && Objects.nonNull(data.getIsPick()) && Objects.nonNull(data.getOrder()))
-                .forEach(data -> {
-                    Optional<Hero> foundedHero = heroService.findByHeroId(data.getHeroId());
-                    foundedHero.ifPresent(hero -> savePickBan(proMatchId, proTeamId, data.getIsPick(), data.getOrder(), hero.getId()));
-                });
+                .filter(MatchPickBansInfo::getIsPick)
+                .sorted(Comparator.comparing(MatchPickBansInfo::getOrder))
+                .toList();
+
+        if (pickList.size() < 5) {
+            log.error("ProMatchesProcessingService:createTeamPicksBans can't define all picks for team {} in pro match id {}", proTeamId, proMatchId);
+        }
+        AtomicInteger pickOrder = new AtomicInteger(1);
+        pickList.forEach(data-> {
+            Optional<Hero> foundedHero = heroService.findByHeroId(data.getHeroId());
+            foundedHero.ifPresent(hero -> savePickBan(proMatchId, proTeamId, data.getIsPick(), pickOrder.getAndIncrement(), hero.getId()));
+        });
+        List<MatchPickBansInfo> banList = matchPickBansInfo.stream()
+                .filter(data -> Objects.nonNull(data.getHeroId()) && Objects.nonNull(data.getIsPick()) && Objects.nonNull(data.getOrder()))
+                .filter(data -> !data.getIsPick())
+                .sorted(Comparator.comparing(MatchPickBansInfo::getOrder))
+                .toList();
+
+        if (banList.size() < 7) {
+            log.error("ProMatchesProcessingService:createTeamPicksBans can't define all bans for team {} in pro match id {}", proTeamId, proMatchId);
+        }
+
+        AtomicInteger banOrder = new AtomicInteger(1);
+        banList.forEach(data-> {
+            Optional<Hero> foundedHero = heroService.findByHeroId(data.getHeroId());
+            foundedHero.ifPresent(hero -> savePickBan(proMatchId, proTeamId, data.getIsPick(), banOrder.getAndIncrement(), hero.getId()));
+        });
     }
 
     private void savePickBan(@NotNull String matchId, @NotNull String teamId, @NotNull Boolean isPick, @NotNull Integer order, String heroId) {
