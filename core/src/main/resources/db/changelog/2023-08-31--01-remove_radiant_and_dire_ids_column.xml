@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="2023-08-31--01-remove_radiant_and_dire_ids_column" author="ashigaev" dbms="postgresql">
+        <comment>Удаление полей идентификатор пиков банов сил света и тьмы из таблицы официальных матчей про команд</comment>
+        <dropForeignKeyConstraint baseTableName="pro_team_official_match" constraintName="fk_radiant_picks"/>
+        <dropForeignKeyConstraint baseTableName="pro_team_official_match" constraintName="fk_radiant_bans"/>
+        <dropForeignKeyConstraint baseTableName="pro_team_official_match" constraintName="fk_dire_picks"/>
+        <dropForeignKeyConstraint baseTableName="pro_team_official_match" constraintName="fk_dire_bans"/>
+        <dropColumn tableName="pro_team_official_match">
+            <column name="radiant_picks_id"/>
+            <column name="radiant_bans_id"/>
+            <column name="dire_picks_id"/>
+            <column name="dire_bans_id"/>
+        </dropColumn>
+
+        <rollback>
+            <addColumn tableName="pro_team_official_match">
+                <column name="radiant_picks_id" type="varchar(36)"
+                        remarks="Идентификатор записи с информацией о пиках сил света">
+                    <constraints nullable="true"/>
+                </column>
+                <column name="radiant_bans_id" type="varchar(36)"
+                        remarks="Идентификатор записи с информацией о банах сил света">
+                    <constraints nullable="true"/>
+                </column>
+                <column name="dire_picks_id" type="varchar(36)"
+                        remarks="Идентификатор записи с информацией о пиках сил тьмы">
+                    <constraints nullable="true"/>
+                </column>
+                <column name="dire_bans_id" type="varchar(36)"
+                        remarks="Идентификатор записи с информацией о банах сил тьмы">
+                    <constraints nullable="true"/>
+                </column>
+            </addColumn>
+            <!-- RADIANT PICK/BANS CONSTRAINTS -->
+            <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                     baseColumnNames="radiant_picks_id"
+                                     constraintName="fk_radiant_picks"
+                                     referencedTableName="team_hero_pick"
+                                     referencedColumnNames="id"/>
+            <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                     baseColumnNames="radiant_bans_id"
+                                     constraintName="fk_radiant_bans"
+                                     referencedTableName="team_hero_ban"
+                                     referencedColumnNames="id"/>
+            <!-- DIRE PICK/BANS CONSTRAINTS -->
+            <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                     baseColumnNames="dire_picks_id"
+                                     constraintName="fk_dire_picks"
+                                     referencedTableName="team_hero_pick"
+                                     referencedColumnNames="id"/>
+            <addForeignKeyConstraint baseTableName="pro_team_official_match"
+                                     baseColumnNames="dire_bans_id"
+                                     constraintName="fk_dire_bans"
+                                     referencedTableName="team_hero_ban"
+                                     referencedColumnNames="id"/>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

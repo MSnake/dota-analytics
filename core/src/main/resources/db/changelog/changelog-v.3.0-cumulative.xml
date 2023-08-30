@@ -20,5 +20,7 @@
     <include file="2023-08-16--01-create_pro_team_statistic_view.xml" relativeToChangelogFile="true"/>
     <include file="2023-08-21--01-create_pro_player_statistic_view.xml" relativeToChangelogFile="true"/>
     <include file="2023-08-26--01-create_pro_team_official_pick_ban_table.xml" relativeToChangelogFile="true"/>
+    <include file="2023-08-31--01-remove_radiant_and_dire_ids_column.xml" relativeToChangelogFile="true"/>
+    <include file="2023-08-31--02-remove_team_hero_pick_and_ban_tables.xml" relativeToChangelogFile="true"/>
 
 </databaseChangeLog>

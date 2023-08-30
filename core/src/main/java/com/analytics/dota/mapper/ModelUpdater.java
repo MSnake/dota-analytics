@@ -11,8 +11,6 @@ import com.analytics.dota.db.model.ProTeam;
 import com.analytics.dota.db.model.ProTeamOfficialMatch;
 import com.analytics.dota.db.model.ProTeamOfficialPickBan;
 import com.analytics.dota.db.model.ProTeamRoster;
-import com.analytics.dota.db.model.TeamHeroBan;
-import com.analytics.dota.db.model.TeamHeroPick;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
@@ -49,14 +47,6 @@ public interface ModelUpdater {
     @Mapping(target = "createDate", ignore = true)
     @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")
     void matchCalendar(@MappingTarget MatchCalendar target, MatchCalendar source);
-
-    @Mapping(target = "createDate", ignore = true)
-    @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")
-    void teamHeroPick(@MappingTarget TeamHeroPick target, TeamHeroPick source);
-
-    @Mapping(target = "createDate", ignore = true)
-    @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")
-    void teamHeroBan(@MappingTarget TeamHeroBan target, TeamHeroBan source);
 
     @Mapping(target = "createDate", ignore = true)
     @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")

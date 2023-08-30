@@ -64,10 +64,10 @@ app:
   scheduler:
     enabler:
       uploadProMatches: true
-      uploadHeroes: true
-      uploadItems: true
-      uploadTeams: true
-      uploadTeamPlayers: true
+      uploadHeroes: false
+      uploadItems: false
+      uploadTeams: false
+      uploadTeamPlayers: false
       uploadTeamPlayersOfficialMatch: true
       updateRoster: true
     cron:

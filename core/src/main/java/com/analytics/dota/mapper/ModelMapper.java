@@ -13,8 +13,6 @@ import com.analytics.dota.db.model.ProTeamOfficialMatch;
 import com.analytics.dota.db.model.ProTeamOfficialPickBan;
 import com.analytics.dota.db.model.ProTeamRoster;
 import com.analytics.dota.db.model.ProTeamStatistic;
-import com.analytics.dota.db.model.TeamHeroBan;
-import com.analytics.dota.db.model.TeamHeroPick;
 import com.analytics.dota.model.TeamsVersusSeriesResult;
 import com.analytics.dota.model.opendota.HeroInfo;
 import com.analytics.dota.model.opendota.ItemInfo;
@@ -33,8 +31,6 @@ import com.analytics.dota.model.request.ProTeamOfficialMatchRequestDto;
 import com.analytics.dota.model.request.ProTeamOfficialPickBanRequestDto;
 import com.analytics.dota.model.request.ProTeamRequestDto;
 import com.analytics.dota.model.request.ProTeamRosterRequestDto;
-import com.analytics.dota.model.request.TeamHeroBanRequestDto;
-import com.analytics.dota.model.request.TeamHeroPickRequestDto;
 import com.analytics.dota.model.response.EventResponseDto;
 import com.analytics.dota.model.response.HeroResponseDto;
 import com.analytics.dota.model.response.ItemResponseDto;
@@ -48,8 +44,6 @@ import com.analytics.dota.model.response.ProTeamOfficialPickBanResponseDto;
 import com.analytics.dota.model.response.ProTeamResponseDto;
 import com.analytics.dota.model.response.ProTeamRosterResponseDto;
 import com.analytics.dota.model.response.ProTeamStatisticResponseDto;
-import com.analytics.dota.model.response.TeamHeroBanResponseDto;
-import com.analytics.dota.model.response.TeamHeroPickResponseDto;
 import com.analytics.dota.model.response.versus.TeamsVersusSeriesResultResponseDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -143,20 +137,6 @@ public interface ModelMapper {
     MatchCalendarRequestDto matchCalendarToMatchCalendarRequestDto(MatchCalendar matchCalendar);
 
     MatchCalendarResponseDto matchCalendarToMatchCalendarResponseDto(MatchCalendar matchCalendar);
-
-    // HeroPick Mappers
-    TeamHeroPick teamHeroPickRequestDtoToTeamHeroPick(TeamHeroPickRequestDto teamHeroPickRequestDto);
-
-    TeamHeroPickRequestDto teamHeroPickToTeamHeroPickRequestDto(TeamHeroPick teamHeroPick);
-
-    TeamHeroPickResponseDto teamHeroPickToTeamHeroPickResponseDto(TeamHeroPick teamHeroPick);
-
-    // HeroBan Mappers
-    TeamHeroBan teamHeroBanRequestDtoToTeamHeroBan(TeamHeroBanRequestDto teamHeroBanRequestDto);
-
-    TeamHeroBanRequestDto teamHeroBanToTeamHeroBanRequestDto(TeamHeroBan teamHeroBan);
-
-    TeamHeroBanResponseDto teamHeroBanToTeamHeroBanResponseDto(TeamHeroBan teamHeroBan);
 
     // ProTeamOfficialMatch Mappers
     ProTeamOfficialMatch proTeamOfficialMatchRequestDtoToProTeamOfficialMatch(ProTeamOfficialMatchRequestDto proTeamOfficialMatchRequestDto);

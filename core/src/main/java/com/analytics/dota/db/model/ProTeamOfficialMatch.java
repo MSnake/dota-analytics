@@ -46,16 +46,6 @@ public class ProTeamOfficialMatch {
     private Byte lobbyType;
     @Column(name = "first_blood_time")
     private LocalTime firstBloodTime;
-    // Radiant Pick/Bans
-    @Column(name = "radiant_picks_id")
-    private String radiantPicksId;
-    @Column(name = "radiant_bans_id")
-    private String radiantBansId;
-    // Dire Pick/Bans
-    @Column(name = "dire_picks_id")
-    private String direPicksId;
-    @Column(name = "dire_bans_id")
-    private String direBansId;
     @Column(name = "create_date")
     private LocalDateTime createDate;
     @Column(name = "modif_date")
