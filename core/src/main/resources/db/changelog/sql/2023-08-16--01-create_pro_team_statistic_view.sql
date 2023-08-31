@@ -33,7 +33,7 @@ with main_pro_team_stat as
                  case
                      when pt.wins is null or pt.wins = 0 then 0
                      when pt.losses is null or pt.losses = 0 then 1
-                     else round((pt.wins / (pt.wins + pt.losses))::numeric, 2) end as all_win_rate
+                     else round((pt.wins::numeric / (pt.wins + pt.losses))::numeric, 2) end as all_win_rate
           FROM pro_team pt),
 
      radiant_pro_team_stat as
