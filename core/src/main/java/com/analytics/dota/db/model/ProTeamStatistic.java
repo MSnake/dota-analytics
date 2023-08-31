@@ -25,6 +25,9 @@ public class ProTeamStatistic {
     @Column(name = "tag")
     private String tag;
 
+    @Column(name = "logo_url")
+    private String logoUrl;
+
     @Column(name = "rating")
     private Double rating;
 
