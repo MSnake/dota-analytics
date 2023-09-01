@@ -52,7 +52,7 @@ public class TeamRosterProcessingService extends OpenDotaDataProcessing {
             teamPlayersInfo.forEach(teamPlayerInfo -> {
                 Optional<ProPlayer> foundedByAccountId = proPlayerService.findByAccountId(teamPlayerInfo.getAccountId());
                 ProPlayer proPlayerData = foundedByAccountId.orElseGet(() -> openDotaMapperHelper.processProTeamRosterPlayerInfo(teamPlayerInfo));
-                Boolean isMember;
+                boolean isMember;
                 if (Objects.isNull(teamPlayerInfo.getIsCurrentTeamMember())) {
                     isMember = teamPlayersInfo.size() == DEFAULT_TEAM_SIZE;
                 } else isMember = teamPlayerInfo.getIsCurrentTeamMember();
@@ -61,7 +61,8 @@ public class TeamRosterProcessingService extends OpenDotaDataProcessing {
                 if (founded.isPresent()) {
                     proTeamRoster.setId(founded.get().getId());
                     proTeamRoster.setStartDate(founded.get().getStartDate());
-                    if (founded.get().getActiveMember() && proTeamRoster.getActiveMember() != founded.get().getActiveMember()) {
+                    proTeamRoster.setCaptain(founded.get().getCaptain());
+                    if (founded.get().getActiveMember() && !proTeamRoster.getActiveMember()) {
                         proTeamRoster.setEndDate(LocalDateTime.now());
                     }
                     proTeamRosterService.update(proTeamRoster);

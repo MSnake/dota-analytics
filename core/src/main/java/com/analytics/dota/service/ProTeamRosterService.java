@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -48,5 +49,9 @@ public class ProTeamRosterService extends BaseEntityService {
 
     public void remove(@NotBlank String id) {
         repository.deleteById(id);
+    }
+
+    public List<ProTeamRoster> findActiveByTeamId(String id) {
+        return repository.findByProTeamIdAndActiveMember(id, true);
     }
 }

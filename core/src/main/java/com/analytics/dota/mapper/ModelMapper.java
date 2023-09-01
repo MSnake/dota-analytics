@@ -13,6 +13,9 @@ import com.analytics.dota.db.model.ProTeamOfficialMatch;
 import com.analytics.dota.db.model.ProTeamOfficialPickBan;
 import com.analytics.dota.db.model.ProTeamRoster;
 import com.analytics.dota.db.model.ProTeamStatistic;
+import com.analytics.dota.db.model.query.ProPlayerHeroStatInfo;
+import com.analytics.dota.db.model.query.ProPlayerHeroStatInfoRS;
+import com.analytics.dota.model.ProTeamPlayerHeroesStatistic;
 import com.analytics.dota.model.TeamsVersusSeriesResult;
 import com.analytics.dota.model.opendota.HeroInfo;
 import com.analytics.dota.model.opendota.ItemInfo;
@@ -36,11 +39,13 @@ import com.analytics.dota.model.response.HeroResponseDto;
 import com.analytics.dota.model.response.ItemResponseDto;
 import com.analytics.dota.model.response.MatchCalendarResponseDto;
 import com.analytics.dota.model.response.MatchFormatResponseDto;
+import com.analytics.dota.model.response.ProPlayerHeroStatInfoResponseDto;
 import com.analytics.dota.model.response.ProPlayerOfficialMatchResponseDto;
 import com.analytics.dota.model.response.ProPlayerResponseDto;
 import com.analytics.dota.model.response.ProPlayerStatisticResponseDto;
 import com.analytics.dota.model.response.ProTeamOfficialMatchResponseDto;
 import com.analytics.dota.model.response.ProTeamOfficialPickBanResponseDto;
+import com.analytics.dota.model.response.ProTeamPlayerHeroesStatisticResponseDto;
 import com.analytics.dota.model.response.ProTeamResponseDto;
 import com.analytics.dota.model.response.ProTeamRosterResponseDto;
 import com.analytics.dota.model.response.ProTeamStatisticResponseDto;
@@ -189,6 +194,14 @@ public interface ModelMapper {
     ProTeamStatisticResponseDto proTeamStatisticToProTeamStatisticResponseDto(ProTeamStatistic proTeamStatistic);
 
     ProPlayerStatisticResponseDto proPlayerStatisticToProPlayerStatisticResponseDto(ProPlayerStatistic proPlayerStatistic);
+
+
+    ProTeamPlayerHeroesStatisticResponseDto proTeamPlayerHeroesStatisticResponseDtoToProPlayerStatisticResponseDto(ProTeamPlayerHeroesStatistic proTeamPlayerHeroesStatistic);
+
+
+    ProPlayerHeroStatInfoResponseDto proPlayerHeroStatInfoToProPlayerHeroStatInfoResponseDto(ProPlayerHeroStatInfo proPlayerHeroStatInfo);
+
+    ProPlayerHeroStatInfo proPlayerHeroStatInfoRSToProPlayerHeroStatInfo(ProPlayerHeroStatInfoRS proPlayerHeroStatInfoRS);
 
     @Named("longToLocalTime")
     default LocalTime longToLocalTime(Long duration) {

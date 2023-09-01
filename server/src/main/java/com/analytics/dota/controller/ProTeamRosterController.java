@@ -10,7 +10,15 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 /**
  * Контроллер для работы с сущностью "ProTeamRoster"
@@ -28,6 +36,12 @@ public class ProTeamRosterController {
     public ProTeamRosterResponseDto create(@Parameter(description = "информация о новом участнике про команды", required = true) @RequestBody ProTeamRosterRequestDto data) {
         ProTeamRoster createData = mapper.proTeamRosterRequestDtoToProTeamRoster(data);
         return mapper.proTeamRosterToProTeamRosterResponseDto(service.create(createData));
+    }
+
+    @GetMapping(value = "/team/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @Operation(summary = "Получение информации о составе про команды")
+    public List<ProTeamRosterResponseDto> findARosterByTeamId(@Parameter(description = "идентификатор про команды", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
+        return service.findActiveByTeamId(id).stream().map(mapper::proTeamRosterToProTeamRosterResponseDto).toList();
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
