@@ -1,5 +1,6 @@
 package com.analytics.dota.service;
 
+import com.analytics.dota.db.model.ProPlayer;
 import com.analytics.dota.db.model.ProPlayerStatistic;
 import com.analytics.dota.db.model.ProTeamRoster;
 import com.analytics.dota.db.model.query.ProPlayerHeroStatInfo;
@@ -17,12 +18,26 @@ import java.util.List;
 public class StatisticService {
 
     private final ProPlayerStatisticService proPlayerStatisticService;
+    private final ProPlayerService proPlayerService;
     private final ProTeamRosterService proTeamRosterService;
 
     public List<ProPlayerStatistic> findProTeamPlayersStatistic(String id) {
         List<ProTeamRoster> activeByTeamId = proTeamRosterService.findActiveByTeamId(id);
         if (activeByTeamId.isEmpty()) throw new NotFoundException("Not found active players in team with id: " + id);
-        return activeByTeamId.stream().map(data -> proPlayerStatisticService.getById(data.getProPlayerId())).toList();
+        return activeByTeamId.stream().map(data -> {
+            ProPlayerStatistic statistic;
+            try {
+                statistic = proPlayerStatisticService.getById(data.getProPlayerId());
+            } catch (NotFoundException ex) {
+                log.error("StatisticService::findProTeamPlayersStatistic not found player statistic for player id = " + data.getProPlayerId());
+                ProPlayer playerInfo = proPlayerService.getById(data.getProPlayerId());
+                statistic = new ProPlayerStatistic();
+                statistic.setProPlayerId(playerInfo.getId());
+                statistic.setPlayerName(playerInfo.getName());
+                statistic.setCountryCode(playerInfo.getCountryCode());
+            }
+            return statistic;
+        }).toList();
     }
 
     public List<ProTeamPlayerHeroesStatistic> findProTeamPlayersHeroesStatistic(String id, Integer topCount) {
