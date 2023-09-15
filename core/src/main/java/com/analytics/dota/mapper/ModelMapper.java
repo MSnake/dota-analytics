@@ -15,6 +15,9 @@ import com.analytics.dota.db.model.ProTeamRoster;
 import com.analytics.dota.db.model.ProTeamStatistic;
 import com.analytics.dota.db.model.query.ProPlayerHeroStatInfo;
 import com.analytics.dota.db.model.query.ProPlayerHeroStatInfoRS;
+import com.analytics.dota.db.model.query.ProTeamPicksBansStatisticInfo;
+import com.analytics.dota.db.model.query.ProTeamPicksBansStatisticInfoRS;
+import com.analytics.dota.model.ProTeamPicksBansStatistic;
 import com.analytics.dota.model.ProTeamPlayerHeroesStatistic;
 import com.analytics.dota.model.TeamsVersusSeriesResult;
 import com.analytics.dota.model.opendota.HeroInfo;
@@ -45,6 +48,7 @@ import com.analytics.dota.model.response.ProPlayerResponseDto;
 import com.analytics.dota.model.response.ProPlayerStatisticResponseDto;
 import com.analytics.dota.model.response.ProTeamOfficialMatchResponseDto;
 import com.analytics.dota.model.response.ProTeamOfficialPickBanResponseDto;
+import com.analytics.dota.model.response.ProTeamPicksBansStatisticResponseDto;
 import com.analytics.dota.model.response.ProTeamPlayerHeroesStatisticResponseDto;
 import com.analytics.dota.model.response.ProTeamResponseDto;
 import com.analytics.dota.model.response.ProTeamRosterResponseDto;
@@ -202,6 +206,10 @@ public interface ModelMapper {
     ProPlayerHeroStatInfoResponseDto proPlayerHeroStatInfoToProPlayerHeroStatInfoResponseDto(ProPlayerHeroStatInfo proPlayerHeroStatInfo);
 
     ProPlayerHeroStatInfo proPlayerHeroStatInfoRSToProPlayerHeroStatInfo(ProPlayerHeroStatInfoRS proPlayerHeroStatInfoRS);
+
+    ProTeamPicksBansStatisticInfo proTeamPicksBansStatisticInfoRSToProTeamPicksBansStatisticInfo(ProTeamPicksBansStatisticInfoRS proTeamPicksBansStatisticInfoRS);
+
+    ProTeamPicksBansStatisticResponseDto proTeamPicksBansStatisticToProTeamPicksBansStatisticResponseDto(ProTeamPicksBansStatistic proTeamPicksBansStatistic);
 
     @Named("longToLocalTime")
     default LocalTime longToLocalTime(Long duration) {

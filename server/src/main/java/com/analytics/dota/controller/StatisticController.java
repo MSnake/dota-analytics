@@ -3,6 +3,7 @@ package com.analytics.dota.controller;
 import com.analytics.dota.mapper.ModelMapper;
 import com.analytics.dota.model.response.ProPlayerHeroStatInfoResponseDto;
 import com.analytics.dota.model.response.ProPlayerStatisticResponseDto;
+import com.analytics.dota.model.response.ProTeamPicksBansStatisticResponseDto;
 import com.analytics.dota.model.response.ProTeamPlayerHeroesStatisticResponseDto;
 import com.analytics.dota.model.response.ProTeamStatisticResponseDto;
 import com.analytics.dota.model.response.versus.TeamsVersusSeriesResultResponseDto;
@@ -72,6 +73,12 @@ public class StatisticController {
         return proPlayerStatisticService.findPlayerHeroesStatistic(id, topCount).stream().map(mapper::proPlayerHeroStatInfoToProPlayerHeroStatInfoResponseDto).toList();
     }
 
+    @GetMapping(value = "/pro/team/{id}/picks-bans", produces = MediaType.APPLICATION_JSON_VALUE)
+    @Operation(summary = "Получение статистики по пикам/банам героев заданной про команды")
+    public ProTeamPicksBansStatisticResponseDto findProTeamPicksStatistic(@Parameter(description = "идентификатор про команды", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id,
+                                                                          @Parameter(description = "количество пиков и банов(по умолчанию 10)", example = "5", required = false) @RequestParam(defaultValue = "10", required = true) Integer topCount) {
+        return mapper.proTeamPicksBansStatisticToProTeamPicksBansStatisticResponseDto(statisticService.findProTeamPickBansStatistic(id, topCount));
+    }
 
     @GetMapping(value = "/pro/team/{firstId}/vs/{secondId}", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Получение информации об истории противостояния двух команд")

@@ -3,6 +3,8 @@ package com.analytics.dota.service;
 import com.analytics.dota.db.dao.ProTeamStatisticRepository;
 import com.analytics.dota.db.model.ProTeamOfficialMatch;
 import com.analytics.dota.db.model.ProTeamStatistic;
+import com.analytics.dota.db.model.query.ProTeamPicksBansStatisticInfo;
+import com.analytics.dota.mapper.ModelMapper;
 import com.analytics.dota.model.TeamSeriesResult;
 import com.analytics.dota.model.TeamsVersusSeriesResult;
 import com.analytics.dota.utils.NotFoundException;
@@ -31,6 +33,7 @@ public class ProTeamStatisticService {
 
     private final ProTeamStatisticRepository repository;
     private final ProTeamOfficialMatchService proTeamOfficialMatchService;
+    private final ModelMapper mapper;
 
     public ProTeamStatistic getById(@NotBlank String id) {
         return repository.findById(id).orElseThrow(() -> new NotFoundException("Not found pro team statistic for team with id = " + id));
@@ -74,6 +77,10 @@ public class ProTeamStatisticService {
                     int hourOver = hour % HOUR_VERSUS_PERIOD;
                     return data.getMatchDate().truncatedTo(ChronoUnit.HOURS).withHour(hour - hourOver);
                 }));
+    }
+
+    public List<ProTeamPicksBansStatisticInfo> findProTeamPickBansStatistic(@NotBlank String proTeamId, @NotNull Boolean isPick, @NotNull Integer topCount) {
+        return repository.findProTeamPickBansStatistic(proTeamId, isPick, topCount).stream().map(mapper::proTeamPicksBansStatisticInfoRSToProTeamPicksBansStatisticInfo).toList();
     }
 
     private TeamsVersusSeriesResult createTeamsVersusSeriesResultTemplate(@NotBlank String firstId, @NotBlank String secondId, @NotNull LocalDateTime matchDate) {

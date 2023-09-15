@@ -31,10 +31,11 @@ public interface ProPlayerStatisticRepository extends JpaRepository<ProPlayerSta
                          sum(case when ppom.is_win = false then 1 else 0 end)                                                 as lose_count,
                          round(cast(sum(case when ppom.is_win = true then 1 else 0 end) as numeric) / count(ppom.hero_id), 2) as win_rate
                   from pro_player_official_match ppom
-                  where pro_player_id = :proPlayerId\s
+                  where pro_player_id = :proPlayerId
                   group by pro_player_id, hero_id) ppomgh
                      left join hero h on h.id = ppomgh.hero_id
             order by match_count desc
-            limit :topCount""", nativeQuery = true)
+            limit :topCount
+            """, nativeQuery = true)
     List<ProPlayerHeroStatInfoRS> findPlayerHeroesStatistic(@Param("proPlayerId") @NotBlank String proPlayerId, @Param("topCount") @NotNull Integer topCount);
 }
