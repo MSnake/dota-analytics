@@ -4,7 +4,7 @@ import com.analytics.dota.db.dao.ProTeamStatisticRepository;
 import com.analytics.dota.db.model.ProTeamOfficialMatch;
 import com.analytics.dota.db.model.ProTeamStatistic;
 import com.analytics.dota.db.model.query.ProTeamPicksBansStatisticInfo;
-import com.analytics.dota.mapper.ModelMapper;
+import com.analytics.dota.mapper.StatisticModelMapper;
 import com.analytics.dota.model.TeamSeriesResult;
 import com.analytics.dota.model.TeamsVersusSeriesResult;
 import com.analytics.dota.utils.NotFoundException;
@@ -33,7 +33,7 @@ public class ProTeamStatisticService {
 
     private final ProTeamStatisticRepository repository;
     private final ProTeamOfficialMatchService proTeamOfficialMatchService;
-    private final ModelMapper mapper;
+    private final StatisticModelMapper mapper;
 
     public ProTeamStatistic getById(@NotBlank String id) {
         return repository.findById(id).orElseThrow(() -> new NotFoundException("Not found pro team statistic for team with id = " + id));

@@ -1,7 +1,7 @@
 package com.analytics.dota.controller;
 
 import com.analytics.dota.db.model.MatchFormat;
-import com.analytics.dota.mapper.ModelMapper;
+import com.analytics.dota.mapper.MatchFormatModelMapper;
 import com.analytics.dota.model.request.MatchFormatRequestDto;
 import com.analytics.dota.model.response.MatchFormatResponseDto;
 import com.analytics.dota.service.MatchFormatService;
@@ -30,7 +30,7 @@ import static java.util.stream.Collectors.toList;
 @Tag(name = "MatchFormat", description = "API для работы со справочником форматов встреч")
 public class MatchFormatController {
     private final MatchFormatService service;
-    private final ModelMapper mapper;
+    private final MatchFormatModelMapper mapper;
 
     @PostMapping(value = "/create", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Создание информации о новом формате встречи")

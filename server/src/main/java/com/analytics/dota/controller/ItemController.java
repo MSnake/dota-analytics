@@ -1,7 +1,7 @@
 package com.analytics.dota.controller;
 
 import com.analytics.dota.db.model.Item;
-import com.analytics.dota.mapper.ModelMapper;
+import com.analytics.dota.mapper.ItemModelMapper;
 import com.analytics.dota.model.request.ItemRequestDto;
 import com.analytics.dota.model.response.ItemResponseDto;
 import com.analytics.dota.service.ItemService;
@@ -31,7 +31,7 @@ import static java.util.stream.Collectors.toList;
 @Tag(name = "Item", description = "API для работы со справочником про предметов")
 public class ItemController {
     private final ItemService service;
-    private final ModelMapper mapper;
+    private final ItemModelMapper mapper;
 
     @PostMapping(value = "/create", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Создание информации о новом предмете")

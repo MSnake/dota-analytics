@@ -1,7 +1,7 @@
 package com.analytics.dota.controller;
 
 import com.analytics.dota.db.model.MatchCalendar;
-import com.analytics.dota.mapper.ModelMapper;
+import com.analytics.dota.mapper.MatchCalendarModelMapper;
 import com.analytics.dota.model.request.MatchCalendarRequestDto;
 import com.analytics.dota.model.response.MatchCalendarResponseDto;
 import com.analytics.dota.service.MatchCalendarService;
@@ -35,7 +35,7 @@ import static java.util.stream.Collectors.toList;
 @Tag(name = "MatchCalendar", description = "API для работы с календарем встреч/матчей")
 public class MatchCalendarController {
     private final MatchCalendarService service;
-    private final ModelMapper mapper;
+    private final MatchCalendarModelMapper mapper;
 
     @PostMapping(value = "/create", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Создание информации о новой встрече/матче")

@@ -1,7 +1,7 @@
 package com.analytics.dota.controller;
 
 import com.analytics.dota.db.model.ProTeamOfficialPickBan;
-import com.analytics.dota.mapper.ModelMapper;
+import com.analytics.dota.mapper.ProTeamOfficialPickBanModelMapper;
 import com.analytics.dota.model.request.ProTeamOfficialPickBanRequestDto;
 import com.analytics.dota.model.response.ProTeamOfficialPickBanResponseDto;
 import com.analytics.dota.service.ProTeamOfficialPickBanService;
@@ -26,7 +26,7 @@ import org.springframework.web.bind.annotation.RestController;
 @Tag(name = "ProTeamOfficialPickBanController", description = "API для работы с информацией о пиках/банах героев про команды в официальных матчах")
 public class ProTeamOfficialPickBanController {
     private final ProTeamOfficialPickBanService service;
-    private final ModelMapper mapper;
+    private final ProTeamOfficialPickBanModelMapper mapper;
 
     @PostMapping(value = "/create", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Создание информации о пиках/банах героев команды")

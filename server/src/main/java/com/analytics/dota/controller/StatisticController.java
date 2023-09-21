@@ -1,6 +1,6 @@
 package com.analytics.dota.controller;
 
-import com.analytics.dota.mapper.ModelMapper;
+import com.analytics.dota.mapper.StatisticModelMapper;
 import com.analytics.dota.model.response.ProPlayerHeroStatInfoResponseDto;
 import com.analytics.dota.model.response.ProPlayerStatisticResponseDto;
 import com.analytics.dota.model.response.ProTeamPicksBansStatisticResponseDto;
@@ -37,7 +37,7 @@ public class StatisticController {
     private final ProTeamStatisticService proTeamStatisticService;
     private final ProPlayerStatisticService proPlayerStatisticService;
     private final StatisticService statisticService;
-    private final ModelMapper mapper;
+    private final StatisticModelMapper mapper;
 
     @GetMapping(value = "/pro/team/{id}/main", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Получение основной статистики заданной про команды")
@@ -84,6 +84,8 @@ public class StatisticController {
     @Operation(summary = "Получение информации об истории противостояния двух команд")
     public List<TeamsVersusSeriesResultResponseDto> findVersusHistory(@Parameter(description = "идентификатор первой про команды", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String firstId,
                                                                       @Parameter(description = "идентификатор второй про команды", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String secondId) {
-        return proTeamStatisticService.findVersusHistory(firstId, secondId).stream().map(mapper::teamsVersusSeriesResultToTeamsVersusSeriesResultResponseDto).collect(toList());
+        return proTeamStatisticService.findVersusHistory(firstId, secondId).stream()
+                .map(mapper::teamsVersusSeriesResultToTeamsVersusSeriesResultResponseDto)
+                .collect(toList());
     }
 }

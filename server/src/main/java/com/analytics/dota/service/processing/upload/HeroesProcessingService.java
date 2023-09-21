@@ -2,7 +2,7 @@ package com.analytics.dota.service.processing.upload;
 
 import com.analytics.dota.config.OpenDotaConfiguration;
 import com.analytics.dota.db.model.Hero;
-import com.analytics.dota.mapper.ModelMapper;
+import com.analytics.dota.mapper.HeroModelMapper;
 import com.analytics.dota.model.ProcessingDataType;
 import com.analytics.dota.model.opendota.HeroInfo;
 import com.analytics.dota.service.HeroService;
@@ -20,14 +20,16 @@ import java.util.Map;
 @Slf4j
 public class HeroesProcessingService extends OpenDotaDataProcessing {
 
-    private final HeroService heroService;
     private final OpenDotaConfiguration openDotaConfiguration;
+    private final HeroService heroService;
+    private final HeroModelMapper heroModelMapper;
 
     public HeroesProcessingService(OpenDotaClientService openDotaClientService, OpenDotaMapperHelper openDotaMapperHelper,
-                                   ModelMapper mapper, HeroService heroService, OpenDotaConfiguration openDotaConfiguration) {
-        super(openDotaClientService, openDotaMapperHelper, mapper);
-        this.heroService = heroService;
+                                   OpenDotaConfiguration openDotaConfiguration, HeroService heroService, HeroModelMapper heroModelMapper) {
+        super(openDotaClientService, openDotaMapperHelper);
         this.openDotaConfiguration = openDotaConfiguration;
+        this.heroService = heroService;
+        this.heroModelMapper = heroModelMapper;
     }
 
     @Override
@@ -43,7 +45,7 @@ public class HeroesProcessingService extends OpenDotaDataProcessing {
             if (heroService.existsHeroByHeroId(heroInfo.getId())) {
                 Hero founded = heroService.findByHeroId(heroInfo.getId())
                         .orElseThrow(() -> new NotFoundException("HeroesProcessingService::execute not found hero by hero id = " + heroInfo.getId()));
-                Hero hero = mapper.heroInfoToHero(heroInfo);
+                Hero hero = heroModelMapper.heroInfoToHero(heroInfo);
                 hero.setId(founded.getId());
                 updateImageUrl(hero);
                 if (!StringUtils.hasText(hero.getName())) {
@@ -52,7 +54,7 @@ public class HeroesProcessingService extends OpenDotaDataProcessing {
                 }
                 heroService.update(hero);
             } else {
-                Hero hero = mapper.heroInfoToHero(heroInfo);
+                Hero hero = heroModelMapper.heroInfoToHero(heroInfo);
                 updateImageUrl(hero);
                 if (!StringUtils.hasText(hero.getName())) {
                     hero.setName(key);

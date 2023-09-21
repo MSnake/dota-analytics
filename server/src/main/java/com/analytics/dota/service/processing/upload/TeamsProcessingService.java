@@ -1,7 +1,7 @@
 package com.analytics.dota.service.processing.upload;
 
 import com.analytics.dota.db.model.ProTeam;
-import com.analytics.dota.mapper.ModelMapper;
+import com.analytics.dota.mapper.ProTeamModelMapper;
 import com.analytics.dota.model.ProcessingDataType;
 import com.analytics.dota.model.opendota.TeamInfo;
 import com.analytics.dota.service.ProTeamService;
@@ -21,11 +21,13 @@ public class TeamsProcessingService extends OpenDotaDataProcessing {
     private final static Double MIN_TEAM_RATING = 1150.0;
 
     private final ProTeamService proTeamService;
+    private final ProTeamModelMapper proTeamModelMapper;
 
     public TeamsProcessingService(OpenDotaClientService openDotaClientService, OpenDotaMapperHelper openDotaMapperHelper,
-                                  ModelMapper mapper, ProTeamService proTeamService) {
-        super(openDotaClientService, openDotaMapperHelper, mapper);
+                                  ProTeamService proTeamService, ProTeamModelMapper proTeamModelMapper) {
+        super(openDotaClientService, openDotaMapperHelper);
         this.proTeamService = proTeamService;
+        this.proTeamModelMapper = proTeamModelMapper;
     }
 
     @Override
@@ -48,7 +50,7 @@ public class TeamsProcessingService extends OpenDotaDataProcessing {
             teamsByPage.stream()
                     .filter(data -> Objects.nonNull(data.getRating()) && data.getRating() >= MIN_TEAM_RATING)
                     .forEach(data -> {
-                        ProTeam proTeam = mapper.teamInfoToProTeam(data);
+                        ProTeam proTeam = proTeamModelMapper.teamInfoToProTeam(data);
                         Optional<ProTeam> founded = proTeamService.findByTeamId(proTeam.getTeamId());
                         if (founded.isPresent()) {
                             proTeam.setId(founded.get().getId());

@@ -2,7 +2,7 @@ package com.analytics.dota.service.processing.upload;
 
 import com.analytics.dota.config.OpenDotaConfiguration;
 import com.analytics.dota.db.model.Item;
-import com.analytics.dota.mapper.ModelMapper;
+import com.analytics.dota.mapper.ItemModelMapper;
 import com.analytics.dota.model.ProcessingDataType;
 import com.analytics.dota.model.opendota.ItemInfo;
 import com.analytics.dota.service.ItemService;
@@ -20,14 +20,16 @@ import java.util.Map;
 @Slf4j
 public class ItemsProcessingService extends OpenDotaDataProcessing {
 
-    private final ItemService itemService;
     private final OpenDotaConfiguration openDotaConfiguration;
+    private final ItemService itemService;
+    private final ItemModelMapper itemModelMapper;
 
     public ItemsProcessingService(OpenDotaClientService openDotaClientService, OpenDotaMapperHelper openDotaMapperHelper,
-                                  ModelMapper mapper, ItemService itemService, OpenDotaConfiguration openDotaConfiguration) {
-        super(openDotaClientService, openDotaMapperHelper, mapper);
-        this.itemService = itemService;
+                                  OpenDotaConfiguration openDotaConfiguration, ItemService itemService, ItemModelMapper itemModelMapper) {
+        super(openDotaClientService, openDotaMapperHelper);
         this.openDotaConfiguration = openDotaConfiguration;
+        this.itemService = itemService;
+        this.itemModelMapper = itemModelMapper;
     }
 
     @Override
@@ -43,7 +45,7 @@ public class ItemsProcessingService extends OpenDotaDataProcessing {
             if (itemService.existsItemByItemId(itemInfo.getId())) {
                 Item founded = itemService.findByItemId(itemInfo.getId())
                         .orElseThrow(() -> new NotFoundException("HeroesProcessingService::execute not found item by item id = " + itemInfo.getId()));
-                Item item = mapper.itemInfoToItem(itemInfo);
+                Item item = itemModelMapper.itemInfoToItem(itemInfo);
                 item.setId(founded.getId());
                 updateImageUrl(item);
                 if (!StringUtils.hasText(item.getName())) {
@@ -52,7 +54,7 @@ public class ItemsProcessingService extends OpenDotaDataProcessing {
                 }
                 itemService.update(item);
             } else {
-                Item item = mapper.itemInfoToItem(itemInfo);
+                Item item = itemModelMapper.itemInfoToItem(itemInfo);
                 updateImageUrl(item);
                 if (!StringUtils.hasText(item.getName())) {
                     item.setName(key);

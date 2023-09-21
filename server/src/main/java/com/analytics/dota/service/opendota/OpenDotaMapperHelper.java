@@ -4,7 +4,8 @@ import com.analytics.dota.db.model.Hero;
 import com.analytics.dota.db.model.ProPlayer;
 import com.analytics.dota.db.model.ProPlayerOfficialMatch;
 import com.analytics.dota.db.model.ProTeam;
-import com.analytics.dota.mapper.ModelMapper;
+import com.analytics.dota.mapper.ProPlayerOfficialMatchModelMapper;
+import com.analytics.dota.mapper.ProTeamModelMapper;
 import com.analytics.dota.model.opendota.ProTeamRosterPlayerInfo;
 import com.analytics.dota.model.opendota.TeamInfo;
 import com.analytics.dota.model.opendota.matches.MatchObjectiveInfo;
@@ -30,7 +31,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
@@ -46,7 +46,8 @@ public class OpenDotaMapperHelper {
     private final HeroService heroService;
     private final OpenDotaClientService openDotaClientService;
 
-    protected final ModelMapper mapper;
+    private final ProTeamModelMapper proTeamModelMapper;
+    private final ProPlayerOfficialMatchModelMapper proPlayerOfficialMatchModelMapper;
 
     public ProPlayer getProPlayerData(@NotNull Long accountId) {
         try {
@@ -67,7 +68,7 @@ public class OpenDotaMapperHelper {
             Optional<ProTeam> founded = proTeamService.findByTeamId(teamId);
             if (founded.isEmpty()) {
                 TeamInfo teamInfo = openDotaClientService.getTeamInfo(teamId);
-                ProTeam proTeam = mapper.teamInfoToProTeam(teamInfo);
+                ProTeam proTeam = proTeamModelMapper.teamInfoToProTeam(teamInfo);
                 return proTeamService.create(proTeam);
             }
             return founded.get();
@@ -164,7 +165,7 @@ public class OpenDotaMapperHelper {
             objectivesInfo = new ArrayList<>();
         }
 
-        ProPlayerOfficialMatch result = mapper.matchPlayerInfoToProPlayerOfficialMatch(matchPlayerInfo);
+        ProPlayerOfficialMatch result = proPlayerOfficialMatchModelMapper.matchPlayerInfoToProPlayerOfficialMatch(matchPlayerInfo);
         result.setProPlayerId(proPlayerData.getId());
         result.setHeroId(foundedHero.getId());
 

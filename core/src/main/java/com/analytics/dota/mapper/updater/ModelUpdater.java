@@ -1,4 +1,4 @@
-package com.analytics.dota.mapper;
+package com.analytics.dota.mapper.updater;
 
 import com.analytics.dota.db.model.Event;
 import com.analytics.dota.db.model.Hero;
@@ -18,11 +18,7 @@ import org.mapstruct.ReportingPolicy;
 
 import java.time.LocalDateTime;
 
-@Mapper(
-        componentModel = "spring",
-        unmappedTargetPolicy = ReportingPolicy.IGNORE,
-        imports = {LocalDateTime.class}
-)
+@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE, imports = {LocalDateTime.class})
 public interface ModelUpdater {
     @Mapping(target = "createDate", ignore = true)
     @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")
@@ -63,7 +59,6 @@ public interface ModelUpdater {
     @Mapping(target = "createDate", ignore = true)
     @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")
     void proPlayerOfficialMatch(@MappingTarget ProPlayerOfficialMatch target, ProPlayerOfficialMatch source);
-
 
     @Mapping(target = "createDate", ignore = true)
     @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")

@@ -1,7 +1,7 @@
 package com.analytics.dota.controller;
 
 import com.analytics.dota.db.model.Hero;
-import com.analytics.dota.mapper.ModelMapper;
+import com.analytics.dota.mapper.HeroModelMapper;
 import com.analytics.dota.model.request.HeroRequestDto;
 import com.analytics.dota.model.response.HeroResponseDto;
 import com.analytics.dota.service.HeroService;
@@ -30,7 +30,7 @@ import static java.util.stream.Collectors.toList;
 @Tag(name = "Hero", description = "API для работы со справочником героев")
 public class HeroController {
     private final HeroService service;
-    private final ModelMapper mapper;
+    private final HeroModelMapper mapper;
 
     @PostMapping(value = "/create", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Создание информации о новом герое")

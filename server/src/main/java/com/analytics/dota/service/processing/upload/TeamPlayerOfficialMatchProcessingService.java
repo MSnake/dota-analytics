@@ -2,7 +2,6 @@ package com.analytics.dota.service.processing.upload;
 
 import com.analytics.dota.db.model.ProPlayerOfficialMatch;
 import com.analytics.dota.db.model.ProTeamOfficialMatch;
-import com.analytics.dota.mapper.ModelMapper;
 import com.analytics.dota.model.ProcessingDataType;
 import com.analytics.dota.model.opendota.matches.MatchInfo;
 import com.analytics.dota.service.ProPlayerOfficialMatchService;
@@ -26,9 +25,8 @@ public class TeamPlayerOfficialMatchProcessingService extends OpenDotaDataProces
     private final ProPlayerOfficialMatchService proPlayerOfficialMatchService;
 
     public TeamPlayerOfficialMatchProcessingService(OpenDotaClientService openDotaClientService, OpenDotaMapperHelper openDotaMapperHelper,
-                                                    ModelMapper mapper, ProTeamOfficialMatchService proTeamOfficialMatchService,
-                                                    ProPlayerOfficialMatchService proPlayerOfficialMatchService) {
-        super(openDotaClientService, openDotaMapperHelper, mapper);
+                                                    ProTeamOfficialMatchService proTeamOfficialMatchService, ProPlayerOfficialMatchService proPlayerOfficialMatchService) {
+        super(openDotaClientService, openDotaMapperHelper);
         this.proTeamOfficialMatchService = proTeamOfficialMatchService;
         this.proPlayerOfficialMatchService = proPlayerOfficialMatchService;
     }

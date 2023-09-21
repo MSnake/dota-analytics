@@ -1,7 +1,7 @@
 package com.analytics.dota.controller;
 
 import com.analytics.dota.db.model.ProPlayerOfficialMatch;
-import com.analytics.dota.mapper.ModelMapper;
+import com.analytics.dota.mapper.ProPlayerOfficialMatchModelMapper;
 import com.analytics.dota.model.request.ProPlayerOfficialMatchRequestDto;
 import com.analytics.dota.model.response.ProPlayerOfficialMatchResponseDto;
 import com.analytics.dota.service.ProPlayerOfficialMatchService;
@@ -10,7 +10,13 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  * Контроллер для работы с сущностью "ProTeamOfficialMatch"
@@ -21,7 +27,7 @@ import org.springframework.web.bind.annotation.*;
 @Tag(name = "ProPlayerOfficialMatch", description = "API для работы с официальными матчами про игроков")
 public class ProPlayerOfficialMatchController {
     private final ProPlayerOfficialMatchService service;
-    private final ModelMapper mapper;
+    private final ProPlayerOfficialMatchModelMapper mapper;
 
     @PostMapping(value = "/create", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Создание информации о новом официальном матче про игрока")

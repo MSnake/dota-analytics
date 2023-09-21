@@ -1,7 +1,7 @@
 package com.analytics.dota.controller;
 
 import com.analytics.dota.db.model.ProTeamRoster;
-import com.analytics.dota.mapper.ModelMapper;
+import com.analytics.dota.mapper.ProTeamRosterModelMapper;
 import com.analytics.dota.model.request.ProTeamRosterRequestDto;
 import com.analytics.dota.model.response.ProTeamRosterResponseDto;
 import com.analytics.dota.service.ProTeamRosterService;
@@ -29,7 +29,7 @@ import java.util.List;
 @Tag(name = "ProTeamRoster", description = "API для работы с составом про команд")
 public class ProTeamRosterController {
     private final ProTeamRosterService service;
-    private final ModelMapper mapper;
+    private final ProTeamRosterModelMapper mapper;
 
     @PostMapping(value = "/create", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Создание информации о новом участнике про команды")

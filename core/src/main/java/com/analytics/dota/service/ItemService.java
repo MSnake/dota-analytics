@@ -2,7 +2,7 @@ package com.analytics.dota.service;
 
 import com.analytics.dota.db.dao.ItemRepository;
 import com.analytics.dota.db.model.Item;
-import com.analytics.dota.mapper.ModelUpdater;
+import com.analytics.dota.mapper.updater.ModelUpdater;
 import com.analytics.dota.utils.AnalyticsDotaException;
 import com.analytics.dota.utils.NotFoundException;
 import com.analytics.dota.utils.ValidationException;

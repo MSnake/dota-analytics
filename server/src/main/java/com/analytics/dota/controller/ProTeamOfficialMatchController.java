@@ -1,7 +1,7 @@
 package com.analytics.dota.controller;
 
 import com.analytics.dota.db.model.ProTeamOfficialMatch;
-import com.analytics.dota.mapper.ModelMapper;
+import com.analytics.dota.mapper.ProTeamOfficialMatchModelMapper;
 import com.analytics.dota.model.request.ProTeamOfficialMatchRequestDto;
 import com.analytics.dota.model.response.ProTeamOfficialMatchResponseDto;
 import com.analytics.dota.service.ProTeamOfficialMatchService;
@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.*;
 @Tag(name = "ProTeamOfficialMatch", description = "API для работы с официальными матчами про команд")
 public class ProTeamOfficialMatchController {
     private final ProTeamOfficialMatchService service;
-    private final ModelMapper mapper;
+    private final ProTeamOfficialMatchModelMapper mapper;
 
     @PostMapping(value = "/create", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Создание информации о новом официальном матче про команд")

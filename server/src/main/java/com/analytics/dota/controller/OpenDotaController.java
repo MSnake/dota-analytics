@@ -1,6 +1,6 @@
 package com.analytics.dota.controller;
 
-import com.analytics.dota.mapper.ModelMapper;
+import com.analytics.dota.mapper.ProTeamOfficialMatchModelMapper;
 import com.analytics.dota.model.opendota.HeroInfo;
 import com.analytics.dota.model.opendota.ItemInfo;
 import com.analytics.dota.model.opendota.ProMatchInfo;
@@ -32,7 +32,7 @@ import static java.util.stream.Collectors.toList;
 public class OpenDotaController {
 
     private final OpenDotaClient openDotaClient;
-    private final ModelMapper mapper;
+    private final ProTeamOfficialMatchModelMapper proTeamOfficialMatchModelMapper;
 
     @GetMapping(value = "/pro/matches")
     @Operation(summary = "Получение информации о про матчах")
@@ -40,8 +40,8 @@ public class OpenDotaController {
                                                                @RequestParam(name = "lessThanMatchId", required = false) Long lessThanMatchId) {
         List<ProMatchInfo> proMatches = (lessThanMatchId == null) ? openDotaClient.getProMatches() : openDotaClient.getProMatchesLessThanMatchId(lessThanMatchId);
         return proMatches.stream()
-                .map(mapper::proMatchInfoToProTeamOfficialMatch)
-                .map(mapper::proTeamOfficialMatchToProTeamOfficialMatchResponseDto)
+                .map(proTeamOfficialMatchModelMapper::proMatchInfoToProTeamOfficialMatch)
+                .map(proTeamOfficialMatchModelMapper::proTeamOfficialMatchToProTeamOfficialMatchResponseDto)
                 .collect(toList());
     }
 

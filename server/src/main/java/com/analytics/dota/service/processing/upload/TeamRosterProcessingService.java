@@ -3,7 +3,6 @@ package com.analytics.dota.service.processing.upload;
 import com.analytics.dota.db.model.ProPlayer;
 import com.analytics.dota.db.model.ProTeam;
 import com.analytics.dota.db.model.ProTeamRoster;
-import com.analytics.dota.mapper.ModelMapper;
 import com.analytics.dota.model.ProcessingDataType;
 import com.analytics.dota.model.opendota.ProTeamRosterPlayerInfo;
 import com.analytics.dota.service.ProPlayerService;
@@ -31,9 +30,8 @@ public class TeamRosterProcessingService extends OpenDotaDataProcessing {
     private final ProTeamRosterService proTeamRosterService;
 
     public TeamRosterProcessingService(OpenDotaClientService openDotaClientService, OpenDotaMapperHelper openDotaMapperHelper,
-                                       ModelMapper mapper, ProTeamService proTeamService, ProPlayerService proPlayerService,
-                                       ProTeamRosterService proTeamRosterService) {
-        super(openDotaClientService, openDotaMapperHelper, mapper);
+                                       ProTeamService proTeamService, ProPlayerService proPlayerService, ProTeamRosterService proTeamRosterService) {
+        super(openDotaClientService, openDotaMapperHelper);
         this.proTeamService = proTeamService;
         this.proPlayerService = proPlayerService;
         this.proTeamRosterService = proTeamRosterService;

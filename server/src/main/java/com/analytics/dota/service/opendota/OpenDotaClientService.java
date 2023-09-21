@@ -1,7 +1,5 @@
 package com.analytics.dota.service.opendota;
 
-import com.analytics.dota.db.model.ProTeam;
-import com.analytics.dota.mapper.ModelMapper;
 import com.analytics.dota.model.opendota.HeroInfo;
 import com.analytics.dota.model.opendota.ItemInfo;
 import com.analytics.dota.model.opendota.matches.MatchInfo;
@@ -9,10 +7,6 @@ import com.analytics.dota.model.opendota.ProMatchInfo;
 import com.analytics.dota.model.opendota.ProTeamRosterPlayerInfo;
 import com.analytics.dota.model.opendota.TeamInfo;
 import com.analytics.dota.model.opendota.playerInfo.PlayerInfo;
-import com.analytics.dota.service.HeroService;
-import com.analytics.dota.service.ItemService;
-import com.analytics.dota.service.ProTeamOfficialMatchService;
-import com.analytics.dota.service.ProTeamService;
 import com.analytics.dota.utils.exceptions.OpenDotaEmptyResponseException;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;

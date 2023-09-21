@@ -2,7 +2,7 @@ package com.analytics.dota.service;
 
 import com.analytics.dota.db.dao.ProTeamRosterRepository;
 import com.analytics.dota.db.model.ProTeamRoster;
-import com.analytics.dota.mapper.ModelUpdater;
+import com.analytics.dota.mapper.updater.ModelUpdater;
 import com.analytics.dota.utils.NotFoundException;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

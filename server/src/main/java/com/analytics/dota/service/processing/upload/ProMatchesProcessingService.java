@@ -6,7 +6,8 @@ import com.analytics.dota.db.model.ProPlayerOfficialMatch;
 import com.analytics.dota.db.model.ProTeam;
 import com.analytics.dota.db.model.ProTeamOfficialMatch;
 import com.analytics.dota.db.model.ProTeamOfficialPickBan;
-import com.analytics.dota.mapper.ModelMapper;
+import com.analytics.dota.mapper.EventModelMapper;
+import com.analytics.dota.mapper.ProTeamOfficialMatchModelMapper;
 import com.analytics.dota.model.ProcessingDataType;
 import com.analytics.dota.model.opendota.ProMatchInfo;
 import com.analytics.dota.model.opendota.matches.MatchInfo;
@@ -59,22 +60,27 @@ public class ProMatchesProcessingService extends OpenDotaDataProcessing {
     private final ProTeamOfficialMatchService proTeamOfficialMatchService;
     private final ProPlayerOfficialMatchService proPlayerOfficialMatchService;
     private final ProTeamOfficialPickBanService proTeamOfficialPickBanService;
+    private final EventModelMapper eventModelMapper;
+    private final ProTeamOfficialMatchModelMapper proTeamOfficialMatchModelMapper;
     private final ProMatchesProcessingService selfService;
     private final Integer statPeriod;
 
     public ProMatchesProcessingService(OpenDotaClientService openDotaClientService, OpenDotaMapperHelper openDotaMapperHelper,
-                                       ModelMapper mapper, HeroService heroService, EventService eventService,
+                                       HeroService heroService, EventService eventService,
                                        ProTeamOfficialMatchService proTeamOfficialMatchService,
                                        ProPlayerOfficialMatchService proPlayerOfficialMatchService,
                                        ProTeamOfficialPickBanService proTeamOfficialPickBanService,
+                                       EventModelMapper eventModelMapper, ProTeamOfficialMatchModelMapper proTeamOfficialMatchModelMapper,
                                        @Lazy ProMatchesProcessingService selfService,
                                        @Value("${app.processing.period}") Integer statPeriod) {
-        super(openDotaClientService, openDotaMapperHelper, mapper);
+        super(openDotaClientService, openDotaMapperHelper);
         this.heroService = heroService;
         this.eventService = eventService;
         this.proTeamOfficialMatchService = proTeamOfficialMatchService;
         this.proPlayerOfficialMatchService = proPlayerOfficialMatchService;
         this.proTeamOfficialPickBanService = proTeamOfficialPickBanService;
+        this.eventModelMapper = eventModelMapper;
+        this.proTeamOfficialMatchModelMapper = proTeamOfficialMatchModelMapper;
         this.statPeriod = statPeriod;
         this.selfService = selfService;
     }
@@ -168,7 +174,7 @@ public class ProMatchesProcessingService extends OpenDotaDataProcessing {
     }
 
     private Optional<ProTeamOfficialMatch> mapProMatchInfoToProTeamOfficialMatch(ProMatchInfo proMatchInfo, MatchInfo matchInfo) {
-        ProTeamOfficialMatch result = mapper.proMatchInfoToProTeamOfficialMatch(proMatchInfo);
+        ProTeamOfficialMatch result = proTeamOfficialMatchModelMapper.proMatchInfoToProTeamOfficialMatch(proMatchInfo);
         if (Objects.isNull(proMatchInfo.getMatchId())) {
             log.error("ProMatchesProcessingService:mapProMatchInfoToProTeamOfficialMatch can't define match id");
             return Optional.empty();
@@ -205,7 +211,7 @@ public class ProMatchesProcessingService extends OpenDotaDataProcessing {
             return Optional.empty();
         }
         Event event = eventService.findByEventId(matchInfo.getLeagueId())
-                .orElseGet(() -> eventService.create(mapper.leagueInfoToEvent(matchInfo.getLeague())));
+                .orElseGet(() -> eventService.create(eventModelMapper.leagueInfoToEvent(matchInfo.getLeague())));
         result.setEventId(event.getId());
         result.setFirstBloodTime(LocalTime.ofSecondOfDay(matchInfo.getFirstBloodTime()));
         result.setLobbyType(matchInfo.getLobbyType());
@@ -253,7 +259,7 @@ public class ProMatchesProcessingService extends OpenDotaDataProcessing {
             log.error("ProMatchesProcessingService:createTeamPicksBans can't define all picks for team {} in pro match id {}", proTeamId, proMatchId);
         }
         AtomicInteger pickOrder = new AtomicInteger(1);
-        pickList.forEach(data-> {
+        pickList.forEach(data -> {
             Optional<Hero> foundedHero = heroService.findByHeroId(data.getHeroId());
             foundedHero.ifPresent(hero -> savePickBan(proMatchId, proTeamId, data.getIsPick(), pickOrder.getAndIncrement(), hero.getId()));
         });
@@ -268,7 +274,7 @@ public class ProMatchesProcessingService extends OpenDotaDataProcessing {
         }
 
         AtomicInteger banOrder = new AtomicInteger(1);
-        banList.forEach(data-> {
+        banList.forEach(data -> {
             Optional<Hero> foundedHero = heroService.findByHeroId(data.getHeroId());
             foundedHero.ifPresent(hero -> savePickBan(proMatchId, proTeamId, data.getIsPick(), banOrder.getAndIncrement(), hero.getId()));
         });

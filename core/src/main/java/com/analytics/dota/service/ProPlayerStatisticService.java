@@ -3,7 +3,7 @@ package com.analytics.dota.service;
 import com.analytics.dota.db.dao.ProPlayerStatisticRepository;
 import com.analytics.dota.db.model.ProPlayerStatistic;
 import com.analytics.dota.db.model.query.ProPlayerHeroStatInfo;
-import com.analytics.dota.mapper.ModelMapper;
+import com.analytics.dota.mapper.ResultSetModelMapper;
 import com.analytics.dota.utils.NotFoundException;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -19,13 +19,15 @@ import java.util.List;
 public class ProPlayerStatisticService {
 
     private final ProPlayerStatisticRepository repository;
-    private final ModelMapper mapper;
+    private final ResultSetModelMapper resultSetModelMapper;
 
     public ProPlayerStatistic getById(@NotBlank String id) {
         return repository.findById(id).orElseThrow(() -> new NotFoundException("Not found pro player statistic for player with id = " + id));
     }
 
     public List<ProPlayerHeroStatInfo> findPlayerHeroesStatistic(@NotBlank String playerId, @NotNull Integer topCount) {
-        return repository.findPlayerHeroesStatistic(playerId, topCount).stream().map(mapper::proPlayerHeroStatInfoRSToProPlayerHeroStatInfo).toList();
+        return repository.findPlayerHeroesStatistic(playerId, topCount).stream()
+                .map(resultSetModelMapper::proPlayerHeroStatInfoRSToProPlayerHeroStatInfo)
+                .toList();
     }
 }

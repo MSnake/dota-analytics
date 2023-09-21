@@ -1,7 +1,7 @@
 package com.analytics.dota.controller;
 
 import com.analytics.dota.db.model.Event;
-import com.analytics.dota.mapper.ModelMapper;
+import com.analytics.dota.mapper.EventModelMapper;
 import com.analytics.dota.model.request.EventRequestDto;
 import com.analytics.dota.model.response.EventResponseDto;
 import com.analytics.dota.service.EventService;
@@ -30,7 +30,7 @@ import static java.util.stream.Collectors.toList;
 @Tag(name = "Event", description = "API для работы со справочником событий/турниров")
 public class EventController {
     private final EventService service;
-    private final ModelMapper mapper;
+    private final EventModelMapper mapper;
 
     @PostMapping(value = "/create", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Создание информации о новом событии/турнире")

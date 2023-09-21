@@ -186,9 +186,6 @@ public class ProPlayerOfficialMatch {
     @Column(name = "item_Neutral")
     private Integer itemNeutral;
 
-    /**
-     * TODO Пока не понятно как заполнять
-     */
     @Column(name = "taked_first_tower")
     private Boolean takedFirstTower;
     @Column(name = "taked_first_roshan")
