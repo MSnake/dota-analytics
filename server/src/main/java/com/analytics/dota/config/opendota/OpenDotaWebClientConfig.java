@@ -1,4 +1,4 @@
-package com.analytics.dota.config;
+package com.analytics.dota.config.opendota;
 
 import com.analytics.dota.service.opendota.OpenDotaClient;
 import liquibase.util.StringUtil;
@@ -25,9 +25,9 @@ public class OpenDotaWebClientConfig {
     @Bean
     public OpenDotaClient openDotaClient(OpenDotaConfiguration openDotaConfiguration) {
         final int size = 32 * 1024 * 1024;
-        UriComponentsBuilder uriComponentsBuilder = UriComponentsBuilder.fromHttpUrl(openDotaConfiguration.getUrl());
-        if (StringUtil.isNotEmpty(openDotaConfiguration.getApiKey())) {
-            uriComponentsBuilder.queryParam(TOKEN_QUERY_PARAMETER, openDotaConfiguration.getApiKey());
+        UriComponentsBuilder uriComponentsBuilder = UriComponentsBuilder.fromHttpUrl(openDotaConfiguration.url());
+        if (StringUtil.isNotEmpty(openDotaConfiguration.apiKey())) {
+            uriComponentsBuilder.queryParam(TOKEN_QUERY_PARAMETER, openDotaConfiguration.apiKey());
         }
         final ExchangeStrategies strategies = ExchangeStrategies.builder()
                 .codecs(codecs -> codecs.defaultCodecs().maxInMemorySize(size))

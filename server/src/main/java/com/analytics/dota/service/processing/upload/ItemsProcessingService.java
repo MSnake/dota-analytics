@@ -1,6 +1,6 @@
 package com.analytics.dota.service.processing.upload;
 
-import com.analytics.dota.config.OpenDotaConfiguration;
+import com.analytics.dota.config.opendota.OpenDotaConfiguration;
 import com.analytics.dota.db.model.Item;
 import com.analytics.dota.mapper.ItemModelMapper;
 import com.analytics.dota.model.ProcessingDataType;
@@ -44,7 +44,7 @@ public class ItemsProcessingService extends OpenDotaDataProcessing {
             ItemInfo itemInfo = allItems.get(key);
             if (itemService.existsItemByItemId(itemInfo.getId())) {
                 Item founded = itemService.findByItemId(itemInfo.getId())
-                        .orElseThrow(() -> new NotFoundException("HeroesProcessingService::execute not found item by item id = " + itemInfo.getId()));
+                        .orElseThrow(() -> new NotFoundException("ItemsProcessingService::execute not found item by item id = " + itemInfo.getId()));
                 Item item = itemModelMapper.itemInfoToItem(itemInfo);
                 item.setId(founded.getId());
                 updateImageUrl(item);
@@ -67,7 +67,7 @@ public class ItemsProcessingService extends OpenDotaDataProcessing {
 
     private void updateImageUrl(Item item) {
         if (StringUtils.hasText(item.getImageUrl())) {
-            item.setImageUrl(openDotaConfiguration.getUrl() + item.getImageUrl());
+            item.setImageUrl(openDotaConfiguration.url() + item.getImageUrl());
         } else {
             log.warn("empty item image url in item: {}", item.getName());
         }

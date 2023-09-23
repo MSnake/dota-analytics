@@ -1,6 +1,6 @@
 package com.analytics.dota.service.processing.upload;
 
-import com.analytics.dota.config.OpenDotaConfiguration;
+import com.analytics.dota.config.opendota.OpenDotaConfiguration;
 import com.analytics.dota.db.model.Hero;
 import com.analytics.dota.mapper.HeroModelMapper;
 import com.analytics.dota.model.ProcessingDataType;
@@ -67,12 +67,12 @@ public class HeroesProcessingService extends OpenDotaDataProcessing {
 
     private void updateImageUrl(Hero hero) {
         if (StringUtils.hasText(hero.getImageUrl())) {
-            hero.setImageUrl(openDotaConfiguration.getUrl() + hero.getImageUrl());
+            hero.setImageUrl(openDotaConfiguration.url() + hero.getImageUrl());
         } else {
             log.warn("empty hero image url in hero: {}", hero.getName());
         }
         if (StringUtils.hasText(hero.getIconUrl())) {
-            hero.setIconUrl(openDotaConfiguration.getUrl() + hero.getIconUrl());
+            hero.setIconUrl(openDotaConfiguration.url() + hero.getIconUrl());
         } else {
             log.warn("empty hero icon url in hero: {}", hero.getName());
         }

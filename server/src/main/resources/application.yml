@@ -58,6 +58,10 @@ springdoc:
 opendota:
   url: 'https://api.opendota.com'
 
+minio:
+  enabled: false
+  bucketName: common
+
 app:
   processing:
     period: 90
