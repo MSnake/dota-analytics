@@ -1,6 +1,8 @@
 package com.analytics.dota.db.dao;
 
 import com.analytics.dota.db.model.ProTeamOfficialMatch;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -17,7 +19,7 @@ public interface ProTeamOfficialMatchRepository extends JpaRepository<ProTeamOff
     @Query("select min(matchId) from ProTeamOfficialMatch")
     Optional<Long> findMinMatchId();
 
-    Optional<ProTeamOfficialMatch> findByMatchId(Long matchId);
+    Optional<ProTeamOfficialMatch> findByMatchId(@NotNull Long matchId);
 
     @Query("select max(matchId) from ProTeamOfficialMatch")
     Optional<Long> findMaxMatchId();
@@ -35,5 +37,5 @@ public interface ProTeamOfficialMatchRepository extends JpaRepository<ProTeamOff
 
     @Query(value = "select tom.* from pro_team_official_match tom where (radiant_team_id = :firstId and dire_team_id = :secondId) " +
             "or  (radiant_team_id = :secondId and dire_team_id = :firstId)", nativeQuery = true)
-    List<ProTeamOfficialMatch> findVersusHistory(@Param("firstId") String firstId, @Param("secondId") String secondId);
+    List<ProTeamOfficialMatch> findVersusHistory(@Param("firstId") @NotBlank String firstId, @Param("secondId") @NotBlank String secondId);
 }

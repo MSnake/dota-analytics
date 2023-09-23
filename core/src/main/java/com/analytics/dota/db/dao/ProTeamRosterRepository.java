@@ -2,6 +2,7 @@ package com.analytics.dota.db.dao;
 
 import com.analytics.dota.db.model.ProTeamRoster;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -13,5 +14,5 @@ public interface ProTeamRosterRepository extends JpaRepository<ProTeamRoster, St
 
     Optional<ProTeamRoster> findByProTeamIdAndProPlayerId(@NotBlank String proTeamId, @NotBlank String proPlayerId);
 
-    List<ProTeamRoster> findByProTeamIdAndActiveMember(String proTeamId, Boolean activeMember);
+    List<ProTeamRoster> findByProTeamIdAndActiveMember(@NotBlank String proTeamId, @NotNull Boolean activeMember);
 }

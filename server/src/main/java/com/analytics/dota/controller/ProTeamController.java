@@ -46,7 +46,6 @@ public class ProTeamController {
         return mapper.proTeamToProTeamResponseDto(service.findById(id));
     }
 
-
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Получение информации о про командах")
     public List<ProTeamResponseDto> findAll() {

@@ -1,6 +1,7 @@
 package com.analytics.dota.mapper.updater;
 
 import com.analytics.dota.db.model.Event;
+import com.analytics.dota.db.model.FileMetadata;
 import com.analytics.dota.db.model.Hero;
 import com.analytics.dota.db.model.Item;
 import com.analytics.dota.db.model.MatchCalendar;
@@ -63,4 +64,8 @@ public interface ModelUpdater {
     @Mapping(target = "createDate", ignore = true)
     @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")
     void proTeamOfficialPickBan(@MappingTarget ProTeamOfficialPickBan target, ProTeamOfficialPickBan source);
+
+    @Mapping(target = "createDate", ignore = true)
+    @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")
+    void fileMetadata(@MappingTarget FileMetadata target, FileMetadata source);
 }

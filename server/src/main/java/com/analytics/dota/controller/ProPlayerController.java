@@ -46,7 +46,6 @@ public class ProPlayerController {
         return mapper.proPlayerToProPlayerResponseDto(service.getById(id));
     }
 
-
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Получение информации о про игроках")
     public List<ProPlayerResponseDto> findAll() {

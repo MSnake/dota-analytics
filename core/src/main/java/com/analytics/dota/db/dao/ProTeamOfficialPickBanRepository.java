@@ -1,6 +1,7 @@
 package com.analytics.dota.db.dao;
 
 import com.analytics.dota.db.model.ProTeamOfficialPickBan;
+import jakarta.validation.constraints.NotBlank;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -10,7 +11,8 @@ import java.util.Optional;
 @Repository
 public interface ProTeamOfficialPickBanRepository extends JpaRepository<ProTeamOfficialPickBan, String> {
 
-    List<ProTeamOfficialPickBan> findByProTeamOfficialMatchId(String proTeamOfficialMatchId);
+    List<ProTeamOfficialPickBan> findByProTeamOfficialMatchId(@NotBlank String proTeamOfficialMatchId);
 
-    Optional<ProTeamOfficialPickBan> findByProTeamOfficialMatchIdAndProTeamIdAndHeroId(String proTeamOfficialMatchId, String proTeamId, String heroId);
+    Optional<ProTeamOfficialPickBan> findByProTeamOfficialMatchIdAndProTeamIdAndHeroId(@NotBlank String proTeamOfficialMatchId,
+                                                                                       @NotBlank String proTeamId, @NotBlank String heroId);
 }

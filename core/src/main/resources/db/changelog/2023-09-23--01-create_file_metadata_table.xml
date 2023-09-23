@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="2023-09-23--01-create_file_metadata_table" author="ashigaev" dbms="postgresql">
+        <comment>Создание таблицы с мета-информацией о загружаемых файлах - file_metadata</comment>
+        <createTable tableName="file_metadata">
+            <column name="id" type="varchar(36)" remarks="Идентификатор записи в таблице">
+                <constraints primaryKey="true" primaryKeyName="pk_file_metadata" unique="true"/>
+            </column>
+            <column name="name" type="varchar(100)" remarks="Название файла">
+                <constraints nullable="false"/>
+            </column>
+            <column name="size" type="bigint" remarks="Размер файла">
+                <constraints nullable="false"/>
+            </column>
+            <column name="http_content_type" type="varchar" remarks="Content-type файла"/>
+            <column name="create_date" type="timestamp" remarks="Дата создания записи">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modif_date" type="timestamp" remarks="Дата последнего изменения записи">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <rollback>
+            <dropTable tableName="file_metadata" cascadeConstraints="true"/>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

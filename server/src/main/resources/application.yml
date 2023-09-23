@@ -61,6 +61,7 @@ opendota:
 minio:
   enabled: false
   bucketName: common
+  putObjectPartSize: 31457280 #value in bytes (minimum is 30 MB equivalent)
 
 app:
   processing:
