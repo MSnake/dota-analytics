@@ -20,5 +20,6 @@ public class ProPlayerRequestDto {
     private Long steamId;
     private String steamUrl;
     private String photoUrl;
+    private String imageId;
     private String countryCode;
 }

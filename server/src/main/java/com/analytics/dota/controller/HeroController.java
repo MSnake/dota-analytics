@@ -41,7 +41,7 @@ public class HeroController {
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Получение информации о герое")
-    public HeroResponseDto findById(@Parameter(description = "идентификатор героя", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
+    public HeroResponseDto getById(@Parameter(description = "идентификатор героя", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
         return mapper.heroToHeroResponseDto(service.getById(id));
     }
 

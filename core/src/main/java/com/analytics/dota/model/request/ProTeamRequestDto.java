@@ -21,4 +21,5 @@ public class ProTeamRequestDto {
     private Integer wins;
     private Integer losses;
     private String logoUrl;
+    private String imageId;
 }

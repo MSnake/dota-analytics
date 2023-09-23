@@ -3,6 +3,7 @@ package com.analytics.dota.service;
 import com.analytics.dota.db.dao.ItemRepository;
 import com.analytics.dota.db.model.Item;
 import com.analytics.dota.mapper.updater.ModelUpdater;
+import com.analytics.dota.service.file.FileService;
 import com.analytics.dota.utils.AnalyticsDotaException;
 import com.analytics.dota.utils.NotFoundException;
 import com.analytics.dota.utils.ValidationException;
@@ -12,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -23,6 +25,7 @@ import java.util.Optional;
 public class ItemService extends BaseEntityService {
 
     private final ItemRepository repository;
+    private final FileService fileService;
     private final ModelUpdater updater;
 
     @Transactional
@@ -41,12 +44,15 @@ public class ItemService extends BaseEntityService {
     public Item update(@NotNull Item data) {
         Item founded = repository.getReferenceById(data.getId());
         validateFields(founded, data);
+        if (StringUtils.hasText(founded.getImageId()) && !founded.getImageId().equalsIgnoreCase(data.getImageId())) {
+            fileService.remove(founded.getImageId());
+        }
         updater.item(founded, data);
         log.debug("ItemService::update {}", data);
         return repository.saveAndFlush(founded);
     }
 
-    public Item findById(@NotBlank String id) {
+    public Item getById(@NotBlank String id) {
         return repository.findById(id).orElseThrow(() -> new NotFoundException("Not found item by id = " + id));
     }
 
@@ -63,6 +69,10 @@ public class ItemService extends BaseEntityService {
     }
 
     public void remove(@NotBlank String id) {
+        Item founded = getById(id);
+        if (StringUtils.hasText(founded.getImageId())) {
+            fileService.remove(founded.getImageId());
+        }
         repository.deleteById(id);
     }
 

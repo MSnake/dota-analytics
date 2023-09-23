@@ -29,6 +29,8 @@ public class ProPlayer {
     private String steamUrl;
     @Column(name = "photo_url")
     private String photoUrl;
+    @Column(name = "image_id")
+    private String imageId;
     @Column(name = "country_code")
     private String countryCode;
     @Column(name = "create_date")

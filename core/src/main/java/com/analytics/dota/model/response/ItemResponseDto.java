@@ -21,6 +21,7 @@ public class ItemResponseDto {
     @NotNull
     private Integer itemId;
     private String imageUrl;
+    private String imageId;
     @NotNull
     private LocalDateTime createDate;
     @NotNull

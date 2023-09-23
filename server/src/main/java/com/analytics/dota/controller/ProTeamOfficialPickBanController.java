@@ -37,7 +37,7 @@ public class ProTeamOfficialPickBanController {
 
     @PostMapping(value = "/{id}/update", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Обновление информации о встрече/матче")
-    public ProTeamOfficialPickBanResponseDto create(@Parameter(description = "идентификатор пика/бана", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id,
+    public ProTeamOfficialPickBanResponseDto update(@Parameter(description = "идентификатор пика/бана", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id,
                                                     @Parameter(description = "обновленная информация о пиках/банах", required = true) @RequestBody ProTeamOfficialPickBanRequestDto data) {
         ProTeamOfficialPickBan toUpdate = mapper.proTeamOfficialPickBanRequestDtoToProTeamOfficialPickBan(data);
         toUpdate.setId(id);
@@ -46,7 +46,7 @@ public class ProTeamOfficialPickBanController {
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Получение информации о пике/бане героев команды")
-    public ProTeamOfficialPickBanResponseDto findById(@Parameter(description = "идентификатор пикх/бана", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
-        return mapper.proTeamOfficialPickBanToProTeamOfficialPickBanResponseDto(service.findById(id));
+    public ProTeamOfficialPickBanResponseDto getById(@Parameter(description = "идентификатор пикх/бана", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
+        return mapper.proTeamOfficialPickBanToProTeamOfficialPickBanResponseDto(service.getById(id));
     }
 }

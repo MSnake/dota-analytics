@@ -40,14 +40,14 @@ public class ProTeamRosterController {
 
     @GetMapping(value = "/team/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Получение информации о составе про команды")
-    public List<ProTeamRosterResponseDto> findARosterByTeamId(@Parameter(description = "идентификатор про команды", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
+    public List<ProTeamRosterResponseDto> findRosterByTeamId(@Parameter(description = "идентификатор про команды", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
         return service.findActiveByTeamId(id).stream().map(mapper::proTeamRosterToProTeamRosterResponseDto).toList();
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Получение информации об участнике про команды")
-    public ProTeamRosterResponseDto findById(@Parameter(description = "идентификатор участника про команды", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
-        return mapper.proTeamRosterToProTeamRosterResponseDto(service.findById(id));
+    public ProTeamRosterResponseDto getById(@Parameter(description = "идентификатор участника про команды", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
+        return mapper.proTeamRosterToProTeamRosterResponseDto(service.getById(id));
     }
 
     @DeleteMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)

@@ -3,7 +3,7 @@ package com.analytics.dota.controller;
 import com.analytics.dota.mapper.FileMetadataModelMapper;
 import com.analytics.dota.model.file.FileData;
 import com.analytics.dota.model.response.FileMetadataResponseDto;
-import com.analytics.dota.service.FileService;
+import com.analytics.dota.service.file.FileService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;

@@ -41,7 +41,7 @@ public class EventController {
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Получение информации о событии(турнире)")
-    public EventResponseDto findById(@Parameter(description = "идентификатор события/турнира", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
+    public EventResponseDto getById(@Parameter(description = "идентификатор события/турнира", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
         return mapper.eventToEventResponseDto(service.getById(id));
     }
 

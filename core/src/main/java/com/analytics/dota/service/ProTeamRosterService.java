@@ -39,7 +39,7 @@ public class ProTeamRosterService extends BaseEntityService {
         return repository.saveAndFlush(founded);
     }
 
-    public ProTeamRoster findById(@NotBlank String id) {
+    public ProTeamRoster getById(@NotBlank String id) {
         return repository.findById(id).orElseThrow(() -> new NotFoundException("Not found pro team roster by id = " + id));
     }
 

@@ -39,7 +39,7 @@ public class ProTeamOfficialMatchController {
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Получение информации об официальном матче про команд")
     public ProTeamOfficialMatchResponseDto findById(@Parameter(description = "идентификатор официального матча про команд", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
-        return mapper.proTeamOfficialMatchToProTeamOfficialMatchResponseDto(service.findById(id));
+        return mapper.proTeamOfficialMatchToProTeamOfficialMatchResponseDto(service.getById(id));
     }
 
     @DeleteMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)

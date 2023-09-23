@@ -37,7 +37,7 @@ public class FileMetadataController {
 
     @PostMapping(value = "/{id}/update", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Обновление мета-информации файла")
-    public FileMetadataResponseDto create(@Parameter(description = "идентификатор мета-информации файла", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id,
+    public FileMetadataResponseDto update(@Parameter(description = "идентификатор мета-информации файла", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id,
                                           @Parameter(description = "обновленная мета-информация файла", required = true) @RequestBody FileMetadataRequestDto data) {
         FileMetadata toUpdate = mapper.fileMetadataRequestDtoToFileMetadata(data);
         toUpdate.setId(id);
@@ -46,7 +46,7 @@ public class FileMetadataController {
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Получение мета-информации файла")
-    public FileMetadataResponseDto findById(@Parameter(description = "идентификатор мета-информации файла", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
-        return mapper.fileMetadataToFileMetadataResponseDto(service.findById(id));
+    public FileMetadataResponseDto getById(@Parameter(description = "идентификатор мета-информации файла", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
+        return mapper.fileMetadataToFileMetadataResponseDto(service.getById(id));
     }
 }

@@ -25,6 +25,7 @@ public class ProTeamResponseDto {
     private Integer wins;
     private Integer losses;
     private String logoUrl;
+    private String imageId;
     @NotNull
     private LocalDateTime createDate;
     @NotNull

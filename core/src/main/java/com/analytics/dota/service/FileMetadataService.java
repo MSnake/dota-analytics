@@ -37,7 +37,7 @@ public class FileMetadataService extends BaseEntityService {
         return repository.saveAndFlush(founded);
     }
 
-    public FileMetadata findById(@NotBlank String id) {
+    public FileMetadata getById(@NotBlank String id) {
         return repository.findById(id).orElseThrow(() -> new NotFoundException("Not found file metadata by id = " + id));
     }
 

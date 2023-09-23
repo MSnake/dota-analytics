@@ -1,7 +1,8 @@
-package com.analytics.dota.service;
+package com.analytics.dota.service.file;
 
 import com.analytics.dota.db.model.FileMetadata;
 import com.analytics.dota.model.file.FileData;
+import com.analytics.dota.service.FileMetadataService;
 import com.analytics.dota.utils.AnalyticsDotaException;
 import io.minio.GetObjectResponse;
 import jakarta.validation.constraints.NotNull;
@@ -14,7 +15,7 @@ import org.springframework.web.multipart.MultipartFile;
 @Service
 @RequiredArgsConstructor
 @Slf4j
-public class FileService extends BaseEntityService {
+public class FileService {
 
     private final FileMetadataService fileMetadataService;
     private final MinioStorageService minioStorageService;
@@ -37,7 +38,7 @@ public class FileService extends BaseEntityService {
     }
 
     public FileData getFileData(@NotNull String fileId) {
-        FileMetadata metaData = fileMetadataService.findById(fileId);
+        FileMetadata metaData = fileMetadataService.getById(fileId);
         byte[] fileBytes = getFileBytes(fileId);
         return FileData.builder()
                 .fileMetadata(metaData)

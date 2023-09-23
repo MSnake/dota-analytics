@@ -22,6 +22,7 @@ public class HeroResponseDto {
     private Integer heroId;
     private String imageUrl;
     private String iconUrl;
+    private String imageId;
     @NotNull
     private LocalDateTime createDate;
     @NotNull

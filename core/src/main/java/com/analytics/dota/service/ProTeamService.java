@@ -3,6 +3,7 @@ package com.analytics.dota.service;
 import com.analytics.dota.db.dao.ProTeamRepository;
 import com.analytics.dota.db.model.ProTeam;
 import com.analytics.dota.mapper.updater.ModelUpdater;
+import com.analytics.dota.service.file.FileService;
 import com.analytics.dota.utils.AnalyticsDotaException;
 import com.analytics.dota.utils.NotFoundException;
 import com.analytics.dota.utils.ValidationException;
@@ -12,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -23,6 +25,7 @@ import java.util.Optional;
 public class ProTeamService extends BaseEntityService {
 
     private final ProTeamRepository repository;
+    private final FileService fileService;
     private final ModelUpdater updater;
 
     @Transactional
@@ -41,12 +44,15 @@ public class ProTeamService extends BaseEntityService {
     public ProTeam update(@NotNull ProTeam data) {
         ProTeam founded = repository.getReferenceById(data.getId());
         validateFields(founded, data);
+        if (StringUtils.hasText(founded.getImageId()) && !founded.getImageId().equalsIgnoreCase(data.getImageId())) {
+            fileService.remove(founded.getImageId());
+        }
         updater.proTeam(founded, data);
         log.debug("ProTeamService::update {}", data);
         return repository.saveAndFlush(founded);
     }
 
-    public ProTeam findById(@NotBlank String id) {
+    public ProTeam getById(@NotBlank String id) {
         return repository.findById(id).orElseThrow(() -> new NotFoundException("Not found pro team by id = " + id));
     }
 
@@ -59,6 +65,10 @@ public class ProTeamService extends BaseEntityService {
     }
 
     public void remove(@NotBlank String id) {
+        ProTeam founded = getById(id);
+        if (StringUtils.hasText(founded.getImageId())) {
+            fileService.remove(founded.getImageId());
+        }
         repository.deleteById(id);
     }
 

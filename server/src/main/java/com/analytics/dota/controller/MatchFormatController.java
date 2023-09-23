@@ -41,7 +41,7 @@ public class MatchFormatController {
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Получение информации о формате встречи")
-    public MatchFormatResponseDto findById(@Parameter(description = "идентификатор формата встречи", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
+    public MatchFormatResponseDto getById(@Parameter(description = "идентификатор формата встречи", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
         return mapper.matchFormatToMatchFormatResponseDto(service.getById(id));
     }
 

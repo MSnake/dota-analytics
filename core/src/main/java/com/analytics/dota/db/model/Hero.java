@@ -27,6 +27,8 @@ public class Hero {
     private String imageUrl;
     @Column(name = "icon_url")
     private String iconUrl;
+    @Column(name = "image_id")
+    private String imageId;
     @Column(name = "create_date")
     private LocalDateTime createDate;
     @Column(name = "modif_date")

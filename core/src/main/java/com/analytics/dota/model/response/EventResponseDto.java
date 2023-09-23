@@ -1,6 +1,5 @@
 package com.analytics.dota.model.response;
 
-import jakarta.persistence.Column;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
@@ -23,6 +22,7 @@ public class EventResponseDto {
     private Integer eventId;
     private String tier;
     private String logoUrl;
+    private String imageId;
     @NotNull
     private LocalDateTime createDate;
     @NotNull

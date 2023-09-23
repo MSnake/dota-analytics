@@ -42,8 +42,8 @@ public class ProTeamController {
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Получение информации о про команде")
-    public ProTeamResponseDto findById(@Parameter(description = "идентификатор про команды", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
-        return mapper.proTeamToProTeamResponseDto(service.findById(id));
+    public ProTeamResponseDto getById(@Parameter(description = "идентификатор про команды", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
+        return mapper.proTeamToProTeamResponseDto(service.getById(id));
     }
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)

@@ -1,4 +1,4 @@
-package com.analytics.dota.service;
+package com.analytics.dota.service.file;
 
 import com.analytics.dota.config.minio.MinioConfiguration;
 import io.minio.GetObjectArgs;

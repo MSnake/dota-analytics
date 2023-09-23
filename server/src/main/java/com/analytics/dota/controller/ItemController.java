@@ -42,8 +42,8 @@ public class ItemController {
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Получение информации о предмете")
-    public ItemResponseDto findById(@Parameter(description = "идентификатор предмета", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
-        return mapper.itemToItemResponseDto(service.findById(id));
+    public ItemResponseDto getById(@Parameter(description = "идентификатор предмета", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
+        return mapper.itemToItemResponseDto(service.getById(id));
     }
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)

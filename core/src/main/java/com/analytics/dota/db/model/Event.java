@@ -27,6 +27,8 @@ public class Event {
     private String tier;
     @Column(name = "logo_url")
     private String logoUrl;
+    @Column(name = "image_id")
+    private String imageId;
     @Column(name = "create_date")
     private LocalDateTime createDate;
     @Column(name = "modif_date")

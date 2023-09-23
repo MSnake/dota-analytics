@@ -18,4 +18,5 @@ public class HeroRequestDto {
     private Integer heroId;
     private String imageUrl;
     private String iconUrl;
+    private String imageId;
 }

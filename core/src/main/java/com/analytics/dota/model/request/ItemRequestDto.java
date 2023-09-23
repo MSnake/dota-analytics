@@ -17,4 +17,5 @@ public class ItemRequestDto {
     @NotNull
     private Integer itemId;
     private String imageUrl;
+    private String imageId;
 }

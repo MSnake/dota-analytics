@@ -47,7 +47,7 @@ public class ProTeamOfficialPickBanService extends BaseEntityService {
         return repository.saveAndFlush(founded);
     }
 
-    public ProTeamOfficialPickBan findById(@NotBlank String id) {
+    public ProTeamOfficialPickBan getById(@NotBlank String id) {
         return repository.findById(id).orElseThrow(() -> new NotFoundException("Not found pro team official pick ban by id = " + id));
     }
 

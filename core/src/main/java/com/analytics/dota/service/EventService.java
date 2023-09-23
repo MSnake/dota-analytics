@@ -3,6 +3,7 @@ package com.analytics.dota.service;
 import com.analytics.dota.db.dao.EventRepository;
 import com.analytics.dota.db.model.Event;
 import com.analytics.dota.mapper.updater.ModelUpdater;
+import com.analytics.dota.service.file.FileService;
 import com.analytics.dota.utils.AnalyticsDotaException;
 import com.analytics.dota.utils.NotFoundException;
 import com.analytics.dota.utils.ValidationException;
@@ -12,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -23,6 +25,7 @@ import java.util.Optional;
 public class EventService extends BaseEntityService {
 
     private final EventRepository repository;
+    private final FileService fileService;
     private final ModelUpdater updater;
 
     @Transactional
@@ -41,6 +44,9 @@ public class EventService extends BaseEntityService {
     public Event update(@NotNull Event data) {
         Event founded = repository.getReferenceById(data.getId());
         validateFields(founded, data);
+        if (StringUtils.hasText(founded.getImageId()) && !founded.getImageId().equalsIgnoreCase(data.getImageId())) {
+            fileService.remove(founded.getImageId());
+        }
         updater.event(founded, data);
         log.debug("EventService::update {}", data);
         return repository.saveAndFlush(founded);
@@ -59,6 +65,10 @@ public class EventService extends BaseEntityService {
     }
 
     public void remove(@NotBlank String id) {
+        Event founded = getById(id);
+        if (StringUtils.hasText(founded.getImageId())) {
+            fileService.remove(founded.getImageId());
+        }
         repository.deleteById(id);
     }
 

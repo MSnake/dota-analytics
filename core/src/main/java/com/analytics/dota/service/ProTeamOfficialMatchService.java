@@ -49,7 +49,7 @@ public class ProTeamOfficialMatchService extends BaseEntityService {
         return repository.saveAndFlush(founded);
     }
 
-    public ProTeamOfficialMatch findById(@NotBlank String id) {
+    public ProTeamOfficialMatch getById(@NotBlank String id) {
         return repository.findById(id).orElseThrow(() -> new NotFoundException("Not found pro team official match by id = " + id));
     }
 

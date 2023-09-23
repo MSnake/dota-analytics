@@ -25,6 +25,8 @@ public class Item {
     private Integer itemId;
     @Column(name = "image_url")
     private String imageUrl;
+    @Column(name = "image_id")
+    private String imageId;
     @Column(name = "create_date")
     private LocalDateTime createDate;
     @Column(name = "modif_date")

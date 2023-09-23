@@ -24,6 +24,7 @@ public class ProPlayerResponseDto {
     private Long steamId;
     private String steamUrl;
     private String photoUrl;
+    private String imageId;
     private String countryCode;
     @NotNull
     private LocalDateTime createDate;
