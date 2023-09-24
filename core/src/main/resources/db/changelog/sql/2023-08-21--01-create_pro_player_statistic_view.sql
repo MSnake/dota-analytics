@@ -1,5 +1,5 @@
 CREATE VIEW pro_player_statistic_view
-            (pro_player_id, player_name, country_code, processed_matches, win_count, win_rate, avg_match_duration,
+            (pro_player_id, player_name, country_code, image_id, processed_matches, win_count, win_rate, avg_match_duration,
              radiant_match_count, dire_match_count, radiant_win_count, dire_win_count, radiant_win_rate, dire_win_rate,
              avg_radiant_duration, avg_dire_duration,
              avg_apm, avg_level, sum_buyback_count, avg_buyback_count, avg_kills, kills_per_minute, avg_death, deaths_per_minute,
@@ -132,6 +132,7 @@ with pro_player_off_match_info as
 SELECT ppoms.pro_player_id                                                               as pro_player_id,
        pp.name                                                                           as player_name,
        pp.country_code                                                                   as country_code,
+       pp.image_id                                                                       as image_id,
        case when ppoms.processed_matches is null then 0 else ppoms.processed_matches end as processed_matches,
        case when ppoms.win_count is null then 0 else ppoms.win_count end                 as win_count,
        case

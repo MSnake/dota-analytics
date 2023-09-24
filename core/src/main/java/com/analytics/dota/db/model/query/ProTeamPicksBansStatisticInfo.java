@@ -14,10 +14,12 @@ public class ProTeamPicksBansStatisticInfo {
     private String proTeamName;
     private String proTeamTag;
     private String proTeamLogoUrl;
+    private String proTeamImageId;
     private String heroId;
     private String heroName;
     private String heroImageUrl;
     private String heroIconUrl;
+    private String heroImageId;
     private Boolean isPick;
     private Integer count;
 }

@@ -47,6 +47,7 @@ public class HeroesProcessingService extends OpenDotaDataProcessing {
                         .orElseThrow(() -> new NotFoundException("HeroesProcessingService::execute not found hero by hero id = " + heroInfo.getId()));
                 Hero hero = heroModelMapper.heroInfoToHero(heroInfo);
                 hero.setId(founded.getId());
+                hero.setImageUrl(founded.getImageUrl());
                 updateImageUrl(hero);
                 if (!StringUtils.hasText(hero.getName())) {
                     hero.setName(key);

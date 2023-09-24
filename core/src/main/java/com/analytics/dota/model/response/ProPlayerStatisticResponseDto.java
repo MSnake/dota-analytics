@@ -20,6 +20,8 @@ public class ProPlayerStatisticResponseDto {
     private String playerName;
     @Schema(description = "Код страны про игрока")
     private String countryCode;
+    @Schema(description = "Идентификатор файла с изображением про игрока")
+    private String imageId;
     @Schema(description = "Количество матчей, на основе которых подсчитана статистика")
     private Integer processedMatches;
     @Schema(description = "Количество побед")

@@ -47,6 +47,7 @@ public class ItemsProcessingService extends OpenDotaDataProcessing {
                         .orElseThrow(() -> new NotFoundException("ItemsProcessingService::execute not found item by item id = " + itemInfo.getId()));
                 Item item = itemModelMapper.itemInfoToItem(itemInfo);
                 item.setId(founded.getId());
+                item.setImageId(founded.getImageId());
                 updateImageUrl(item);
                 if (!StringUtils.hasText(item.getName())) {
                     item.setName(key);

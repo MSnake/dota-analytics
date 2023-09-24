@@ -25,6 +25,9 @@ public class ProPlayerStatistic {
     @Column(name = "country_code")
     private String countryCode;
 
+    @Column(name = "image_id")
+    private String imageId;
+
     @Column(name = "processed_matches")
     private Integer processedMatches;
 

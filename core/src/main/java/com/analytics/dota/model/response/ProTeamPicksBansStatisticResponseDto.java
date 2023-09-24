@@ -19,8 +19,10 @@ public class ProTeamPicksBansStatisticResponseDto {
     private String proTeamName;
     @Schema(description = "Тег про команды")
     private String proTeamTag;
-    @Schema(description = "URL лого про команды")
+    @Schema(description = "URL логотипа про команды")
     private String proTeamLogoUrl;
+    @Schema(description = "Идентификатор файла с изображением логотипа про команды")
+    private String proTeamImageId;
     @Schema(description = "Статистика по пикам")
     private List<ProTeamPicksBansStatisticInfoResponseDto> picksInfo;
     @Schema(description = "Статистика по банам")

@@ -67,20 +67,18 @@ public class StatisticService {
 
     private ProTeamPicksBansStatistic wrapToProTeamPicksBansStatistic(List<ProTeamPicksBansStatisticInfo> picksStatistic, List<ProTeamPicksBansStatisticInfo> bansStatistic) {
         ProTeamPicksBansStatistic result = new ProTeamPicksBansStatistic();
-        picksStatistic.stream().findAny().ifPresent(data -> {
-            result.setProTeamId(data.getProTeamId());
-            result.setProTeamName(data.getProTeamName());
-            result.setProTeamTag(data.getProTeamTag());
-            result.setProTeamLogoUrl(data.getProTeamLogoUrl());
-        });
-        bansStatistic.stream().findAny().ifPresent(data -> {
-            result.setProTeamId(data.getProTeamId());
-            result.setProTeamName(data.getProTeamName());
-            result.setProTeamTag(data.getProTeamTag());
-            result.setProTeamLogoUrl(data.getProTeamLogoUrl());
-        });
+        picksStatistic.stream().findAny().ifPresent(data -> fillDefaultProTeamPicksBansStatisticObject(result, data));
+        bansStatistic.stream().findAny().ifPresent(data -> fillDefaultProTeamPicksBansStatisticObject(result, data));
         result.setPicksInfo(picksStatistic);
         result.setBansInfo(bansStatistic);
         return result;
+    }
+
+    private void fillDefaultProTeamPicksBansStatisticObject(@NotNull ProTeamPicksBansStatistic source, @NotNull ProTeamPicksBansStatisticInfo data) {
+        source.setProTeamId(data.getProTeamId());
+        source.setProTeamName(data.getProTeamName());
+        source.setProTeamTag(data.getProTeamTag());
+        source.setProTeamLogoUrl(data.getProTeamLogoUrl());
+        source.setProTeamImageId(data.getProTeamImageId());
     }
 }

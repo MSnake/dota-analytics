@@ -19,4 +19,5 @@ public class ProPlayerHeroStatInfo {
     private String heroName;
     private String imageUrl;
     private String iconUrl;
+    private String imageId;
 }

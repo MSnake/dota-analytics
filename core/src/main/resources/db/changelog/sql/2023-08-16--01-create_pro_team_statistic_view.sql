@@ -1,5 +1,5 @@
 CREATE VIEW pro_team_statistic_view
-            (pro_team_id, name, tag, logo_url, rating, all_win_rate, all_win, all_losses,
+            (pro_team_id, name, tag, logo_url, image_id, rating, all_win_rate, all_win, all_losses,
              processed_matches,
              radiant_match_count, dire_match_count, radiant_win_count, dire_win_count, current_radiant_win_rate,
              current_dire_win_rate, current_win_rate, avg_radiant_first_blood_time, avg_dire_first_blood_time,
@@ -19,17 +19,18 @@ CREATE VIEW pro_team_statistic_view
              taked_first_tower_rate, sum_snitched_aegis, snitched_aegis_rate)
 AS
 with main_pro_team_stat as
-         (SELECT pt.id                                                             as id,
-                 pt.name                                                           as name,
-                 pt.tag                                                            as tag,
-                 pt.logo_url                                                       as logo_url,
-                 pt.rating                                                         as rating,
+         (SELECT pt.id                                                                      as id,
+                 pt.name                                                                    as name,
+                 pt.tag                                                                     as tag,
+                 pt.logo_url                                                                as logo_url,
+                 pt.image_id                                                                as image_id,
+                 pt.rating                                                                  as rating,
                  case
                      when pt.wins is null or pt.wins = 0 then 0
-                     else pt.wins end                                              as all_wins,
+                     else pt.wins end                                                       as all_wins,
                  case
                      when pt.losses is null or pt.losses = 0 then 0
-                     else pt.losses end                                            as all_losses,
+                     else pt.losses end                                                     as all_losses,
                  case
                      when pt.wins is null or pt.wins = 0 then 0
                      when pt.losses is null or pt.losses = 0 then 1
@@ -189,6 +190,7 @@ SELECT mpts.id                                                                  
        mpts.name                                                                          as name,
        mpts.tag                                                                           as tag,
        mpts.logo_url                                                                      as logo_url,
+       mpts.image_id                                                                      as image_id,
        mpts.rating                                                                        as rating,
        mpts.all_win_rate                                                                  as all_win_rate,
        mpts.all_wins                                                                      as all_wins,

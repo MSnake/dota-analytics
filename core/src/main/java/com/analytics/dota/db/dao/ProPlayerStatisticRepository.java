@@ -23,7 +23,8 @@ public interface ProPlayerStatisticRepository extends JpaRepository<ProPlayerSta
             ppomgh.win_rate                    as winRate,
             h.name                             as heroName,
             h.image_url                        as imageUrl,
-            h.icon_url                         as iconUrl
+            h.icon_url                         as iconUrl,
+            h.image_id                         as imageId
             from (select ppom.pro_player_id,
                          ppom.hero_id,
                          count(ppom.hero_id)                                                                                  as match_count,

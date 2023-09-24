@@ -29,4 +29,6 @@ public class ProPlayerHeroStatInfoResponseDto {
     private String imageUrl;
     @Schema(description = "Иконка героя")
     private String iconUrl;
+    @Schema(description = "Идентификатор файла с изображением героя")
+    private String imageId;
 }

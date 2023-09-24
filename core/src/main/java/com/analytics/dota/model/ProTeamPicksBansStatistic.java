@@ -17,6 +17,7 @@ public class ProTeamPicksBansStatistic {
     private String proTeamName;
     private String proTeamTag;
     private String proTeamLogoUrl;
+    private String proTeamImageId;
     private List<ProTeamPicksBansStatisticInfo> picksInfo;
     private List<ProTeamPicksBansStatisticInfo> bansInfo;
 }

@@ -19,10 +19,12 @@ public interface ProTeamStatisticRepository extends JpaRepository<ProTeamStatist
                    pt.name             as proTeamName,
                    pt.tag              as proTeamTag,
                    pt.logo_url         as proTeamLogoUrl,
+                   pt.image_id         as proTeamImageId,
                    ptopbhs.hero_id     as heroId,
                    h.name              as heroName,
                    h.image_url         as heroImageUrl,
                    h.icon_url          as heroIconUrl,
+                   h.image_id          as heroImageId,
                    ptopbhs.is_pick     as isPick,
                    ptopbhs.count       as count
             from (select ptopb.pro_team_id,

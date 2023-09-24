@@ -54,6 +54,7 @@ public class TeamsProcessingService extends OpenDotaDataProcessing {
                         Optional<ProTeam> founded = proTeamService.findByTeamId(proTeam.getTeamId());
                         if (founded.isPresent()) {
                             proTeam.setId(founded.get().getId());
+                            proTeam.setImageId(founded.get().getImageId());
                             proTeamService.update(proTeam);
                         } else {
                             proTeamService.create(proTeam);

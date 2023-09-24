@@ -18,4 +18,6 @@ public interface ProPlayerHeroStatInfoRS {
     String getImageUrl();
 
     String getIconUrl();
+
+    String getImageId();
 }

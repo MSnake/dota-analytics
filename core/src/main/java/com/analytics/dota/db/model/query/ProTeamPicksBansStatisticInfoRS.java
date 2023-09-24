@@ -9,6 +9,8 @@ public interface ProTeamPicksBansStatisticInfoRS {
 
     String getProTeamLogoUrl();
 
+    String getProTeamImageId();
+
     String getHeroId();
 
     String getHeroName();
@@ -16,6 +18,8 @@ public interface ProTeamPicksBansStatisticInfoRS {
     String getHeroImageUrl();
 
     String getHeroIconUrl();
+
+    String getHeroImageId();
 
     Boolean getIsPick();
 

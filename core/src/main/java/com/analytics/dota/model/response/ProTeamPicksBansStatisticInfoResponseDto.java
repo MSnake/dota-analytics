@@ -19,6 +19,8 @@ public class ProTeamPicksBansStatisticInfoResponseDto {
     private String heroImageUrl;
     @Schema(description = "URL иконки героя")
     private String heroIconUrl;
+    @Schema(description = "Идентификатор файла с изображением героя")
+    private String heroImageId;
     @Schema(description = "Количество выборов героя")
     private Integer count;
 }

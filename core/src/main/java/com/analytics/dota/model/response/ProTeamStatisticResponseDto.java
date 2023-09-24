@@ -22,6 +22,8 @@ public class ProTeamStatisticResponseDto {
     private String tag;
     @Schema(description = "Url логотипа про команды")
     private String logoUrl;
+    @Schema(description = "Идентификатор файла с изображением логотипа про команды")
+    private String imageId;
     @Schema(description = "Рейтинг про команды")
     private Double rating;
     @Schema(description = "Общий процент побед команды")

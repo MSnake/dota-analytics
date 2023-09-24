@@ -83,6 +83,7 @@ public class OpenDotaMapperHelper {
         Optional<ProPlayer> founded = proPlayerService.findByAccountId(proPlayer.getAccountId());
         if (founded.isPresent()) {
             proPlayer.setId(founded.get().getId());
+            proPlayer.setImageId(founded.get().getImageId());
             return proPlayerService.update(proPlayer);
         } else {
             return proPlayerService.create(proPlayer);
