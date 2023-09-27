@@ -1,5 +1,6 @@
 package com.analytics.dota.mapper.updater;
 
+import com.analytics.dota.db.model.AuthApiKey;
 import com.analytics.dota.db.model.Event;
 import com.analytics.dota.db.model.FileMetadata;
 import com.analytics.dota.db.model.Hero;
@@ -68,4 +69,8 @@ public interface ModelUpdater {
     @Mapping(target = "createDate", ignore = true)
     @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")
     void fileMetadata(@MappingTarget FileMetadata target, FileMetadata source);
+
+    @Mapping(target = "createDate", ignore = true)
+    @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")
+    void authApiKey(@MappingTarget AuthApiKey target, AuthApiKey source);
 }

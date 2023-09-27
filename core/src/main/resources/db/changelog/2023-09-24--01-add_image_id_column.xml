@@ -6,7 +6,7 @@
     <changeSet id="2023-09-24--01-add_image_id_column(event table)" author="ashigaev" dbms="postgresql">
         <comment>Добавление поля image_id в таблицу event</comment>
         <addColumn tableName="event">
-            <column name="image_id" type="varchar(36)" afterColumn="logo_url" remarks="Идентификатор файла с логотипом турнира"/>
+            <column name="image_id" type="varchar(36)" remarks="Идентификатор файла с логотипом турнира"/>
         </addColumn>
         <rollback>
             <dropColumn tableName="event" columnName="image_id"/>
@@ -16,7 +16,7 @@
     <changeSet id="2023-09-24--01-add_image_id_column(hero table)" author="ashigaev" dbms="postgresql">
         <comment>Добавление поля image_id в таблицу hero</comment>
         <addColumn tableName="hero">
-            <column name="image_id" type="varchar(36)" afterColumn="icon_url" remarks="Идентификатор файла с изображением героя"/>
+            <column name="image_id" type="varchar(36)" remarks="Идентификатор файла с изображением героя"/>
         </addColumn>
         <rollback>
             <dropColumn tableName="hero" columnName="image_id"/>
@@ -26,7 +26,7 @@
     <changeSet id="2023-09-24--01-add_image_id_column(item table)" author="ashigaev" dbms="postgresql">
         <comment>Добавление поля image_id в таблицу item</comment>
         <addColumn tableName="item">
-            <column name="image_id" type="varchar(36)" afterColumn="image_url" remarks="Идентификатор файла с изображением предмета"/>
+            <column name="image_id" type="varchar(36)" remarks="Идентификатор файла с изображением предмета"/>
         </addColumn>
         <rollback>
             <dropColumn tableName="item" columnName="image_id"/>
@@ -36,7 +36,7 @@
     <changeSet id="2023-09-24--01-add_image_id_column(pro_player table)" author="ashigaev" dbms="postgresql">
         <comment>Добавление поля image_id в таблицу pro_player</comment>
         <addColumn tableName="pro_player">
-            <column name="image_id" type="varchar(36)" afterColumn="photo_url" remarks="Идентификатор файла с изображением про игрока"/>
+            <column name="image_id" type="varchar(36)" remarks="Идентификатор файла с изображением про игрока"/>
         </addColumn>
         <rollback>
             <dropColumn tableName="pro_player" columnName="image_id"/>
@@ -46,7 +46,7 @@
     <changeSet id="2023-09-24--01-add_image_id_column(pro_team table)" author="ashigaev" dbms="postgresql">
         <comment>Добавление поля image_id в таблицу pro_team</comment>
         <addColumn tableName="pro_team">
-            <column name="image_id" type="varchar(36)" afterColumn="logo_url" remarks="Идентификатор файла с изображением логотипа команды"/>
+            <column name="image_id" type="varchar(36)" remarks="Идентификатор файла с изображением логотипа команды"/>
         </addColumn>
         <rollback>
             <dropColumn tableName="pro_team" columnName="image_id"/>

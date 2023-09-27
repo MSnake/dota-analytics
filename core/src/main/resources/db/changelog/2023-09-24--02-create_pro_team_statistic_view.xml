@@ -3,13 +3,13 @@
                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
 
-    <changeSet id="2023-08-21--01-create_pro_player_statistic_view" author="ashigaev" dbms="postgresql">
-        <comment>Создание представления с информацией о статистике про игроков - pro_player_statistic_view</comment>
+    <changeSet id="2023-09-24--02-create_pro_team_statistic_view" author="ashigaev" dbms="postgresql">
+        <comment>Создание представления с информацией о статистике про команд - pro_team_statistic_view</comment>
         <sqlFile dbms="postgresql"
-                 path="sql/2023-08-21--01-create_pro_player_statistic_view.sql"
+                 path="sql/2023-09-24--02-create_pro_team_statistic_view.sql"
                  relativeToChangelogFile="true"/>
         <rollback>
-            <dropView viewName="pro_player_statistic_view"/>
+            <dropView viewName="pro_team_statistic_view"/>
         </rollback>
     </changeSet>
 
