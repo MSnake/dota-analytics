@@ -18,7 +18,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 
 import static java.util.stream.Collectors.toList;
 
@@ -49,7 +51,11 @@ public class ProTeamController {
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Получение информации о про командах")
     public List<ProTeamResponseDto> findAll() {
-        return service.findAll().stream().map(mapper::proTeamToProTeamResponseDto).collect(toList());
+        return service.findAll().stream()
+                .map(mapper::proTeamToProTeamResponseDto)
+                .filter(data -> Objects.nonNull(data.getRating()))
+                .sorted(Comparator.comparing(ProTeamResponseDto::getRating).reversed())
+                .collect(toList());
     }
 
     @DeleteMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)

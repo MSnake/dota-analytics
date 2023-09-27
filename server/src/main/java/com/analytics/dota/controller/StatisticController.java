@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Comparator;
 import java.util.List;
 
 import static java.util.stream.Collectors.toList;
@@ -44,7 +45,6 @@ public class StatisticController {
     public ProTeamStatisticResponseDto findMainProTeamStatistic(@Parameter(description = "идентификатор про команды", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id) {
         return mapper.proTeamStatisticToProTeamStatisticResponseDto(proTeamStatisticService.getById(id));
     }
-
 
     @GetMapping(value = "/pro/player/{id}/main", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Получение основной статистики заданного про игрока")
@@ -76,7 +76,7 @@ public class StatisticController {
     @GetMapping(value = "/pro/team/{id}/picks-bans", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Получение статистики по пикам/банам героев заданной про команды")
     public ProTeamPicksBansStatisticResponseDto findProTeamPicksBansStatistic(@Parameter(description = "идентификатор про команды", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String id,
-                                                                          @Parameter(description = "количество пиков и банов(по умолчанию 10)", example = "5", required = false) @RequestParam(defaultValue = "10", required = true) Integer topCount) {
+                                                                              @Parameter(description = "количество пиков и банов(по умолчанию 10)", example = "5", required = false) @RequestParam(defaultValue = "10", required = true) Integer topCount) {
         return mapper.proTeamPicksBansStatisticToProTeamPicksBansStatisticResponseDto(statisticService.findProTeamPickBansStatistic(id, topCount));
     }
 
@@ -86,6 +86,7 @@ public class StatisticController {
                                                                       @Parameter(description = "идентификатор второй про команды", example = "5faff021-0f03-4667-9aea-e6d643705437", required = true) @PathVariable String secondId) {
         return proTeamStatisticService.findVersusHistory(firstId, secondId).stream()
                 .map(mapper::teamsVersusSeriesResultToTeamsVersusSeriesResultResponseDto)
+                .sorted(Comparator.comparing(TeamsVersusSeriesResultResponseDto::getMatchDate))
                 .collect(toList());
     }
 }
