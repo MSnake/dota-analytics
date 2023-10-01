@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/pick-ban/")
+@RequestMapping("/pick-ban")
 @Tag(name = "ProTeamOfficialPickBanController", description = "API для работы с информацией о пиках/банах героев про команды в официальных матчах")
 public class ProTeamOfficialPickBanController {
     private final ProTeamOfficialPickBanService service;

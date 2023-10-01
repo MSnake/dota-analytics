@@ -32,10 +32,13 @@ spring:
       connection-init-sql: CREATE SCHEMA IF NOT EXISTS da;
       maximum-pool-size: 10
       minimum-idle: 5
-      connection-timeout: 1200000
-      max-lifetime: 60000000
-      leak-detection-threshold: 60000
-      idle-timeout: 600000
+      connection-timeout: 90000 # максимальным количеством миллисекунд, в течение которых клиент будет ожидать соединения из пула
+      max-lifetime: 0 # <- unlimited. old value =60000000 - максимальное время жизни соединения в пуле. Используемое соединение никогда не будет удалено, оно будет удалено только тогда, когда оно будет закрыто
+      leak-detection-threshold: 60000 # 1 min
+      idle-timeout: 0 # <- unlimited. old value = 30000000 - максимальное время, в течение которого соединению разрешено простаивать в пуле
+    tomcat:
+      test-while-idle: true
+      test-on-borrow: true
   jpa:
     open-in-view: false
     properties:
