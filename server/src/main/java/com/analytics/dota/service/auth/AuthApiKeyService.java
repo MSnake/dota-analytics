@@ -1,7 +1,7 @@
 package com.analytics.dota.service.auth;
 
-import com.analytics.dota.db.dao.AuthApiKeyRepository;
-import com.analytics.dota.db.model.AuthApiKey;
+import com.analytics.dota.db.dao.auth.AuthApiKeyRepository;
+import com.analytics.dota.db.model.auth.AuthApiKey;
 import com.analytics.dota.mapper.updater.ModelUpdater;
 import com.analytics.dota.service.BaseEntityService;
 import com.analytics.dota.utils.NotFoundException;

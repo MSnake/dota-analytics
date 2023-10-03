@@ -1,5 +1,6 @@
-package com.analytics.dota.model.response;
+package com.analytics.dota.model.response.auth;
 
+import com.analytics.dota.db.model.auth.UserRoleType;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
@@ -7,21 +8,23 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class AuthApiKeyResponseDto {
+public class UserResponseDto {
     @NotBlank
     private String id;
-    private String name;
-    private String description;
+    @NotBlank
+    private String username;
+    @NotBlank
+    private String password;
+    @NotBlank
     private String email;
     @NotNull
-    private LocalDate expireDate;
+    private UserRoleType role;
     @NotNull
     private LocalDateTime createDate;
     @NotNull

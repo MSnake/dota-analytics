@@ -1,6 +1,5 @@
 package com.analytics.dota.mapper.updater;
 
-import com.analytics.dota.db.model.AuthApiKey;
 import com.analytics.dota.db.model.Event;
 import com.analytics.dota.db.model.FileMetadata;
 import com.analytics.dota.db.model.Hero;
@@ -13,6 +12,8 @@ import com.analytics.dota.db.model.ProTeam;
 import com.analytics.dota.db.model.ProTeamOfficialMatch;
 import com.analytics.dota.db.model.ProTeamOfficialPickBan;
 import com.analytics.dota.db.model.ProTeamRoster;
+import com.analytics.dota.db.model.auth.AuthApiKey;
+import com.analytics.dota.db.model.auth.User;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
@@ -73,4 +74,8 @@ public interface ModelUpdater {
     @Mapping(target = "createDate", ignore = true)
     @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")
     void authApiKey(@MappingTarget AuthApiKey target, AuthApiKey source);
+
+    @Mapping(target = "createDate", ignore = true)
+    @Mapping(target = "modifDate", expression = "java(LocalDateTime.now())")
+    void user(@MappingTarget User target, User source);
 }

@@ -25,5 +25,7 @@
     <include file="2023-09-24--02-create_pro_team_statistic_view.xml" relativeToChangelogFile="true"/>
     <include file="2023-09-24--03-create_pro_player_statistic_view.xml" relativeToChangelogFile="true"/>
     <include file="2023-09-27--01-create_auth_api_key_table.xml" relativeToChangelogFile="true"/>
+    <include file="2023-10-02--01-create_auth_user_table.xml" relativeToChangelogFile="true"/>
+    <include file="2023-10-02--02-add_row_in_auth_user_table.xml" relativeToChangelogFile="true"/>
 
 </databaseChangeLog>

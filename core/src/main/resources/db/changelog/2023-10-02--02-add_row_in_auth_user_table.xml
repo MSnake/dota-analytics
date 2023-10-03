@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="2023-10-02--02-add_row_in_auth_user_table" author="ashigaev" dbms="postgresql">
+        <comment>Добавление записи в таблицу пользователей - auth_user</comment>
+        <insert tableName="auth_user">
+            <column name="id" value="ac14b001-8aed-14d0-818a-ed95eeb60000"/>
+            <column name="username" value="admin"/>
+            <column name="password" value="$2a$10$LXYPiDrewb/k5Hj50qCwVu0Hrdak5hVUXdOVp2HqSpTaMD398vdU."/>
+            <column name="email" value="seo@stat2dota.ru"/>
+            <column name="role" value="ADMIN"/>
+            <column name="create_date" value="2023-10-02 02:32:20.783633"/>
+            <column name="modif_date" value="2023-10-02 02:32:20.783633"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="auth_user">
+                <where>id='ac14b001-8aed-14d0-818a-ed95eeb60000'</where>
+            </delete>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

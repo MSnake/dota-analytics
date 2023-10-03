@@ -1,6 +1,5 @@
 package com.analytics.dota.utils;
 
-import com.analytics.dota.utils.exceptions.DotaAnalyticAuthenticationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -48,18 +47,6 @@ public class RestControllerAdvice {
     public ResponseEntity<ExceptionJSONInfo> handleException(ValidationException validationException) {
         log.error(validationException.toString(), validationException);
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(new ExceptionJSONInfo(validationException));
-    }
-
-    /**
-     * Перехватывание исключения типа DotaAnalyticAuthenticationException
-     *
-     * @param dotaAnalyticAuthenticationException исключение
-     * @return структура, описывающая исключение, http-статус
-     */
-    @ExceptionHandler(DotaAnalyticAuthenticationException.class)
-    public ResponseEntity<ExceptionJSONInfo> handleException(DotaAnalyticAuthenticationException dotaAnalyticAuthenticationException) {
-        log.error(dotaAnalyticAuthenticationException.toString(), dotaAnalyticAuthenticationException);
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(new ExceptionJSONInfo(dotaAnalyticAuthenticationException));
     }
 
     /**

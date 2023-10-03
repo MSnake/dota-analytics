@@ -1,4 +1,4 @@
-package com.analytics.dota.config.auth;
+package com.analytics.dota.auth.apikey;
 
 import com.analytics.dota.utils.exceptions.DotaAnalyticAuthenticationException;
 import com.github.benmanes.caffeine.cache.Caffeine;

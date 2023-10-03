@@ -1,6 +1,6 @@
-package com.analytics.dota.db.dao;
+package com.analytics.dota.db.dao.auth;
 
-import com.analytics.dota.db.model.AuthApiKey;
+import com.analytics.dota.db.model.auth.AuthApiKey;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

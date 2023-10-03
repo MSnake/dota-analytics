@@ -1,10 +1,10 @@
-package com.analytics.dota.controller;
+package com.analytics.dota.controller.auth;
 
-import com.analytics.dota.db.model.AuthApiKey;
+import com.analytics.dota.db.model.auth.AuthApiKey;
 import com.analytics.dota.mapper.AuthApiKeyModelMapper;
-import com.analytics.dota.model.request.AuthApiKeyRequestDto;
-import com.analytics.dota.model.response.AuthApiKeyIsAliveResponseDto;
-import com.analytics.dota.model.response.AuthApiKeyResponseDto;
+import com.analytics.dota.model.request.auth.AuthApiKeyRequestDto;
+import com.analytics.dota.model.response.auth.AuthApiKeyIsAliveResponseDto;
+import com.analytics.dota.model.response.auth.AuthApiKeyResponseDto;
 import com.analytics.dota.service.auth.AuthApiKeyService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;

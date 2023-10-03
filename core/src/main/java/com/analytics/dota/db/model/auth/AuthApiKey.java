@@ -1,4 +1,4 @@
-package com.analytics.dota.db.model;
+package com.analytics.dota.db.model.auth;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

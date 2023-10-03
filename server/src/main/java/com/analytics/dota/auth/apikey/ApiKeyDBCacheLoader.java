@@ -1,10 +1,9 @@
-package com.analytics.dota.config.auth;
+package com.analytics.dota.auth.apikey;
 
-import com.analytics.dota.db.model.AuthApiKey;
+import com.analytics.dota.db.model.auth.AuthApiKey;
 import com.analytics.dota.service.auth.AuthApiKeyService;
 import com.analytics.dota.utils.NotFoundException;
 import com.github.benmanes.caffeine.cache.CacheLoader;
-import jakarta.validation.constraints.NotBlank;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
@@ -31,7 +30,7 @@ public class ApiKeyDBCacheLoader implements CacheLoader<String, Boolean> {
             AuthApiKey founded = authApiKeyService.getById(key);
             result = LocalDate.now().isBefore(founded.getExpireDate()) || LocalDate.now().isEqual(founded.getExpireDate());
         } catch (NotFoundException ex) {
-            log.error(ex.getMessage());
+            log.debug(ex.getMessage());
         }
         return result;
     }

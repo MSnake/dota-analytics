@@ -1,8 +1,8 @@
 package com.analytics.dota.mapper;
 
-import com.analytics.dota.db.model.AuthApiKey;
-import com.analytics.dota.model.request.AuthApiKeyRequestDto;
-import com.analytics.dota.model.response.AuthApiKeyResponseDto;
+import com.analytics.dota.db.model.auth.AuthApiKey;
+import com.analytics.dota.model.request.auth.AuthApiKeyRequestDto;
+import com.analytics.dota.model.response.auth.AuthApiKeyResponseDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.ReportingPolicy;
 

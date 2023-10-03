@@ -1,4 +1,4 @@
-package com.analytics.dota.model.response;
+package com.analytics.dota.model.response.auth;
 
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
