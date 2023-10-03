@@ -26,6 +26,8 @@ import java.util.Optional;
 public class ProTeamOfficialMatchService extends BaseEntityService {
 
     private final ProTeamOfficialMatchRepository repository;
+    private final ProPlayerOfficialMatchService proPlayerOfficialMatchService;
+    private final ProTeamOfficialPickBanService pickBanService;
     private final ModelUpdater updater;
 
     @Transactional
@@ -77,13 +79,21 @@ public class ProTeamOfficialMatchService extends BaseEntityService {
         return repository.countWithoutProPlayerMatches();
     }
 
+    @Transactional
     public void remove(@NotBlank String id) {
+        pickBanService.removeByMatchId(id);
+        proPlayerOfficialMatchService.removeByMatchId(id);
         repository.deleteById(id);
     }
 
-    public List<ProTeamOfficialMatch> findVersusHistory(String firstId, String secondId) {
+    public List<ProTeamOfficialMatch> findVersusHistory(@NotBlank String firstId, @NotBlank String secondId) {
         return repository.findVersusHistory(firstId, secondId);
     }
+
+    public List<ProTeamOfficialMatch> findByTeamId(@NotBlank String teamId) {
+        return repository.findByTeamId(teamId);
+    }
+
 
     public void validateFields(ProTeamOfficialMatch source, ProTeamOfficialMatch updated) {
         if (source.getMatchId().longValue() != updated.getMatchId().longValue()) {

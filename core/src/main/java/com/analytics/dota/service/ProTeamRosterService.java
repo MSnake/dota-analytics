@@ -51,7 +51,15 @@ public class ProTeamRosterService extends BaseEntityService {
         repository.deleteById(id);
     }
 
-    public List<ProTeamRoster> findActiveByTeamId(String id) {
+    public List<ProTeamRoster> findActiveByTeamId(@NotBlank String id) {
         return repository.findByProTeamIdAndActiveMember(id, true);
+    }
+
+    public List<ProTeamRoster> findByTeamId(@NotBlank String id) {
+        return repository.findByProTeamId(id);
+    }
+
+    public List<ProTeamRoster> findByPlayerIds(@NotNull List<String> ids) {
+        return repository.findByProPlayerIdIn(ids);
     }
 }

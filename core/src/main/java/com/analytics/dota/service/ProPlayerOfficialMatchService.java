@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -53,12 +54,20 @@ public class ProPlayerOfficialMatchService extends BaseEntityService {
         return repository.findByMatchId(matchId);
     }
 
+    public List<ProPlayerOfficialMatch> findByProPlayerId(@NotBlank String proPlayerId) {
+        return repository.findByProPlayerId(proPlayerId);
+    }
+
     public Optional<ProPlayerOfficialMatch> findByMatchIdAndProPlayerId(@NotNull Long matchId, @NotNull String proPlayerId) {
         return repository.findByMatchIdAndProPlayerId(matchId, proPlayerId);
     }
 
     public void remove(@NotBlank String id) {
         repository.deleteById(id);
+    }
+
+    public void removeByMatchId(@NotBlank String matchId) {
+        repository.deleteByProTeamOfficialMatchId(matchId);
     }
 
     public void validateFields(ProPlayerOfficialMatch source, ProPlayerOfficialMatch updated) {

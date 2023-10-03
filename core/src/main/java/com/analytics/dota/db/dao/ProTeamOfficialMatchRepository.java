@@ -38,4 +38,7 @@ public interface ProTeamOfficialMatchRepository extends JpaRepository<ProTeamOff
     @Query(value = "select tom.* from pro_team_official_match tom where (radiant_team_id = :firstId and dire_team_id = :secondId) " +
             "or  (radiant_team_id = :secondId and dire_team_id = :firstId)", nativeQuery = true)
     List<ProTeamOfficialMatch> findVersusHistory(@Param("firstId") @NotBlank String firstId, @Param("secondId") @NotBlank String secondId);
+
+    @Query(value = "select tom.* from pro_team_official_match tom where radiant_team_id = :teamId or dire_team_id = :teamId ", nativeQuery = true)
+    List<ProTeamOfficialMatch> findByTeamId(@Param("teamId") @NotBlank String teamId);
 }

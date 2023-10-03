@@ -63,6 +63,10 @@ public class ProTeamOfficialPickBanService extends BaseEntityService {
         repository.deleteById(id);
     }
 
+    public void removeByMatchId(@NotBlank String matchId) {
+        repository.deleteByProTeamOfficialMatchId(matchId);
+    }
+
     public void validateFields(ProTeamOfficialPickBan source, ProTeamOfficialPickBan updated) {
         if (source.getProTeamOfficialMatchId().equalsIgnoreCase(updated.getProTeamOfficialMatchId())) {
             throw new ValidationException("Pro team official match id can't be changed.");

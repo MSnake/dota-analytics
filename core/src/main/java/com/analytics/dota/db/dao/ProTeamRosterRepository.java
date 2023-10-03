@@ -15,4 +15,8 @@ public interface ProTeamRosterRepository extends JpaRepository<ProTeamRoster, St
     Optional<ProTeamRoster> findByProTeamIdAndProPlayerId(@NotBlank String proTeamId, @NotBlank String proPlayerId);
 
     List<ProTeamRoster> findByProTeamIdAndActiveMember(@NotBlank String proTeamId, @NotNull Boolean activeMember);
+
+    List<ProTeamRoster> findByProTeamId(@NotBlank String proTeamId);
+
+    List<ProTeamRoster> findByProPlayerIdIn(List<String> ids);
 }
