@@ -7,9 +7,27 @@
     <version>internal</version>
     <packaging>pom</packaging>
 
-	<modules>
-        <module>core</module>
-        <module>server</module>
-    </modules>
+    <profiles>
+        <profile>
+            <id>server</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <modules>
+                <module>core</module>
+                <module>server</module>
+            </modules>
+        </profile>
 
+        <profile>
+            <id>data-handler</id>
+            <activation>
+                <activeByDefault>false</activeByDefault>
+            </activation>
+            <modules>
+                <module>core</module>
+                <module>data-handler</module>
+            </modules>
+        </profile>
+    </profiles>
 </project>

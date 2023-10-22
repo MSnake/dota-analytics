@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/da?currentSchema=da
+    username: username
+    password: password
+
+app:
+  processing:
+    period: 90
+  scheduler:
+    cron:
+      upload:
+        matches: '0 0 2 * * ?'
+        heroes: '0 0 0 * * ?'
+        items: '0 0 0 * * ?'
+        teams: '0 30 0 * * ?'
+        teamPlayers: '0 0 1 * * ?'
+        teamPlayersOfficialMatch: '0 0 9 * * ?'
+      update:
+        roster: '0 0 8 * * ?'
+    lock:
+      defaultTime: '1h'
+      minTime: '10s'

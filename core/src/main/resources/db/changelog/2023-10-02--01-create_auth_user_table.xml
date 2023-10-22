@@ -33,36 +33,4 @@
             <dropTable tableName="auth_user" cascadeConstraints="true"/>
         </rollback>
     </changeSet>
-
-    <changeSet id="22023-10-02--01-create_auth_user_table" author="ashigaev" dbms="postgresql">
-        <comment>Создание таблицы пользователей - auth_user</comment>
-        <createTable tableName="auth_user">
-            <column name="id" type="varchar(36)" remarks="Идентификатор записи в таблице">
-                <constraints primaryKey="true" primaryKeyName="pk_auth_user" unique="true"/>
-            </column>
-            <column name="username" type="varchar(64)" remarks="Имя пользователя">
-                <constraints nullable="false"/>
-            </column>
-            <column name="password" type="varchar(64)" remarks="Хэш пароля">
-                <constraints nullable="false"/>
-            </column>
-            <column name="email" type="varchar(64)" remarks="Адрес электронной почты пользователя">
-                <constraints nullable="false"/>
-            </column>
-            <column name="role" type="varchar(64)" remarks="Роль пользователя">
-                <constraints nullable="false"/>
-            </column>
-            <column name="create_date" type="timestamp" remarks="Дата создания записи">
-                <constraints nullable="false"/>
-            </column>
-            <column name="modif_date" type="timestamp" remarks="Дата последнего изменения записи">
-                <constraints nullable="false"/>
-            </column>
-        </createTable>
-
-        <rollback>
-            <dropTable tableName="auth_user" cascadeConstraints="true"/>
-        </rollback>
-    </changeSet>
-
 </databaseChangeLog>

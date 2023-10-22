@@ -1,33 +1,11 @@
 spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/da?currentSchema=da
-    username: da
-    password: da
-#  config:
-#    use-legacy-processing: true
+    username: username
+    password: password
 
-app:
-  processing:
-    period: 90
-  scheduler:
-    enablers:
-      uploadProMatches: true
-      uploadHeroes: false
-      uploadItems: false
-      uploadTeams: true
-      uploadTeamPlayers: false
-      uploadTeamPlayersOfficialMatch: true
-      updateRoster: false
-    cron:
-      upload:
-        matches: '0 0 2 * * ?'
-        heroes: '0 0 0 * * ?'
-        items: '0 0 0 * * ?'
-        teams: '0 30 0 * * ?'
-        teamPlayers: '0 0 1 * * ?'
-        teamPlayersOfficialMatch: '0 0 9 * * ?'
-      update:
-        roster: '0 0 8 * * ?'
-    lock:
-      defaultTime: '1h'
-      minTime: '10s'
+minio:
+  enabled: true
+  url: http://host:9000
+  username: username
+  password: password

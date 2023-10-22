@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://host:5432/da?currentSchema=da
+    username: username
+    password: password
+
+minio:
+  enabled: true
+  url: http://host:9000
+  username: username
+  password: password
+
+auth:
+  enabled: false
+
+app:
+  processing:
+    period: 90
+  scheduler:
+    enabler:
+      uploadProMatches: false
+      uploadHeroes: false
+      uploadItems: false
+      uploadTeams: false
+      uploadTeamPlayers: false
+      uploadTeamPlayersOfficialMatch: false
+      updateRoster: false

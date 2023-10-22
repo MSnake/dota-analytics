@@ -1,0 +1,94 @@
+#tomcat
+server:
+  port: 8085
+  servlet:
+    contextPath: /data-handler
+  error:
+    include-message: always
+
+
+logging:
+  level:
+    com.analytics.dota: info
+    org.springframework: error
+    org.springframework.boot.web.embedded.tomcat.TomcatWebServer: error
+    liquibase: info
+    com.zaxxer.hikari: info
+
+#actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: [ 'health', 'info', 'logfile', 'refresh', 'env', 'loggers', 'configprops', 'metrics', 'prometheus' ]
+
+spring:
+  application:
+    name: data-handler
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      schema: da
+      connection-init-sql: CREATE SCHEMA IF NOT EXISTS da;
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 90000 # максимальным количеством миллисекунд, в течение которых клиент будет ожидать соединения из пула
+      max-lifetime: 0 # <- unlimited. old value =60000000 - максимальное время жизни соединения в пуле. Используемое соединение никогда не будет удалено, оно будет удалено только тогда, когда оно будет закрыто
+      leak-detection-threshold: 60000 # 1 min
+      idle-timeout: 0 # <- unlimited. old value = 30000000 - максимальное время, в течение которого соединению разрешено простаивать в пуле
+    tomcat:
+      test-while-idle: true
+      test-on-borrow: true
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        enable_lazy_load_no_trans: true
+  liquibase:
+    change-log: classpath:db/liquibase-changelog.xml
+
+# swagger-ui custom path
+springdoc:
+  swagger-ui:
+    tags-sorter: alpha
+    operations-sorter: alpha
+    doc-expansion: false
+  default-consumes-media-type: application/json
+  default-produces-media-type: application/json
+
+opendota:
+  url: 'https://api.opendota.com'
+
+minio:
+  enabled: false
+  bucketName: common
+  putObjectPartSize: 31457280 #value in bytes (minimum is 30 MB equivalent)
+
+auth:
+  enabled: true
+
+app:
+  processing:
+    period: 90
+  scheduler:
+    enabler:
+      uploadProMatches: true
+      uploadHeroes: false
+      uploadItems: false
+      uploadTeams: false
+      uploadTeamPlayers: false
+      uploadTeamPlayersOfficialMatch: true
+      updateRoster: true
+    cron:
+      upload:
+        matches: '0 0 2 * * ?'
+        heroes: '0 0 0 * * ?'
+        items: '0 0 0 * * ?'
+        teams: '0 30 0 * * ?'
+        teamPlayers: '0 0 1 * * ?'
+        teamPlayersOfficialMatch: '0 0 9 * * ?'
+      update:
+        roster: '0 0 8 * * ?'
+    lock:
+      defaultTime: '1h'
+      minTime: '10s'

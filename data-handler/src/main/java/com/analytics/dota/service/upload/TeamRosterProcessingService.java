@@ -1,0 +1,83 @@
+package com.analytics.dota.service.upload;
+
+import com.analytics.dota.db.model.ProPlayer;
+import com.analytics.dota.db.model.ProTeam;
+import com.analytics.dota.db.model.ProTeamRoster;
+import com.analytics.dota.model.ProcessingDataType;
+import com.analytics.dota.model.opendota.ProTeamRosterPlayerInfo;
+import com.analytics.dota.service.OpenDotaDataProcessing;
+import com.analytics.dota.service.ProPlayerService;
+import com.analytics.dota.service.ProTeamRosterService;
+import com.analytics.dota.service.ProTeamService;
+import com.analytics.dota.service.opendota.OpenDotaClientService;
+import com.analytics.dota.service.opendota.OpenDotaMapperHelper;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+
+@Service
+@Slf4j
+public class TeamRosterProcessingService extends OpenDotaDataProcessing {
+
+    private final static int DEFAULT_TEAM_SIZE = 5;
+
+    private final ProTeamService proTeamService;
+    private final ProPlayerService proPlayerService;
+    private final ProTeamRosterService proTeamRosterService;
+
+    public TeamRosterProcessingService(OpenDotaClientService openDotaClientService, OpenDotaMapperHelper openDotaMapperHelper,
+                                       ProTeamService proTeamService, ProPlayerService proPlayerService, ProTeamRosterService proTeamRosterService) {
+        super(openDotaClientService, openDotaMapperHelper);
+        this.proTeamService = proTeamService;
+        this.proPlayerService = proPlayerService;
+        this.proTeamRosterService = proTeamRosterService;
+    }
+
+    @Override
+    public ProcessingDataType getType() {
+        return ProcessingDataType.PRO_TEAM_ROSTER;
+    }
+
+    @Override
+    public void execute() {
+        List<ProTeam> teams = proTeamService.findAll();
+        teams.forEach(team -> {
+            List<ProTeamRosterPlayerInfo> teamPlayersInfo = openDotaClientService.getTeamPlayersByTeamId(team.getTeamId());
+            teamPlayersInfo.forEach(teamPlayerInfo -> {
+                Optional<ProPlayer> foundedByAccountId = proPlayerService.findByAccountId(teamPlayerInfo.getAccountId());
+                ProPlayer proPlayerData = foundedByAccountId.orElseGet(() -> openDotaMapperHelper.processProTeamRosterPlayerInfo(teamPlayerInfo));
+                boolean isMember;
+                if (Objects.isNull(teamPlayerInfo.getIsCurrentTeamMember())) {
+                    isMember = teamPlayersInfo.size() == DEFAULT_TEAM_SIZE;
+                } else isMember = teamPlayerInfo.getIsCurrentTeamMember();
+                ProTeamRoster proTeamRoster = mapToProTeamRosterData(team, proPlayerData, isMember);
+                Optional<ProTeamRoster> founded = proTeamRosterService.findByProTeamIdAndProPlayerId(proTeamRoster.getProTeamId(), proTeamRoster.getProPlayerId());
+                if (founded.isPresent()) {
+                    proTeamRoster.setId(founded.get().getId());
+                    proTeamRoster.setStartDate(founded.get().getStartDate());
+                    proTeamRoster.setCaptain(founded.get().getCaptain());
+                    if (founded.get().getActiveMember() && !proTeamRoster.getActiveMember()) {
+                        proTeamRoster.setEndDate(LocalDateTime.now());
+                    }
+                    proTeamRosterService.update(proTeamRoster);
+                } else {
+                    proTeamRosterService.create(proTeamRoster);
+                }
+            });
+        });
+    }
+
+    private ProTeamRoster mapToProTeamRosterData(ProTeam proTeamData, ProPlayer proPlayerData, Boolean isMember) {
+        ProTeamRoster result = new ProTeamRoster();
+        result.setStartDate(LocalDateTime.now());
+        result.setCaptain(false);
+        result.setActiveMember(isMember);
+        result.setProTeamId(proTeamData.getId());
+        result.setProPlayerId(proPlayerData.getId());
+        return result;
+    }
+}
