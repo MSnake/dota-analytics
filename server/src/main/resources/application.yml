@@ -55,7 +55,6 @@ springdoc:
     doc-expansion: false
   default-consumes-media-type: application/json
   default-produces-media-type: application/json
-  enable-native-support: true
 
 minio:
   enabled: false
