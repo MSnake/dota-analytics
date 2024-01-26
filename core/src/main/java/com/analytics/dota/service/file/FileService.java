@@ -5,12 +5,14 @@ import com.analytics.dota.model.file.FileData;
 import com.analytics.dota.service.FileMetadataService;
 import com.analytics.dota.utils.AnalyticsDotaException;
 import io.minio.GetObjectResponse;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.multipart.MultipartFile;
+
+import java.io.InputStream;
 
 @Service
 @RequiredArgsConstructor
@@ -21,15 +23,15 @@ public class FileService {
     private final MinioStorageService minioStorageService;
 
     @Transactional
-    public FileMetadata upload(@NotNull MultipartFile fileData) {
+    public FileMetadata upload(@NotBlank String fileName, @NotNull Long fileSize, @NotBlank String httpContentType, InputStream fileData) {
         try {
             FileMetadata metadata = FileMetadata.builder()
-                    .name(fileData.getOriginalFilename())
-                    .size(fileData.getSize())
-                    .httpContentType(fileData.getContentType())
+                    .name(fileName)
+                    .size(fileSize)
+                    .httpContentType(httpContentType)
                     .build();
             FileMetadata fileMetadata = fileMetadataService.create(metadata);
-            minioStorageService.save(fileData, fileMetadata.getId());
+            minioStorageService.save(metadata, fileData);
             return fileMetadata;
         } catch (Exception ex) {
             log.error("Exception occurred when trying to save the file", ex);

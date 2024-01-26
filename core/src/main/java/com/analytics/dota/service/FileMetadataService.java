@@ -41,6 +41,7 @@ public class FileMetadataService extends BaseEntityService {
         return repository.findById(id).orElseThrow(() -> new NotFoundException("Not found file metadata by id = " + id));
     }
 
+    @Transactional
     public void remove(@NotBlank String id) {
         repository.deleteById(id);
     }
